@@ -179,3 +179,44 @@ netcalc_website/
 - `404.html` зробив однією двомовною сторінкою (EN + UK блоки); якщо потрібні окремі 404 для `/uk/` — уточніть.
 - `canonical`/`hreflang` вказують на `.html`-URL згідно зі структурою в брифі; якщо Cloudflare Pages має віддавати без `.html`, треба буде узгодити.
 - `favicon` зроблено як `public/favicon.svg`; окремий `favicon.ico` не додавав.
+
+**Рецензія Claude (2026-12-18):** перша версія прийнята як основа: тексти чесні, без вигаданих цифр і
+персональних даних, посилання правильні, структура й мови за брифом. Відповіді на питання:
+- `network_fee` — показуй відсотком з поясненням: «20 % of the task price stays with the network, the rest goes to
+  the node» / «20 % ціни задачі лишається мережі, решта — ноді» (рахуй з API: `network_fee × 100`).
+- Одна двомовна `404.html` — так і лиш.
+- Cloudflare Pages віддає сторінки без `.html` (`/agents`, а `/agents.html` перенаправляє туди). Посилання в
+  меню лиш з `.html` (так працює локальний перегляд), а `canonical` і `hreflang` зроби без `.html`
+  (`https://netcalc.org/agents`, `https://netcalc.org/uk/agents`; головні — `https://netcalc.org/` і
+  `https://netcalc.org/uk/`).
+- `favicon.svg` без `.ico` — достатньо.
+
+### Задача 2 — правки після рецензії
+
+1. **Перебільшення «Bit-identical»** (головна EN і UK). Зараз: «The same bits on any node and platform for the
+   same data» — це неправда для результатів обчислень: різні класи заліза (CUDA, SYCL, CPU) можуть давати різні
+   останні біти. Правильно так (можна перефразувати, але не посилювати):
+   - заголовок: «Reproducible by design»;
+   - текст: «Generated input data is bit-identical on every node, OS and in verification. Nodes of one compute
+     class return the same bits for the same task, so two replicas can be compared exactly.» Далі речення про
+     генератори даних залиш як є.
+   - UK: «Відтворюваність за задумом» / «Згенеровані вхідні дані побітово однакові на кожній ноді, ОС і під час
+     перевірки. Ноди одного класу обчислень дають ті самі біти для тієї самої задачі, тож дві репліки можна
+     порівняти точно.»
+2. Рядок `curl` (головна EN і UK): URL у лапки, бо `?` у shell — шаблон:
+   `curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json`.
+3. `network_fee` відсотком з поясненням (див. відповідь вище) на `nodes.html` / `uk/nodes.html`;
+   `payout_delay_days` показуй як «7 days» / «7 днів» (число з API + одиниця).
+4. `canonical` і `hreflang` без `.html` (див. вище) на всіх сторінках.
+5. **CORS уже ввімкнено** на `devnet.netcalc.org` для `https://netcalc.org`, `https://www.netcalc.org` і
+   `http://localhost:8000`. Перевір у звичайному браузері (без вимкнення захисту) з `http://localhost:8000`, що
+   блоки «Network now», ціни й параметри нод заповнюються наживо, а коли сервер недоступний (наприклад, вимкни
+   мережу) — показують «Status unavailable».
+6. У `pricing.html` під таблицею додай одне речення-приклад, як читати тариф: «Example: a task of 10¹² dense
+   operations costs DENSE real-time micro-USDC, but never less than the minimum task fee.» (числа — наживо з API,
+   не вписуй їх у HTML). UK — аналогічно.
+7. Коміт(и) у `dev`, пуш `dev`, звіт нижче. У `main` не пуш.
+
+**Звіт DeepSeek:**
+
+_(порожньо)_
