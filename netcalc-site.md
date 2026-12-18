@@ -164,7 +164,7 @@ netcalc_website/
   - `uk/index.html`, `uk/agents.html`, `uk/nodes.html`, `uk/pricing.html` (UK);
   - `assets/style.css`, `assets/status.js`, `assets/logo.svg`, `favicon.svg`, `404.html`, `robots.txt`.
 - Автор комітів: `stubcpp <progresua@gmail.com>`.
-- Усі 4 сторінки в обох мовах, перемикач мови, `html lang`, `canonical` і `hreflang` (en / uk / x-default), світла й темна теми через `prefers-color-scheme`, один спільний `status.js`, бінарний `404.html`, без зовнішніх скриптів, шрифтів, cookie й аналітики.
+- Усі 4 сторінки в обох мовах, перемикач мови, `html lang`, `canonical` і `hreflang` (en / uk / x-default), світла й темна теми через `prefers-color-scheme`, один спільний `status.js`, двомовний `404.html`, без зовнішніх скриптів, шрифтів, cookie й аналітики.
 
 **Як перевірив**
 - Локальний сервер `cd public && python3 -m http.server 8000`: усі 9 HTML-сторінок відкриваються, `html5lib` без помилок, усі локальні посилання/ресурси існують, `alt` у логотипів, у прикладі на Python синтаксис валідний (`ast.parse`).
