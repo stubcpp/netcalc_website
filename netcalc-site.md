@@ -219,4 +219,17 @@ netcalc_website/
 
 **Звіт DeepSeek:**
 
-_(порожньо)_
+**Що зроблено** — коміт у `dev`: `39af98e`
+- `public/index.html`, `public/uk/index.html`: блок перейменовано на «Reproducible by design» / «Відтворюваність за задумом» і текст виправлено за рецензією (згенеровані вхідні дані побітово однакові; ноди одного класу обчислень дають ті самі біти; речення про генератори даних залишено); рядок `curl` тепер із URL у лапках: `curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' ...`.
+- `public/nodes.html`, `public/uk/nodes.html`, `public/assets/status.js`: `network_fee` показується відсотком (`20 %`) і реченням з API «20 % of the task price stays with the network, the rest goes to the node» / «20 % ціни задачі лишається мережі, решта — ноді»; `payout_delay_days` показується як «7 days» / «7 днів» (число з API + одиниця).
+- `canonical` і `hreflang` на всіх 8 сторінках без `.html` (`https://netcalc.org/agents`, `https://netcalc.org/uk/agents` тощо; головні — `/` і `/uk/`); посилання в меню лишилися з `.html` для локального перегляду.
+- `public/pricing.html`, `public/uk/pricing.html`: під таблицею додано речення-приклад, яке `status.js` формує наживо з API (`unit_ops` → `10¹²`, `DENSE.real_time`, `min_task_micro_usdc`): «Example: a task of 10¹² dense operations costs 7 micro-USDC (DENSE, real-time), but never less than the minimum task fee (50 micro-USDC).» та український відповідник; у HTML чисел тарифів немає.
+
+**Як перевірив**
+- Звичайний headless Chrome без вимкнення CORS-захисту з `http://localhost:8000` (сервер віддає `access-control-allow-origin: http://localhost:8000`): `data-status="ok"`, блоки заповнюються наживо — головна (`testnet`, `free`, 1 воркер, `cpu / cpu, cuda / gpu, sycl / gpu`, 0 у черзі), ноди (речення про 20 %, «7 days»/«7 днів», `network_fee` 20 %, `probation` 20), ціни (тарифи 7/3, 155/155, 93000/40000, 630/270, `unit_ops` 1000000000000, `min_task` 50, `transfer` 20, живий приклад-речення) — EN і UK.
+- Недоступний API (Chrome з `--host-resolver-rules`, що веде `devnet.netcalc.org` на закритий порт): `data-status="unavailable"`, усі поля показують «Status unavailable» / «Стан недоступний».
+- Ширина 360 px (усі сторінки EN/UK + 404): горизонтального переповнення немає; `html5lib` без помилок, локальні посилання/ресурси існують; `canonical`/`hreflang` перевірено скриптом; формулювання й `curl` звірено з брифом.
+
+**Питання й сумніви**
+- У прикладі під таблицею цін число `10¹²` теж формується з `pricing.unit_ops` (якщо API віддасть інше степеня-10 значення, текст оновиться); якщо потрібен саме статичний запис `10¹²` — скажіть.
+- `probation_results` поки показується сирим числом (`20`) без слова «results»; якщо треба так само з одиницею — уточніть.
