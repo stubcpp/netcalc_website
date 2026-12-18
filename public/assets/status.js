@@ -29,12 +29,80 @@
     return String(value) + (suffix || "");
   }
 
+  function asNumber(value) {
+    if (value === undefined || value === null || value === "") {
+      return null;
+    }
+    var number = Number(value);
+    return isFinite(number) ? number : null;
+  }
+
+  function percent(value) {
+    var number = asNumber(value);
+    if (number === null) {
+      return EMPTY;
+    }
+    var rounded = Math.round(number * 100 * 100) / 100;
+    return rounded + " %";
+  }
+
+  function days(value) {
+    var number = asNumber(value);
+    if (number === null) {
+      return EMPTY;
+    }
+    return number + (isUk ? " днів" : " days");
+  }
+
+  function formatOps(value) {
+    var number = asNumber(value);
+    if (number === null) {
+      return EMPTY;
+    }
+    if (number >= 10) {
+      var exponent = Math.round(Math.log(number) / Math.LN10);
+      if (Math.pow(10, exponent) === number) {
+        var superscripts = {
+          "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+          "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹"
+        };
+        var digits = String(exponent).split("").map(function (digit) {
+          return superscripts[digit];
+        }).join("");
+        return "10" + digits;
+      }
+    }
+    return String(number);
+  }
+
   function render(data) {
     var network = (data && data.network) || {};
     var pricing = (data && data.pricing) || {};
     var tariffs = pricing.tariffs || {};
     var nodesPricing = pricing.nodes || {};
     var tasks = network.tasks || {};
+
+    var networkFeePercent = percent(pricing.network_fee);
+    var networkFeeSentence = networkFeePercent === EMPTY ? EMPTY : (isUk
+      ? networkFeePercent + " ціни задачі лишається мережі, решта — ноді"
+      : networkFeePercent + " of the task price stays with the network, the rest goes to the node");
+
+    var denseRealTime = tariffs.DENSE && tariffs.DENSE.real_time !== undefined && tariffs.DENSE.real_time !== null
+      ? String(tariffs.DENSE.real_time)
+      : null;
+    var minTaskValue = pricing.min_task_micro_usdc;
+    var unitOpsValue = pricing.unit_ops;
+    var denseExample = EMPTY;
+    if (denseRealTime !== null && denseRealTime !== "" &&
+        minTaskValue !== undefined && minTaskValue !== null && minTaskValue !== "" &&
+        unitOpsValue !== undefined && unitOpsValue !== null && unitOpsValue !== "") {
+      var ops = formatOps(unitOpsValue);
+      if (ops !== EMPTY) {
+        denseExample = isUk
+          ? "Приклад: задача на " + ops + " щільних операцій коштує " + denseRealTime + " мікро-USDC (DENSE, real-time), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC)."
+          : "Example: a task of " + ops + " dense operations costs " + denseRealTime + " micro-USDC (DENSE, real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).";
+      }
+    }
 
     var values = {
       network_mode: text(data && data.network_mode),
@@ -45,9 +113,11 @@
       unit_ops: text(pricing.unit_ops),
       min_task: text(pricing.min_task_micro_usdc),
       transfer: text(pricing.transfer_micro_usdc_per_mib),
-      network_fee: text(pricing.network_fee),
-      payout_delay: text(nodesPricing.payout_delay_days),
-      probation: text(nodesPricing.probation_results)
+      network_fee: networkFeePercent,
+      network_fee_sentence: networkFeeSentence,
+      payout_delay: days(nodesPricing.payout_delay_days),
+      probation: text(nodesPricing.probation_results),
+      dense_example: denseExample
     };
 
     for (var i = 0; i < liveNodes.length; i += 1) {

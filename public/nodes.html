@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>For node operators — NetCalc</title>
   <meta name="description" content="What a NetCalc node is, how payment is calculated and the current installation status during the public beta on devnet.">
-  <link rel="canonical" href="https://netcalc.org/nodes.html">
-  <link rel="alternate" hreflang="en" href="https://netcalc.org/nodes.html">
-  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/nodes.html">
-  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/nodes.html">
+  <link rel="canonical" href="https://netcalc.org/nodes">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/nodes">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/nodes">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/nodes">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/status.js" defer></script>
@@ -58,8 +58,8 @@
         <h2>How payment is calculated</h2>
         <ul class="clean-list">
           <li>The price of a task is the amount of work × the tariff.</li>
-          <li>Part of it (<code>network_fee</code>) stays with the network, and the rest goes to the node.</li>
-          <li>Payouts are delayed by <code>payout_delay_days</code>.</li>
+          <li><span data-live="network_fee_sentence">Status unavailable</span>.</li>
+          <li>Payouts are delayed (<code>payout_delay_days</code>): <span data-live="payout_delay">Status unavailable</span>.</li>
           <li>New nodes go through a probation period of <code>probation_results</code> results.</li>
         </ul>
         <p>These parameters are loaded live from the API:</p>

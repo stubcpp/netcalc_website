@@ -61,8 +61,8 @@
             <p>Verification modes <code>freivalds</code>, <code>math</code> and <code>replication</code> (two nodes must agree).</p>
           </article>
           <article class="card">
-            <h3>Bit-identical</h3>
-            <p>The same bits on any node and platform for the same data. Data generators (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) let the agent describe the data instead of printing thousands of numbers.</p>
+            <h3>Reproducible by design</h3>
+            <p>Generated input data is bit-identical on every node, OS and in verification. Nodes of one compute class return the same bits for the same task, so two replicas can be compared exactly. Data generators (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) let the agent describe the data instead of printing thousands of numbers.</p>
           </article>
           <article class="card">
             <h3>One MCP line</h3>
@@ -86,7 +86,7 @@
  "attachments": {"a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
                  "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}}}}
 </code></pre>
-        <pre><code>curl -X POST https://devnet.netcalc.org/v1/tasks?wait=10 -H 'Content-Type: application/json' -d @task.json</code></pre>
+        <pre><code>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
       </div>
     </section>
 

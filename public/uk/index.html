@@ -61,8 +61,8 @@
             <p>Режими перевірки <code>freivalds</code>, <code>math</code> і <code>replication</code> (дві ноди мають збігтися).</p>
           </article>
           <article class="card">
-            <h3>Біт-в-біт ідентичність</h3>
-            <p>Однакові біти на будь-якій ноді й платформі для тих самих даних. Генератори даних (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) дають змогу агенту описати дані, а не друкувати тисячі чисел.</p>
+            <h3>Відтворюваність за задумом</h3>
+            <p>Згенеровані вхідні дані побітово однакові на кожній ноді, ОС і під час перевірки. Ноди одного класу обчислень дають ті самі біти для тієї самої задачі, тож дві репліки можна порівняти точно. Генератори даних (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) дають змогу агенту описати дані, а не друкувати тисячі чисел.</p>
           </article>
           <article class="card">
             <h3>Один рядок MCP</h3>
@@ -86,7 +86,7 @@
  "attachments": {"a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
                  "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}}}}
 </code></pre>
-        <pre><code>curl -X POST https://devnet.netcalc.org/v1/tasks?wait=10 -H 'Content-Type: application/json' -d @task.json</code></pre>
+        <pre><code>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
       </div>
     </section>
 
