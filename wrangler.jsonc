@@ -1,0 +1,6 @@
+// Cloudflare Worker "netcalc-website": serves the static site in public/ (no code, no build step).
+{
+  "name": "netcalc-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
