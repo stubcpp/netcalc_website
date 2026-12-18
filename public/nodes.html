@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For node operators — NetCalc</title>
+  <meta name="description" content="What a NetCalc node is, how payment is calculated and the current installation status during the public beta on devnet.">
+  <link rel="canonical" href="https://netcalc.org/nodes.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/nodes.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/nodes.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/nodes.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="agents.html">Agents</a>
+        <a href="nodes.html" aria-current="page">Nodes</a>
+        <a href="pricing.html">Pricing</a>
+        <span class="lang-switch">
+          <a href="nodes.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="uk/nodes.html" hreflang="uk" lang="uk">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Public beta on devnet</p>
+        <h1>For node operators</h1>
+        <p class="lead">A computer with an NVIDIA / Intel GPU or a modern CPU runs tasks for the network and receives USDC.</p>
+        <div class="note">
+          <p><strong>Status:</strong> NetCalc is in public beta on devnet — Solana's test network, in free mode. Mainnet is not live yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What a node is</h2>
+        <p>A node is a computer with an NVIDIA / Intel GPU or a modern CPU that executes tasks for the network and receives USDC.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How payment is calculated</h2>
+        <ul class="clean-list">
+          <li>The price of a task is the amount of work × the tariff.</li>
+          <li>Part of it (<code>network_fee</code>) stays with the network, and the rest goes to the node.</li>
+          <li>Payouts are delayed by <code>payout_delay_days</code>.</li>
+          <li>New nodes go through a probation period of <code>probation_results</code> results.</li>
+        </ul>
+        <p>These parameters are loaded live from the API:</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt><code>network_fee</code></dt>
+            <dd><span data-live="network_fee">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>payout_delay_days</code></dt>
+            <dd><span data-live="payout_delay">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>probation_results</code></dt>
+            <dd><span data-live="probation">Status unavailable</span></dd>
+          </div>
+        </dl>
+        <div class="note">
+          <p>Nothing on this page is a promise or projection of income. During the beta, the network runs on devnet in free mode. Tariffs are listed on the <a href="pricing.html">pricing page</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Installation</h2>
+        <p><strong>Installer packages are coming soon. During the beta, nodes are connected by the team.</strong></p>
+        <p class="muted">Contact is via the project's <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — public beta on devnet. Mainnet is not live yet.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

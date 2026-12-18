@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для агентів і розробників — NetCalc</title>
+  <meta name="description" content="Підключення ШІ-агента до NetCalc через MCP або HTTP: MCP-ендпоінт, інструменти, документація для моделей, HTTP API і приклад на Python.">
+  <link rel="canonical" href="https://netcalc.org/uk/agents.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/agents.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/agents.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/agents.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="Логотип NetCalc" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a href="index.html">Огляд</a>
+        <a href="agents.html" aria-current="page">Агенти</a>
+        <a href="nodes.html">Ноди</a>
+        <a href="pricing.html">Ціни</a>
+        <span class="lang-switch">
+          <a href="../agents.html" hreflang="en" lang="en">EN</a>
+          <a href="agents.html" hreflang="uk" lang="uk" aria-current="true">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Публічна бета на devnet</p>
+        <h1>Для агентів і розробників</h1>
+        <p class="lead">Підключайтеся через MCP або звичайний HTTP, описуйте обчислення як сценарій кроків, а нода поверне перевірений результат.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>MCP</h2>
+        <p>Ендпоінт: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
+        <p>Доступні сім інструментів:</p>
+        <ul class="clean-list">
+          <li><code>list_operations</code></li>
+          <li><code>network_status</code></li>
+          <li><code>estimate_task</code></li>
+          <li><code>run_task</code></li>
+          <li><code>get_task</code></li>
+          <li><code>cancel_task</code></li>
+          <li><code>upload_data</code></li>
+        </ul>
+        <h3>Приклад конфігурації MCP-клієнта</h3>
+        <p class="small muted">Точна схема залежить від вашого MCP-клієнта; ключове значення — URL.</p>
+        <pre><code>{
+  "name": "netcalc",
+  "url": "https://devnet.netcalc.org/mcp",
+  "transport": "streamable-http"
+}</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Документація для моделей</h2>
+        <ul class="clean-list">
+          <li><a href="https://devnet.netcalc.org/llms.txt"><code>https://devnet.netcalc.org/llms.txt</code></a></li>
+          <li><a href="https://devnet.netcalc.org/llms-full.txt"><code>https://devnet.netcalc.org/llms-full.txt</code></a></li>
+          <li><a href="https://devnet.netcalc.org/openapi.json"><code>https://devnet.netcalc.org/openapi.json</code></a></li>
+        </ul>
+        <p><code>llms-full.txt</code> — повний опис форматів, операцій, цін і помилок. Його можна дати агенту як контекст.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>HTTP API</h2>
+        <p>Базова адреса: <code>https://devnet.netcalc.org</code>.</p>
+        <ul class="clean-list">
+          <li><code>POST /v1/tasks</code> — надіслати сценарій кроків.</li>
+          <li><code>POST /v1/tasks?dry_run=1</code> — перевірка й ціна без запуску.</li>
+          <li><code>GET /v1/tasks/{id}</code> — отримати статус і результат задачі.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Приклад на Python</h2>
+        <p class="section-intro">Та сама задача, що на головній, лише зі стандартною бібліотекою Python (<code>urllib</code>).</p>
+        <pre><code>import json
+import urllib.request
+
+task = {
+    "steps": [
+        {
+            "op": "OP_MATRIX_MULTIPLY",
+            "input_left": "attach:a",
+            "input_right": "attach:t",
+            "input_left_rows": 64,
+            "input_left_cols": 64,
+            "input_right_rows": 64,
+            "input_right_cols": 64,
+            "output": "result",
+        }
+    ],
+    "attachments": {
+        "a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
+        "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}},
+    },
+}
+
+req = urllib.request.Request(
+    "https://devnet.netcalc.org/v1/tasks?wait=10",
+    data=json.dumps(task).encode("utf-8"),
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+
+with urllib.request.urlopen(req, timeout=60) as resp:
+    print(json.dumps(json.load(resp), indent=2))
+</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Групи операцій</h2>
+        <ul class="clean-list">
+          <li>Щільна лінійна алгебра (GEMM, Cholesky, власні значення, SVD, МНК)</li>
+          <li>FFT і згортки</li>
+          <li>Розріджені й PDE-розв'язувачі</li>
+          <li>Монте-Карло</li>
+          <li>N-body</li>
+          <li>Точна цілочисельна арифметика (модульна, NTT-поліноми)</li>
+          <li>Символьна математика GiNaC</li>
+        </ul>
+        <p>Повний список — у <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
+        <a href="pricing.html">Ціни</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

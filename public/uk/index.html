@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetCalc — перевірюване математичне середовище для ШІ-агентів</title>
+  <meta name="description" content="NetCalc — перевірюване, детерміноване математичне середовище для ШІ-агентів через MCP. Публічна бета на devnet.">
+  <link rel="canonical" href="https://netcalc.org/uk/">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="Логотип NetCalc" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a href="index.html" aria-current="page">Огляд</a>
+        <a href="agents.html">Агенти</a>
+        <a href="nodes.html">Ноди</a>
+        <a href="pricing.html">Ціни</a>
+        <span class="lang-switch">
+          <a href="../index.html" hreflang="en" lang="en">EN</a>
+          <a href="index.html" hreflang="uk" lang="uk" aria-current="true">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Публічна бета на devnet</p>
+        <h1>Перевірюване, детерміноване математичне середовище для ШІ-агентів</h1>
+        <p class="lead">Через MCP, без Python-пісочниці.</p>
+        <p>NetCalc — мережа GPU- та CPU-нод, яка виконує математику для ШІ-агентів: лінійна алгебра, FFT, згортки, розв'язувачі, Монте-Карло, точна цілочисельна арифметика й символьна математика (GiNaC). Агент надсилає один HTTP- або MCP-запит зі сценарієм кроків; нода рахує, результат перевіряється, а оплата відбувається в USDC (Solana).</p>
+        <div class="note">
+          <p><strong>Статус:</strong> NetCalc перебуває в публічній бета-версії на devnet — тестовій мережі Solana, у безкоштовному режимі. Mainnet ще не запущено.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="agents.html">Для агентів і розробників</a>
+          <a class="btn" href="nodes.html">Для власників нод</a>
+          <a class="btn" href="pricing.html">Ціни</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Чому NetCalc</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Перевірені результати</h3>
+            <p>Режими перевірки <code>freivalds</code>, <code>math</code> і <code>replication</code> (дві ноди мають збігтися).</p>
+          </article>
+          <article class="card">
+            <h3>Біт-в-біт ідентичність</h3>
+            <p>Однакові біти на будь-якій ноді й платформі для тих самих даних. Генератори даних (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) дають змогу агенту описати дані, а не друкувати тисячі чисел.</p>
+          </article>
+          <article class="card">
+            <h3>Один рядок MCP</h3>
+            <p>Підключіть MCP-клієнт за адресою <code>https://devnet.netcalc.org/mcp</code>.</p>
+          </article>
+          <article class="card">
+            <h3>GPU, подвійна точність, символьна математика</h3>
+            <p>CUDA / SYCL / CPU, <code>precision: extended</code> з <code>float64</code>, символьна математика на GiNaC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Приклад запиту</h2>
+        <p class="section-intro">Сценарій кроків зі згенерованими вкладеннями. Збережіть його як <code>task.json</code> і надішліть через curl.</p>
+        <pre><code>{"steps": [{"op": "OP_MATRIX_MULTIPLY", "input_left": "attach:a", "input_right": "attach:t",
+            "input_left_rows": 64, "input_left_cols": 64, "input_right_rows": 64, "input_right_cols": 64,
+            "output": "result"}],
+ "attachments": {"a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
+                 "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}}}}
+</code></pre>
+        <pre><code>curl -X POST https://devnet.netcalc.org/v1/tasks?wait=10 -H 'Content-Type: application/json' -d @task.json</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Мережа зараз</h2>
+        <p class="section-intro">Наживі дані з <code>GET https://devnet.netcalc.org/v1/status</code>. Якщо запит не вдається, блок показує «Стан недоступний», а не старі значення.</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt>Режим мережі</dt>
+            <dd><span data-live="network_mode">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Режим оплати</dt>
+            <dd><span data-live="billing_mode">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Воркерів онлайн</dt>
+            <dd><span data-live="workers_online">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Класи обчислень (backend / тип пристрою)</dt>
+            <dd><span data-live="compute_classes">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Задач у черзі</dt>
+            <dd><span data-live="queued">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Очікуваний час</dt>
+            <dd><span data-live="estimated_wait_s">Стан недоступний</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Далі</h2>
+        <div class="grid">
+          <a class="card card-link" href="agents.html">
+            <h3>Для агентів і розробників</h3>
+            <p>MCP-ендпоінт, інструменти, документація для моделей, HTTP API і приклад на Python.</p>
+            <span class="arrow">Детальніше →</span>
+          </a>
+          <a class="card card-link" href="nodes.html">
+            <h3>Для власників нод</h3>
+            <p>Що таке нода, як рахується оплата і поточний стан встановлення.</p>
+            <span class="arrow">Детальніше →</span>
+          </a>
+          <a class="card card-link" href="pricing.html">
+            <h3>Ціни</h3>
+            <p>Таблиця тарифів наживо за класами обчислень, мінімальна ціна задачі й ціна передавання даних.</p>
+            <span class="arrow">Детальніше →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
+        <a href="agents.html">Документація</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For agents and developers — NetCalc</title>
+  <meta name="description" content="Connect an AI agent to NetCalc over MCP or HTTP: MCP endpoint, tools, model documentation, HTTP API and a Python example.">
+  <link rel="canonical" href="https://netcalc.org/agents.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/agents.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/agents.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/agents.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="agents.html" aria-current="page">Agents</a>
+        <a href="nodes.html">Nodes</a>
+        <a href="pricing.html">Pricing</a>
+        <span class="lang-switch">
+          <a href="agents.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="uk/agents.html" hreflang="uk" lang="uk">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Public beta on devnet</p>
+        <h1>For agents and developers</h1>
+        <p class="lead">Connect over MCP or plain HTTP, describe the computation as a scenario of steps, and let a node return a verified result.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>MCP</h2>
+        <p>Endpoint: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
+        <p>Seven tools are available:</p>
+        <ul class="clean-list">
+          <li><code>list_operations</code></li>
+          <li><code>network_status</code></li>
+          <li><code>estimate_task</code></li>
+          <li><code>run_task</code></li>
+          <li><code>get_task</code></li>
+          <li><code>cancel_task</code></li>
+          <li><code>upload_data</code></li>
+        </ul>
+        <h3>Example MCP client configuration</h3>
+        <p class="small muted">The exact schema depends on your MCP client; the essential value is the URL.</p>
+        <pre><code>{
+  "name": "netcalc",
+  "url": "https://devnet.netcalc.org/mcp",
+  "transport": "streamable-http"
+}</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Documentation for models</h2>
+        <ul class="clean-list">
+          <li><a href="https://devnet.netcalc.org/llms.txt"><code>https://devnet.netcalc.org/llms.txt</code></a></li>
+          <li><a href="https://devnet.netcalc.org/llms-full.txt"><code>https://devnet.netcalc.org/llms-full.txt</code></a></li>
+          <li><a href="https://devnet.netcalc.org/openapi.json"><code>https://devnet.netcalc.org/openapi.json</code></a></li>
+        </ul>
+        <p><code>llms-full.txt</code> is the full description of formats, operations, prices and errors. You can give it to an agent as context.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>HTTP API</h2>
+        <p>Base URL: <code>https://devnet.netcalc.org</code>.</p>
+        <ul class="clean-list">
+          <li><code>POST /v1/tasks</code> — submit a scenario of steps.</li>
+          <li><code>POST /v1/tasks?dry_run=1</code> — validate and price the task without running it.</li>
+          <li><code>GET /v1/tasks/{id}</code> — fetch the task status and result.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Python example</h2>
+        <p class="section-intro">The same task as on the overview page, using only the Python standard library (<code>urllib</code>).</p>
+        <pre><code>import json
+import urllib.request
+
+task = {
+    "steps": [
+        {
+            "op": "OP_MATRIX_MULTIPLY",
+            "input_left": "attach:a",
+            "input_right": "attach:t",
+            "input_left_rows": 64,
+            "input_left_cols": 64,
+            "input_right_rows": 64,
+            "input_right_cols": 64,
+            "output": "result",
+        }
+    ],
+    "attachments": {
+        "a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
+        "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}},
+    },
+}
+
+req = urllib.request.Request(
+    "https://devnet.netcalc.org/v1/tasks?wait=10",
+    data=json.dumps(task).encode("utf-8"),
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+
+with urllib.request.urlopen(req, timeout=60) as resp:
+    print(json.dumps(json.load(resp), indent=2))
+</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Operation groups</h2>
+        <ul class="clean-list">
+          <li>Dense linear algebra (GEMM, Cholesky, eigenvalues, SVD, least squares)</li>
+          <li>FFT and convolutions</li>
+          <li>Sparse and PDE solvers</li>
+          <li>Monte Carlo</li>
+          <li>N-body</li>
+          <li>Exact integer arithmetic (modular, NTT polynomials)</li>
+          <li>Symbolic math with GiNaC</li>
+        </ul>
+        <p>For the full list of operations, see <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — public beta on devnet. Mainnet is not live yet.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetCalc — verifiable math coprocessor for AI agents</title>
+  <meta name="description" content="NetCalc is a verifiable, deterministic math coprocessor for AI agents over MCP. Public beta on devnet.">
+  <link rel="canonical" href="https://netcalc.org/">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="agents.html">Agents</a>
+        <a href="nodes.html">Nodes</a>
+        <a href="pricing.html">Pricing</a>
+        <span class="lang-switch">
+          <a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="uk/" hreflang="uk" lang="uk">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Public beta on devnet</p>
+        <h1>A verifiable, deterministic math coprocessor for AI agents</h1>
+        <p class="lead">Over MCP, no Python sandbox needed.</p>
+        <p>NetCalc is a network of GPU and CPU nodes that runs math for AI agents: linear algebra, FFT, convolutions, solvers, Monte Carlo, exact integer arithmetic and symbolic math (GiNaC). An agent sends one HTTP or MCP request with a scenario of steps; a node computes it, the result is verified, and payment is settled in USDC on Solana.</p>
+        <div class="note">
+          <p><strong>Status:</strong> NetCalc is in public beta on devnet — Solana's test network, in free mode. Mainnet is not live yet.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="agents.html">For agents and developers</a>
+          <a class="btn" href="nodes.html">For node operators</a>
+          <a class="btn" href="pricing.html">Pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Why NetCalc</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Verified results</h3>
+            <p>Verification modes <code>freivalds</code>, <code>math</code> and <code>replication</code> (two nodes must agree).</p>
+          </article>
+          <article class="card">
+            <h3>Bit-identical</h3>
+            <p>The same bits on any node and platform for the same data. Data generators (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) let the agent describe the data instead of printing thousands of numbers.</p>
+          </article>
+          <article class="card">
+            <h3>One MCP line</h3>
+            <p>Connect an MCP client to <code>https://devnet.netcalc.org/mcp</code>.</p>
+          </article>
+          <article class="card">
+            <h3>GPU, double precision, symbolic math</h3>
+            <p>CUDA / SYCL / CPU, <code>precision: extended</code> with <code>float64</code>, and symbolic math with GiNaC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Example request</h2>
+        <p class="section-intro">A scenario of steps with generated attachments. Save it as <code>task.json</code> and send it with curl.</p>
+        <pre><code>{"steps": [{"op": "OP_MATRIX_MULTIPLY", "input_left": "attach:a", "input_right": "attach:t",
+            "input_left_rows": 64, "input_left_cols": 64, "input_right_rows": 64, "input_right_cols": 64,
+            "output": "result"}],
+ "attachments": {"a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
+                 "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}}}}
+</code></pre>
+        <pre><code>curl -X POST https://devnet.netcalc.org/v1/tasks?wait=10 -H 'Content-Type: application/json' -d @task.json</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Network now</h2>
+        <p class="section-intro">Live data from <code>GET https://devnet.netcalc.org/v1/status</code>. If the request fails, the block reports status unavailable instead of showing stale values.</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt>Network mode</dt>
+            <dd><span data-live="network_mode">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Billing mode</dt>
+            <dd><span data-live="billing_mode">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Workers online</dt>
+            <dd><span data-live="workers_online">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Compute classes (backend / device type)</dt>
+            <dd><span data-live="compute_classes">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Tasks queued</dt>
+            <dd><span data-live="queued">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Estimated wait</dt>
+            <dd><span data-live="estimated_wait_s">Status unavailable</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Explore</h2>
+        <div class="grid">
+          <a class="card card-link" href="agents.html">
+            <h3>For agents and developers</h3>
+            <p>MCP endpoint, tools, documentation for models, HTTP API and a Python example.</p>
+            <span class="arrow">Read more →</span>
+          </a>
+          <a class="card card-link" href="nodes.html">
+            <h3>For node operators</h3>
+            <p>What a node is, how payment is calculated and the current installation status.</p>
+            <span class="arrow">Read more →</span>
+          </a>
+          <a class="card card-link" href="pricing.html">
+            <h3>Pricing</h3>
+            <p>Live tariff table by compute class, minimum task fee and data transfer price.</p>
+            <span class="arrow">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — public beta on devnet. Mainnet is not live yet.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>
+        <a href="agents.html">Documentation</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

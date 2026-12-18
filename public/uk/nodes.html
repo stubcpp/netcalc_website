@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Для власників нод — NetCalc</title>
+  <meta name="description" content="Що таке нода NetCalc, як рахується оплата і поточний стан встановлення під час публічної бети на devnet.">
+  <link rel="canonical" href="https://netcalc.org/uk/nodes.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/nodes.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/nodes.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/nodes.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="Логотип NetCalc" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a href="index.html">Огляд</a>
+        <a href="agents.html">Агенти</a>
+        <a href="nodes.html" aria-current="page">Ноди</a>
+        <a href="pricing.html">Ціни</a>
+        <span class="lang-switch">
+          <a href="../nodes.html" hreflang="en" lang="en">EN</a>
+          <a href="nodes.html" hreflang="uk" lang="uk" aria-current="true">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Публічна бета на devnet</p>
+        <h1>Для власників нод</h1>
+        <p class="lead">Комп'ютер з NVIDIA / Intel GPU або сучасним CPU виконує задачі мережі й отримує USDC.</p>
+        <div class="note">
+          <p><strong>Статус:</strong> NetCalc перебуває в публічній бета-версії на devnet — тестовій мережі Solana, у безкоштовному режимі. Mainnet ще не запущено.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Що таке нода</h2>
+        <p>Нода — це комп'ютер з NVIDIA / Intel GPU або сучасним CPU, який виконує задачі мережі й отримує USDC.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Як рахується оплата</h2>
+        <ul class="clean-list">
+          <li>Ціна задачі = обсяг роботи × тариф.</li>
+          <li>Частина (<code>network_fee</code>) лишається мережі, решта — ноді.</li>
+          <li>Виплати з затримкою (<code>payout_delay_days</code>).</li>
+          <li>Нові ноди проходять випробувальний період (<code>probation_results</code> результатів).</li>
+        </ul>
+        <p>Ці параметри завантажуються наживо з API:</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt><code>network_fee</code></dt>
+            <dd><span data-live="network_fee">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>payout_delay_days</code></dt>
+            <dd><span data-live="payout_delay">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>probation_results</code></dt>
+            <dd><span data-live="probation">Стан недоступний</span></dd>
+          </div>
+        </dl>
+        <div class="note">
+          <p>Ніщо на цій сторінці не є обіцянкою чи прогнозом доходу. На час бети мережа працює на devnet у безкоштовному режимі. Тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Встановлення</h2>
+        <p><strong>Інсталятори з'являться згодом; на час бети ноди підключає команда.</strong></p>
+        <p class="muted">Зв'язок — через <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a> проєкту.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
+        <a href="pricing.html">Ціни</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

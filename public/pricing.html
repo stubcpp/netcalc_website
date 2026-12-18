@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing — NetCalc</title>
+  <meta name="description" content="Live NetCalc tariffs by compute class, minimum task fee and data transfer price.">
+  <link rel="canonical" href="https://netcalc.org/pricing.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/pricing.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/pricing.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="agents.html">Agents</a>
+        <a href="nodes.html">Nodes</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <span class="lang-switch">
+          <a href="pricing.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="uk/pricing.html" hreflang="uk" lang="uk">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Public beta on devnet</p>
+        <h1>Pricing</h1>
+        <p class="lead">Tariffs are loaded live from the API. In beta mode (<code>billing_mode: free</code>) tasks are free.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Tariffs by compute class</h2>
+        <p class="section-intro">Values are in micro-USDC per <code>unit_ops</code> operations (10<sup>12</sup> operations per unit), loaded live from <code>GET https://devnet.netcalc.org/v1/status</code>. If the request fails, the table reports status unavailable instead of showing stale values.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col" class="num">Real-time</th>
+                <th scope="col" class="num">Batch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE</span>
+                  <span class="tariff-desc">Floating-point on GPU / CPU</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE" data-metric="real_time">Status unavailable</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE" data-metric="batch">Status unavailable</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE_EXTENDED</span>
+                  <span class="tariff-desc">Double precision on CPU</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">Status unavailable</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE_EXTENDED" data-metric="batch">Status unavailable</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">INTEGER</span>
+                  <span class="tariff-desc">Exact integer arithmetic</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="INTEGER" data-metric="real_time">Status unavailable</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="INTEGER" data-metric="batch">Status unavailable</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">SYMBOLIC</span>
+                  <span class="tariff-desc">Symbolic math (GiNaC)</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="SYMBOLIC" data-metric="real_time">Status unavailable</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="SYMBOLIC" data-metric="batch">Status unavailable</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Fees and units</h2>
+        <p>1 USDC = 1 000 000 micro-USDC. In beta mode (<code>billing_mode: free</code>) tasks are free.</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt><code>unit_ops</code></dt>
+            <dd><span data-live="unit_ops">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>min_task_micro_usdc</code></dt>
+            <dd><span data-live="min_task">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>transfer_micro_usdc_per_mib</code></dt>
+            <dd><span data-live="transfer">Status unavailable</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>billing_mode</code></dt>
+            <dd><span data-live="billing_mode">Status unavailable</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — public beta on devnet. Mainnet is not live yet.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>
+        <a href="agents.html">Documentation</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

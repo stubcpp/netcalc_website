@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ціни — NetCalc</title>
+  <meta name="description" content="Тарифи NetCalc наживо за класами обчислень, мінімальна ціна задачі та ціна передавання даних.">
+  <link rel="canonical" href="https://netcalc.org/uk/pricing.html">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/pricing.html">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/pricing.html">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/pricing.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="Логотип NetCalc" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Головна навігація">
+        <a href="index.html">Огляд</a>
+        <a href="agents.html">Агенти</a>
+        <a href="nodes.html">Ноди</a>
+        <a href="pricing.html" aria-current="page">Ціни</a>
+        <span class="lang-switch">
+          <a href="../pricing.html" hreflang="en" lang="en">EN</a>
+          <a href="pricing.html" hreflang="uk" lang="uk" aria-current="true">УКР</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">Публічна бета на devnet</p>
+        <h1>Ціни</h1>
+        <p class="lead">Тарифи завантажуються наживо з API. У бета-режимі (<code>billing_mode: free</code>) задачі безкоштовні.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Тарифи за класами обчислень</h2>
+        <p class="section-intro">Значення — у мікро-USDC за <code>unit_ops</code> операцій (10<sup>12</sup> операцій на одиницю), наживо з <code>GET https://devnet.netcalc.org/v1/status</code>. Якщо запит не вдається, таблиця показує «Стан недоступний», а не старі значення.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Клас</th>
+                <th scope="col" class="num">Real-time</th>
+                <th scope="col" class="num">Batch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE</span>
+                  <span class="tariff-desc">Числа з плаваючою крапкою на GPU / CPU</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE" data-metric="real_time">Стан недоступний</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE" data-metric="batch">Стан недоступний</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE_EXTENDED</span>
+                  <span class="tariff-desc">Подвійна точність на CPU</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">Стан недоступний</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE_EXTENDED" data-metric="batch">Стан недоступний</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">INTEGER</span>
+                  <span class="tariff-desc">Точна цілочисельна арифметика</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="INTEGER" data-metric="real_time">Стан недоступний</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="INTEGER" data-metric="batch">Стан недоступний</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">SYMBOLIC</span>
+                  <span class="tariff-desc">Символьна математика (GiNaC)</span>
+                </td>
+                <td class="num" data-label="Real-time"><span data-tariff="SYMBOLIC" data-metric="real_time">Стан недоступний</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="SYMBOLIC" data-metric="batch">Стан недоступний</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Збори й одиниці</h2>
+        <p>1 USDC = 1 000 000 мікро-USDC. У бета-режимі (<code>billing_mode: free</code>) задачі безкоштовні.</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt><code>unit_ops</code></dt>
+            <dd><span data-live="unit_ops">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>min_task_micro_usdc</code></dt>
+            <dd><span data-live="min_task">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>transfer_micro_usdc_per_mib</code></dt>
+            <dd><span data-live="transfer">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt><code>billing_mode</code></dt>
+            <dd><span data-live="billing_mode">Стан недоступний</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
+        <a href="agents.html">Документація</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
