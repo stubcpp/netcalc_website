@@ -157,4 +157,25 @@ netcalc_website/
 
 **Звіт DeepSeek:**
 
-_(порожньо)_
+**Що зроблено**
+- `main`: початковий коміт `cc7ffa9` — лише `README.md` і `netcalc-site.md`; `origin` = `git@github.com:stubcpp/netcalc_website.git` (HTTPS-пуш без інтерактивної авторизації не працював).
+- `dev`: коміт сайту `c3bf955` (14 файлів у `public/`):
+  - `index.html`, `agents.html`, `nodes.html`, `pricing.html` (EN);
+  - `uk/index.html`, `uk/agents.html`, `uk/nodes.html`, `uk/pricing.html` (UK);
+  - `assets/style.css`, `assets/status.js`, `assets/logo.svg`, `favicon.svg`, `404.html`, `robots.txt`.
+- Автор комітів: `stubcpp <progresua@gmail.com>`.
+- Усі 4 сторінки в обох мовах, перемикач мови, `html lang`, `canonical` і `hreflang` (en / uk / x-default), світла й темна теми через `prefers-color-scheme`, один спільний `status.js`, бінарний `404.html`, без зовнішніх скриптів, шрифтів, cookie й аналітики.
+
+**Як перевірив**
+- Локальний сервер `cd public && python3 -m http.server 8000`: усі 9 HTML-сторінок відкриваються, `html5lib` без помилок, усі локальні посилання/ресурси існують, `alt` у логотипів, у прикладі на Python синтаксис валідний (`ast.parse`).
+- Без CORS (звичайний Chrome з `http://localhost:8000`): `index.html`, `nodes.html`, `pricing.html` та їхні українські версії показують «Status unavailable» / «Стан недоступний» (перевірено через `--dump-dom`: `data-status="unavailable"`, усі 6/3/12 живих полів).
+- Успішний шлях `status.js` перевірено в headless Chrome з вимкненим CORS-контролем: поля заповнилися наживо з `GET https://devnet.netcalc.org/v1/status` (режими `testnet`/`free`, 1 воркер, `cpu / cpu, cuda / gpu, sycl / gpu`, тарифи 7/3, 155/155, 93000/40000, 630/270, `unit_ops` 1000000000000, `min_task` 50, `transfer` 20, `network_fee` 0.2, `payout_delay` 7, `probation` 20).
+- Ширина 360 px (iframe 360 px, EN і UK, усі сторінки + 404): `documentElement.scrollWidth <= innerWidth`, горизонтального переповнення немає; таблиця тарифів на вузькому екрані перебудовується в картки з підписами. Візуально перевірено скриншоти 1200 px (світла/темна теми) і 360 px.
+- JSON-приклад і рядок `curl` на головній (EN/UK) збігаються з брифом символ-у-символ.
+
+**Питання й сумніви**
+- CORS на `devnet.netcalc.org` поки не ввімкнено, тому в браузері зараз очікувано «Status unavailable» / «Стан недоступний». Після додавання дозволу для `https://netcalc.org` і `http://localhost:8000` блок має запрацювати без змін у коді.
+- `network_fee` показую сирим значенням з API (`0.2`); якщо краще показувати у відсотках (`20%`) або з поясненням частки — скажіть.
+- `404.html` зробив однією двомовною сторінкою (EN + UK блоки); якщо потрібні окремі 404 для `/uk/` — уточніть.
+- `canonical`/`hreflang` вказують на `.html`-URL згідно зі структурою в брифі; якщо Cloudflare Pages має віддавати без `.html`, треба буде узгодити.
+- `favicon` зроблено як `public/favicon.svg`; окремий `favicon.ico` не додавав.
