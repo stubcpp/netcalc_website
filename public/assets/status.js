@@ -54,6 +54,25 @@
     return number + (isUk ? " днів" : " days");
   }
 
+  function probation(value) {
+    var number = asNumber(value);
+    if (number === null) {
+      return EMPTY;
+    }
+    if (isUk) {
+      var mod10 = Math.abs(number) % 10;
+      var mod100 = Math.abs(number) % 100;
+      var word = "результатів";
+      if (mod10 === 1 && mod100 !== 11) {
+        word = "результат";
+      } else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) {
+        word = "результати";
+      }
+      return number + " " + word;
+    }
+    return number + (number === 1 ? " result" : " results");
+  }
+
   function formatOps(value) {
     var number = asNumber(value);
     if (number === null) {
@@ -116,7 +135,7 @@
       network_fee: networkFeePercent,
       network_fee_sentence: networkFeeSentence,
       payout_delay: days(nodesPricing.payout_delay_days),
-      probation: text(nodesPricing.probation_results),
+      probation: probation(nodesPricing.probation_results),
       dense_example: denseExample
     };
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NetCalc — перевірюване математичне середовище для ШІ-агентів</title>
-  <meta name="description" content="NetCalc — перевірюване, детерміноване математичне середовище для ШІ-агентів через MCP. Публічна бета на devnet.">
+  <title>NetCalc — точна й перевірена математика для ШІ-агентів</title>
+  <meta name="description" content="NetCalc — точна й перевірена математика для ШІ-агентів через MCP або HTTP: лінійна алгебра, FFT, симуляції та символьна математика на розподіленій мережі персональних комп'ютерів. Публічна бета на devnet.">
   <link rel="canonical" href="https://netcalc.org/uk/">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
@@ -12,6 +12,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/status.js" defer></script>
+  <script src="../assets/demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -38,62 +39,217 @@
     <section class="hero">
       <div class="wrap">
         <p class="badge">Публічна бета на devnet</p>
-        <h1>Перевірюване, детерміноване математичне середовище для ШІ-агентів</h1>
-        <p class="lead">Через MCP, без Python-пісочниці.</p>
-        <p>NetCalc — мережа GPU- та CPU-нод, яка виконує математику для ШІ-агентів: лінійна алгебра, FFT, згортки, розв'язувачі, Монте-Карло, точна цілочисельна арифметика й символьна математика (GiNaC). Агент надсилає один HTTP- або MCP-запит зі сценарієм кроків; нода рахує, результат перевіряється, а оплата відбувається в USDC (Solana).</p>
+        <h1>Точна й перевірена математика для ШІ-агентів</h1>
+        <p class="lead">Мовні моделі можуть помилятися у складних обчисленнях. NetCalc виносить лінійну алгебру, FFT, симуляції та символьну математику на розподілену мережу персональних комп'ютерів — через один MCP- або HTTP-запит, без підняття власної Python-пісочниці.</p>
+        <p class="small muted">Мережа об'єднує дві сторони: ШІ-агенти отримують перевірені розрахунки, а власники ПК (воркери) надають потужність свого заліза для виконання задач. Що більше комп'ютерів у мережі, то вища пропускна здатність і стійкість.</p>
         <div class="note">
-          <p><strong>Статус:</strong> NetCalc перебуває в публічній бета-версії на devnet — тестовій мережі Solana, у безкоштовному режимі. Mainnet ще не запущено.</p>
+          <p><strong>Статус:</strong> публічна бета на devnet (тестова мережа Solana). Зараз усі задачі безкоштовні. Mainnet ще не запущено.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="agents.html">Для агентів і розробників</a>
-          <a class="btn" href="nodes.html">Для власників нод</a>
-          <a class="btn" href="pricing.html">Ціни</a>
+          <a class="btn btn-primary" href="agents.html">Я розробник / роблю ШІ-агента</a>
+          <a class="btn" href="nodes.html">Я власник ПК / хочу підключитись до мережі NetCalc</a>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Чому NetCalc</h2>
+        <h2>Як це працює</h2>
+        <p class="section-intro">Шлях однієї задачі від запиту ШІ-агента до перевіреного результату.</p>
+        <div class="diagram-box">
+          <div class="diagram-desktop" role="img" aria-label="Схема роботи NetCalc: ШІ-агент надсилає запит через MCP або HTTP, персональний комп'ютер у мережі виконує розрахунок за списком операцій і даними без виконуваних файлів, мережа перевіряє результат і повертає його агенту; оплата USDC — після запуску mainnet.">
+            <svg viewBox="0 0 880 180" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="nc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+                </marker>
+              </defs>
+
+              <rect x="10" y="30" width="180" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="26" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="40" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">1</text>
+              <text x="26" y="96" font-size="15" font-weight="700" fill="var(--text)">ШІ-агент</text>
+              <text x="26" y="118" font-size="12.5" fill="var(--muted)">Описує кроки задачі</text>
+              <text x="26" y="135" font-size="12.5" fill="var(--muted)">у JSON або через MCP</text>
+
+              <line x1="194" y1="90" x2="226" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="234" y="30" width="180" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="250" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="264" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">2</text>
+              <text x="250" y="96" font-size="15" font-weight="700" fill="var(--text)">Персональний ПК</text>
+              <text x="250" y="118" font-size="12.5" fill="var(--muted)">Виконує розрахунок</text>
+              <text x="250" y="135" font-size="12" fill="var(--muted)">із операцій і даних (без exe)</text>
+
+              <line x1="418" y1="90" x2="450" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="458" y="30" width="180" height="120" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <rect x="474" y="46" width="28" height="22" rx="6" fill="var(--surface)"/>
+              <text x="488" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">3</text>
+              <text x="474" y="96" font-size="15" font-weight="700" fill="var(--text)">Перевірка</text>
+              <text x="474" y="118" font-size="12.5" fill="var(--muted)">freivalds / math</text>
+              <text x="474" y="135" font-size="12.5" fill="var(--muted)">або 2× replication</text>
+
+              <line x1="642" y1="90" x2="674" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="682" y="30" width="188" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="698" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="712" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">4</text>
+              <text x="698" y="96" font-size="15" font-weight="700" fill="var(--text)">Результат</text>
+              <text x="698" y="118" font-size="12.5" fill="var(--muted)">Агент отримує відповідь</text>
+              <text x="698" y="135" font-size="12.5" fill="var(--muted)">USDC — після mainnet</text>
+            </svg>
+          </div>
+          <ol class="diagram-steps diagram-mobile">
+            <li><span class="diagram-num">1</span><div><strong>ШІ-агент</strong><span>Описує кроки задачі у JSON або через MCP.</span></div></li>
+            <li><span class="diagram-num">2</span><div><strong>Персональний ПК</strong><span>Виконує розрахунок за списком операцій і даними — без виконуваних файлів.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>freivalds / math або 2× replication.</span></div></li>
+            <li><span class="diagram-num">4</span><div><strong>Результат</strong><span>Агент отримує відповідь; оплата USDC — після запуску mainnet.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Чому це надійніше</h2>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-bad">
+            <p class="compare-label">Без NetCalc</p>
+            <h3>Модель «вгадує» або потребує пісочниці</h3>
+            <ul class="clean-list">
+              <li>Помилки у великих матрицях, FFT і точній арифметиці</li>
+              <li>Потрібно налаштовувати й захищати власний Python-контейнер</li>
+              <li>Немає незалежної перевірки правильності відповіді</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <p class="compare-label">З NetCalc</p>
+            <h3>Один запит — перевірена математика</h3>
+            <ul class="clean-list">
+              <li>Відтворювані розрахунки: ноди одного класу обчислень дають ті самі біти для тієї самої задачі</li>
+              <li>Підключення одним URL: <code>https://devnet.netcalc.org/mcp</code></li>
+              <li>Верифікація через <code>freivalds</code>, <code>math</code> або <code>replication</code></li>
+            </ul>
+          </div>
+        </div>
+
         <div class="grid grid-2">
           <article class="card">
-            <h3>Перевірені результати</h3>
-            <p>Режими перевірки <code>freivalds</code>, <code>math</code> і <code>replication</code> (дві ноди мають збігтися).</p>
+            <h3>Не просто порахували, а перевірили</h3>
+            <p>Режими перевірки <code>freivalds</code>, <code>math</code> і <code>replication</code> (два комп'ютери мають збігтися).</p>
           </article>
           <article class="card">
-            <h3>Відтворюваність за задумом</h3>
-            <p>Згенеровані вхідні дані побітово однакові на кожній ноді, ОС і під час перевірки. Ноди одного класу обчислень дають ті самі біти для тієї самої задачі, тож дві репліки можна порівняти точно. Генератори даних (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code> …) дають змогу агенту описати дані, а не друкувати тисячі чисел.</p>
+            <h3>Відтворювані вхідні дані</h3>
+            <p>Генератори (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code>) створюють ідентичні вхідні дані на кожній ноді й ОС, тож агенту не потрібно передавати тисячі чисел.</p>
           </article>
           <article class="card">
-            <h3>Один рядок MCP</h3>
-            <p>Підключіть MCP-клієнт за адресою <code>https://devnet.netcalc.org/mcp</code>.</p>
+            <h3>Підключення одним рядком</h3>
+            <p>Додайте <code>https://devnet.netcalc.org/mcp</code> до вашого MCP-клієнта.</p>
           </article>
           <article class="card">
-            <h3>GPU, подвійна точність, символьна математика</h3>
-            <p>CUDA / SYCL / CPU, <code>precision: extended</code> з <code>float64</code>, символьна математика на GiNaC.</p>
+            <h3>Справжня обчислювальна потужність</h3>
+            <p>CUDA / SYCL / CPU, подвійна точність <code>float64</code> (<code>precision: extended</code>) та символьна математика (GiNaC).</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="try-it">
+      <div class="wrap">
+        <h2>Спробуйте без налаштування MCP</h2>
+        <p class="section-intro">Готовий JSON-запит для публічного devnet. Нижче показано структуру відповіді API; щоб виконати задачу наживо, скопіюйте команду curl і запустіть її в терміналі.</p>
+
+        <div class="demo-panel">
+          <div class="demo-toolbar">
+            <button type="button" class="btn btn-primary" data-copy-request>Скопіювати JSON</button>
+            <button type="button" class="btn" data-copy-curl>Скопіювати команду curl</button>
+            <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
+          </div>
+
+          <p class="small muted demo-label">Запит (<code>task.json</code>)</p>
+          <pre><code data-demo-request>{
+  "steps": [
+    {
+      "op": "OP_MATRIX_MULTIPLY",
+      "input_left": "attach:a",
+      "input_right": "attach:t",
+      "input_left_rows": 64,
+      "input_left_cols": 64,
+      "input_right_rows": 64,
+      "input_right_cols": 64,
+      "output": "result"
+    }
+  ],
+  "attachments": {
+    "a": {
+      "generate": "random_uniform",
+      "shape": [64, 64],
+      "seed": 7,
+      "low": -1,
+      "high": 1
+    },
+    "t": {
+      "generate": "band",
+      "n": 64,
+      "diagonals": {"-1": -1, "0": 2, "1": -1}
+    }
+  }
+}</code></pre>
+
+          <p class="small muted demo-label">Приклад структури відповіді (скорочено; не живий запит)</p>
+          <pre><code data-demo-output>{
+  "task_id": "&lt;uuid&gt;",
+  "status": "done",
+  "cost": {
+    "estimate_micro_usdc": &lt;number&gt;,
+    "currency": "micro-USDC"
+  },
+  "result": {
+    "kind": "numeric",
+    "format": "float32, rows(A) x cols(B)",
+    "encoding": "base64",
+    "data": "&lt;base64&gt;"
+  },
+  "verification": {
+    "mode": "&lt;mode&gt;",
+    "exact": &lt;boolean&gt;
+  },
+  "compute_ms": &lt;number&gt;
+}</code></pre>
+
+          <details class="demo-curl">
+            <summary class="small">Показати команду curl</summary>
+            <pre><code data-demo-curl>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
+          </details>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Приклад запиту</h2>
-        <p class="section-intro">Сценарій кроків зі згенерованими вкладеннями. Збережіть його як <code>task.json</code> і надішліть через curl.</p>
-        <pre><code>{"steps": [{"op": "OP_MATRIX_MULTIPLY", "input_left": "attach:a", "input_right": "attach:t",
-            "input_left_rows": 64, "input_left_cols": 64, "input_right_rows": 64, "input_right_cols": 64,
-            "output": "result"}],
- "attachments": {"a": {"generate": "random_uniform", "shape": [64, 64], "seed": 7, "low": -1, "high": 1},
-                 "t": {"generate": "band", "n": 64, "diagonals": {"-1": -1, "0": 2, "1": -1}}}}
-</code></pre>
-        <pre><code>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
+        <h2>Для кого NetCalc</h2>
+        <p class="section-intro">Двостороння мережа: агенти створюють попит на точні обчислення, а власники ПК закривають його своїм залізом.</p>
+        <div class="grid grid-2">
+          <a class="card card-link" href="agents.html">
+            <h3>Агентам і розробникам</h3>
+            <p>Передаєте складну математику в мережу замість того, щоб тримати власну пісочницю: підключення за одним URL, 7 MCP-інструментів, <code>llms-full.txt</code> і приклад на Python.</p>
+            <span class="arrow">Перейти →</span>
+          </a>
+          <a class="card card-link" href="nodes.html">
+            <h3>Власникам ПК (воркерам)</h3>
+            <p>Надаєте потужність свого комп'ютера для задач агентів і (після запуску mainnet) отримуватимете оплату в USDC. Більше ПК у мережі — вища пропускна здатність і надійність.</p>
+            <span class="arrow">Перейти →</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <h2>Мережа зараз</h2>
-        <p class="section-intro">Наживі дані з <code>GET https://devnet.netcalc.org/v1/status</code>. Якщо запит не вдається, блок показує «Стан недоступний», а не старі значення.</p>
+        <p class="section-intro">Дані наживо з <code>GET https://devnet.netcalc.org/v1/status</code>. Якщо запит не вдається, блок показує «Стан недоступний», а не старі значення.</p>
         <dl class="stats">
           <div class="stat">
             <dt>Режим мережі</dt>
@@ -120,29 +276,6 @@
             <dd><span data-live="estimated_wait_s">Стан недоступний</span></dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>Далі</h2>
-        <div class="grid">
-          <a class="card card-link" href="agents.html">
-            <h3>Для агентів і розробників</h3>
-            <p>MCP-ендпоінт, інструменти, документація для моделей, HTTP API і приклад на Python.</p>
-            <span class="arrow">Детальніше →</span>
-          </a>
-          <a class="card card-link" href="nodes.html">
-            <h3>Для власників нод</h3>
-            <p>Що таке нода, як рахується оплата і поточний стан встановлення.</p>
-            <span class="arrow">Детальніше →</span>
-          </a>
-          <a class="card card-link" href="pricing.html">
-            <h3>Ціни</h3>
-            <p>Таблиця тарифів наживо за класами обчислень, мінімальна ціна задачі й ціна передавання даних.</p>
-            <span class="arrow">Детальніше →</span>
-          </a>
-        </div>
       </div>
     </section>
   </main>

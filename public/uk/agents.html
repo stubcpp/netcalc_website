@@ -49,13 +49,13 @@
         <p>Ендпоінт: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
         <p>Доступні сім інструментів:</p>
         <ul class="clean-list">
-          <li><code>list_operations</code></li>
-          <li><code>network_status</code></li>
-          <li><code>estimate_task</code></li>
-          <li><code>run_task</code></li>
-          <li><code>get_task</code></li>
-          <li><code>cancel_task</code></li>
-          <li><code>upload_data</code></li>
+          <li><code>list_operations</code> — список доступних математичних операцій та їхніх параметрів (можна фільтрувати через <code>op=</code> або шукати через <code>query=</code>);</li>
+          <li><code>network_status</code> — стан мережі, черга, активні класи обчислень;</li>
+          <li><code>estimate_task</code> — оцінка вартості й валідація без запуску;</li>
+          <li><code>run_task</code> — відправка задачі на обчислення;</li>
+          <li><code>get_task</code> — перевірка статусу та отримання результату;</li>
+          <li><code>cancel_task</code> — скасування задачі;</li>
+          <li><code>upload_data</code> — завантаження власних вхідних даних.</li>
         </ul>
         <h3>Приклад конфігурації MCP-клієнта</h3>
         <p class="small muted">Точна схема залежить від вашого MCP-клієнта; ключове значення — URL.</p>
@@ -127,6 +127,8 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3>Що повертає API</h3>
+        <p>У відповіді приходять ключові поля задачі: ідентифікатор і статус виконання (<code>task_id</code>, <code>status</code>), результат обчислення (<code>result</code>), дані перевірки (<code>verification</code>), час обчислення (<code>compute_ms</code>) і вартість (<code>cost</code>).</p>
       </div>
     </section>
 

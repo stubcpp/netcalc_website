@@ -49,13 +49,13 @@
         <p>Endpoint: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
         <p>Seven tools are available:</p>
         <ul class="clean-list">
-          <li><code>list_operations</code></li>
-          <li><code>network_status</code></li>
-          <li><code>estimate_task</code></li>
-          <li><code>run_task</code></li>
-          <li><code>get_task</code></li>
-          <li><code>cancel_task</code></li>
-          <li><code>upload_data</code></li>
+          <li><code>list_operations</code> — list available math operations and their parameters (filter with <code>op=</code> or search with <code>query=</code>);</li>
+          <li><code>network_status</code> — network status, queue, and active compute classes;</li>
+          <li><code>estimate_task</code> — validate and estimate cost without running;</li>
+          <li><code>run_task</code> — submit a task for execution;</li>
+          <li><code>get_task</code> — check task status and fetch the result;</li>
+          <li><code>cancel_task</code> — cancel a task;</li>
+          <li><code>upload_data</code> — upload custom input data.</li>
         </ul>
         <h3>Example MCP client configuration</h3>
         <p class="small muted">The exact schema depends on your MCP client; the essential value is the URL.</p>
@@ -127,6 +127,8 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3>What the API returns</h3>
+        <p>The response includes the task ID and execution status (<code>task_id</code>, <code>status</code>), computation result (<code>result</code>), verification details (<code>verification</code>), computation time (<code>compute_ms</code>), and cost (<code>cost</code>).</p>
       </div>
     </section>
 
