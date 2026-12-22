@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Для власників нод — NetCalc</title>
-  <meta name="description" content="Що таке нода NetCalc, як рахується оплата і поточний стан встановлення під час публічної бети на devnet.">
+  <title>Для власників персональних комп'ютерів — NetCalc</title>
+  <meta name="description" content="Як ваш персональний комп'ютер може виконувати математичні розрахунки для ШІ-агентів, коли ви ним не користуєтеся, і як рахується оплата.">
   <link rel="canonical" href="https://netcalc.org/uk/nodes">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/nodes">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/nodes">
@@ -23,8 +23,8 @@
       </a>
       <nav class="site-nav" aria-label="Головна навігація">
         <a href="index.html">Огляд</a>
-        <a href="agents.html">Агенти</a>
-        <a href="nodes.html" aria-current="page">Ноди</a>
+        <a href="agents.html">ШІ-агентам</a>
+        <a href="nodes.html" aria-current="page">Власникам ПК</a>
         <a href="pricing.html">Ціни</a>
         <span class="lang-switch">
           <a href="../nodes.html" hreflang="en" lang="en">EN</a>
@@ -38,20 +38,26 @@
     <section class="hero">
       <div class="wrap">
         <p class="badge">Публічна бета на devnet</p>
-        <h1>Для власників нод</h1>
-        <p class="lead">Перетворіть простій вашого персонального комп'ютера на корисні математичні обчислення для ШІ-агентів.</p>
+        <h1>Ваш комп'ютер може бути корисним, поки ви ним не користуєтеся</h1>
+        <p class="lead">Персональні комп'ютери рідко працюють на повну потужність. Поки ви читаєте новини, дивитеся фільм або відійшли у справах, процесор і відеокарта здебільшого відпочивають. Цей вільний час можна віддати корисній роботі — математичним розрахункам для ШІ-агентів.</p>
         <div class="note">
-          <p><strong>Статус:</strong> публічна бета на devnet (тестова мережа Solana). Зараз усі задачі безкоштовні. Mainnet ще не запущено.</p>
+          <p><strong>Де ми зараз:</strong> мережа відкрита для випробувань (публічна бета) і працює в devnet — тестовій мережі Solana, де немає справжніх грошей. Усі задачі поки безкоштовні. Робочу мережу зі справжньою оплатою (mainnet) ще не запущено.</p>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Що таке нода</h2>
-        <p>Це ваш персональний комп'ютер (з NVIDIA / Intel GPU або сучасним CPU), підключений до NetCalc. Він отримує лише списки операцій і дані для розрахунків (без виконуваних файлів), рахує їх і після перевірки отримує оплату в USDC (після запуску mainnet).</p>
+        <h2>Як це працює</h2>
+        <p>Ви підключаєте свій персональний комп'ютер до мережі NetCalc. Такий комп'ютер ми називаємо <strong>нодою</strong> (вузлом мережі). Коли якомусь ШІ-агенту потрібен складний розрахунок, мережа надсилає вашому комп'ютеру задачу, він її рахує й повертає відповідь. Мережа перевіряє відповідь, і задачу зараховано.</p>
+        <p>Для цього підійде будь-що з переліку:</p>
+        <ul class="clean-list">
+          <li>відеокарта NVIDIA;</li>
+          <li>інтегрована відеокарта Intel (вбудована в процесор багатьох ноутбуків і комп'ютерів);</li>
+          <li>сучасний процесор, навіть без окремої відеокарти.</li>
+        </ul>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="Життєвий цикл задачі на ноді: отримання задачі, обчислення за списком операцій і даними без виконуваних файлів, верифікація мережею, нарахування USDC після запуску mainnet.">
+          <div class="diagram-desktop" role="img" aria-label="Шлях задачі на вашому комп'ютері: комп'ютер отримує задачу, рахує її, мережа перевіряє відповідь, після запуску робочої мережі нараховується оплата в USDC.">
             <svg viewBox="0 0 820 110" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -59,33 +65,33 @@
                 </marker>
               </defs>
               <rect x="8" y="20" width="175" height="70" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-              <text x="95" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">1. Отримання</text>
-              <text x="95" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">Задача з черги</text>
+              <text x="95" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">1. Задача</text>
+              <text x="95" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">Надходить із мережі</text>
 
               <line x1="187" y1="55" x2="213" y2="55" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow-sm)"/>
 
               <rect x="219" y="20" width="175" height="70" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
               <text x="306" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">2. Розрахунок</text>
-              <text x="306" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">Ваш ПК: операції й дані</text>
+              <text x="306" y="70" text-anchor="middle" font-size="11.5" fill="var(--muted)">Рахує ваш комп'ютер</text>
 
               <line x1="398" y1="55" x2="424" y2="55" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow-sm)"/>
 
               <rect x="430" y="20" width="175" height="70" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="517" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">3. Верифікація</text>
-              <text x="517" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">Підтвердження результату</text>
+              <text x="517" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">3. Перевірка</text>
+              <text x="517" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">Чи правильна відповідь</text>
 
               <line x1="609" y1="55" x2="635" y2="55" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow-sm)"/>
 
               <rect x="641" y="20" width="171" height="70" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-              <text x="726" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">4. Нарахування</text>
-              <text x="726" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">USDC після mainnet</text>
+              <text x="726" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">4. Оплата</text>
+              <text x="726" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">Після запуску мережі</text>
             </svg>
           </div>
           <ol class="diagram-steps diagram-mobile">
-            <li><span class="diagram-num">1</span><div><strong>Отримання</strong><span>Задача з черги.</span></div></li>
-            <li><span class="diagram-num">2</span><div><strong>Розрахунок</strong><span>Ваш ПК (GPU/CPU) виконує список операцій над даними — без виконуваних файлів.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Верифікація</strong><span>Мережа підтверджує результат.</span></div></li>
-            <li><span class="diagram-num">4</span><div><strong>Нарахування</strong><span>USDC після перевірки (після запуску mainnet, із затримкою виплат).</span></div></li>
+            <li><span class="diagram-num">1</span><div><strong>Задача</strong><span>Надходить із мережі на ваш комп'ютер.</span></div></li>
+            <li><span class="diagram-num">2</span><div><strong>Розрахунок</strong><span>Ваш комп'ютер рахує на відеокарті або процесорі.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>Мережа з'ясовує, чи правильна відповідь.</span></div></li>
+            <li><span class="diagram-num">4</span><div><strong>Оплата</strong><span>Почнеться після запуску робочої мережі.</span></div></li>
           </ol>
         </div>
       </div>
@@ -93,45 +99,51 @@
 
     <section>
       <div class="wrap">
-        <h2>Як рахується оплата</h2>
+        <h2>Про що варто знати заздалегідь</h2>
         <ul class="clean-list">
-          <li>Ціна задачі = обсяг роботи × тариф.</li>
-          <li><span data-live="network_fee_sentence">Стан недоступний</span>.</li>
-          <li>Виплати з затримкою (<code>payout_delay_days</code>: <span data-live="payout_delay">Стан недоступний</span>) — затримка виплат потрібна для завершення верифікації й захисту від оскаржень.</li>
-          <li>Нові ноди проходять випробувальний період (<code>probation_results</code>: <span data-live="probation">Стан недоступний</span>) — перші результати нової ноди проходять перевірку, щоб мережа переконалася у стабільності й точності вашого заліза.</li>
+          <li><strong>Чужих програм ваш комп'ютер не отримує.</strong> Задача — це перелік математичних дій і числа для них, наприклад «перемножити ці дві таблиці». Рахує їх програма NetCalc, встановлена на вашому комп'ютері.</li>
+          <li><strong>Програма поступається вам місцем.</strong> Коли ви рухаєте мишкою, вона це помічає й працює приблизно вдвічі повільніше, щоб не заважати. Якщо ви не торкаєтеся комп'ютера понад п'ять хвилин, вона повертається до повної швидкості.</li>
+          <li><strong>Її можна будь-коли зупинити.</strong> Потрібна вся потужність для гри чи роботи — поставте програму на паузу.</li>
+          <li><strong>Під час розрахунків комп'ютер споживає більше електроенергії</strong> й може гучніше шуміти. У програмі можна вказати свою ціну за електроенергію та побачити, скільки приблизно коштує така робота.</li>
         </ul>
-        <p>Ці параметри завантажуються наживо з API:</p>
-        <dl class="stats">
-          <div class="stat">
-            <dt><code>network_fee</code></dt>
-            <dd><span data-live="network_fee">Стан недоступний</span></dd>
-          </div>
-          <div class="stat">
-            <dt><code>payout_delay_days</code></dt>
-            <dd><span data-live="payout_delay">Стан недоступний</span></dd>
-          </div>
-          <div class="stat">
-            <dt><code>probation_results</code></dt>
-            <dd><span data-live="probation">Стан недоступний</span></dd>
-          </div>
-        </dl>
-        <div class="note">
-          <p>Ніщо на цій сторінці не є обіцянкою чи прогнозом доходу. На час бети мережа працює на devnet у безкоштовному режимі. Тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
-        </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Встановлення</h2>
-        <p><strong>Інсталятори з'являться згодом; на час бети ноди підключає команда.</strong></p>
+        <h2>Як рахується оплата</h2>
+        <p>Оплата нараховуватиметься в USDC — це криптовалюта, прив'язана до долара США. Правила такі:</p>
+        <ul class="clean-list">
+          <li><strong>Більша задача коштує більше.</strong> Ціна залежить від обсягу обчислень: кількість роботи множиться на тариф.</li>
+          <li><strong>Більшу частину отримує власник комп'ютера.</strong> <span data-live="network_fee_sentence">Стан недоступний</span>.</li>
+          <li><strong>Гроші стають доступними не одразу.</strong> Невелика затримка потрібна, щоб завершити перевірку й розібратися зі спірними відповідями.</li>
+          <li><strong>Новачки проходять пробний період.</strong> Перші відповіді нового комп'ютера перевіряються, щоб мережа переконалася: він рахує стабільно й точно.</li>
+        </ul>
+        <p>Поточні умови мережі:</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt>Частка мережі</dt>
+            <dd><span data-live="network_fee">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Затримка виплати</dt>
+            <dd><span data-live="payout_delay">Стан недоступний</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Пробний період</dt>
+            <dd><span data-live="probation">Стан недоступний</span></dd>
+          </div>
+        </dl>
+        <div class="note">
+          <p>Ми не обіцяємо й не прогнозуємо доходу: він залежить від кількості задач, вашого комп'ютера та ціни електроенергії. Зараз мережа тестова, і оплата не нараховується справжніми грошима. Тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <p>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
         <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
         <a href="pricing.html">Ціни</a>

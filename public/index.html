@@ -24,8 +24,8 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html" aria-current="page">Overview</a>
-        <a href="agents.html">Agents</a>
-        <a href="nodes.html">Nodes</a>
+        <a href="agents.html">AI agents</a>
+        <a href="nodes.html">PC owners</a>
         <a href="pricing.html">Pricing</a>
         <span class="lang-switch">
           <a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -40,14 +40,14 @@
       <div class="wrap">
         <p class="badge">Public beta on devnet</p>
         <h1>Accurate, verified math for AI agents</h1>
-        <p class="lead">Language models can make mistakes in complex calculations. NetCalc offloads linear algebra, FFT, simulations, and symbolic math to a distributed network of personal computers — through a single MCP or HTTP request, with no Python sandbox to run.</p>
-        <p class="small muted">Two-sided network: AI agents get verified math, while PC owners (workers) contribute compute capacity for incoming tasks. More PCs in the network means higher throughput and resilience.</p>
+        <p class="lead">AI agents write well, but they can get complex calculations wrong. NetCalc does the math for them: an agent sends a task in one request (over MCP or HTTP), personal computers in the network work it out, and the agent gets back a finished, verified answer.</p>
+        <p>Two sides meet here. AI agents need accurate calculations. Home computers, meanwhile, are rarely fully busy: browsing or watching a film uses only part of what they can do. NetCalc gives that spare power something useful to work on. The more computers in the network, the more tasks it can handle.</p>
         <div class="note">
-          <p><strong>Status:</strong> public beta on devnet (Solana's test network). All tasks are currently free. Mainnet is not live yet.</p>
+          <p><strong>Where we are:</strong> the network is open for testing (public beta) and runs on devnet, Solana's test network, where no real money is used. All tasks are free for now. The live network with real payments (mainnet) has not launched yet.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="agents.html">I'm a developer / building an AI agent</a>
-          <a class="btn" href="nodes.html">I own a PC / want to run a node</a>
+          <a class="btn btn-primary" href="agents.html">I'm building an AI agent</a>
+          <a class="btn" href="nodes.html">I want to connect my computer</a>
         </div>
       </div>
     </section>
@@ -55,9 +55,9 @@
     <section>
       <div class="wrap">
         <h2>How it works</h2>
-        <p class="section-intro">The path of a single task from an AI agent request to a verified result.</p>
+        <p class="section-intro">What happens to a single task, from an AI agent's request to a verified answer.</p>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="How NetCalc works: an AI agent sends a request over MCP or HTTP, a personal computer computes it from an operation list and data without executable files, the network verifies the result, and returns it to the agent; USDC payments follow after mainnet launch.">
+          <div class="diagram-desktop" role="img" aria-label="How NetCalc works: an AI agent sends a request over MCP or HTTP, a personal computer in the network does the calculation, the network verifies the answer and returns it to the agent; USDC payments start after the live network launches.">
             <svg viewBox="0 0 880 180" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -69,17 +69,17 @@
               <rect x="26" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
               <text x="40" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">1</text>
               <text x="26" y="96" font-size="15" font-weight="700" fill="var(--text)">AI agent</text>
-              <text x="26" y="118" font-size="12.5" fill="var(--muted)">Describes task steps</text>
-              <text x="26" y="135" font-size="12.5" fill="var(--muted)">in JSON or over MCP</text>
+              <text x="26" y="118" font-size="12.5" fill="var(--muted)">Sends a task: what to</text>
+              <text x="26" y="135" font-size="12.5" fill="var(--muted)">calculate, with what data</text>
 
               <line x1="194" y1="90" x2="226" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
 
               <rect x="234" y="30" width="180" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
               <rect x="250" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
               <text x="264" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">2</text>
-              <text x="250" y="96" font-size="15" font-weight="700" fill="var(--text)">Personal PC</text>
-              <text x="250" y="118" font-size="12.5" fill="var(--muted)">Runs the computation</text>
-              <text x="250" y="135" font-size="12" fill="var(--muted)">from ops and data (no exe)</text>
+              <text x="250" y="96" font-size="15" font-weight="700" fill="var(--text)">Computer</text>
+              <text x="250" y="118" font-size="12.5" fill="var(--muted)">One of the computers</text>
+              <text x="250" y="135" font-size="12" fill="var(--muted)">in the network solves it</text>
 
               <line x1="418" y1="90" x2="450" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
 
@@ -87,8 +87,8 @@
               <rect x="474" y="46" width="28" height="22" rx="6" fill="var(--surface)"/>
               <text x="488" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">3</text>
               <text x="474" y="96" font-size="15" font-weight="700" fill="var(--text)">Verification</text>
-              <text x="474" y="118" font-size="12.5" fill="var(--muted)">freivalds / math</text>
-              <text x="474" y="135" font-size="12.5" fill="var(--muted)">or 2× replication</text>
+              <text x="474" y="118" font-size="12.5" fill="var(--muted)">The network makes sure</text>
+              <text x="474" y="135" font-size="12.5" fill="var(--muted)">the answer is right</text>
 
               <line x1="642" y1="90" x2="674" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
 
@@ -96,41 +96,42 @@
               <rect x="698" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
               <text x="712" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">4</text>
               <text x="698" y="96" font-size="15" font-weight="700" fill="var(--text)">Result</text>
-              <text x="698" y="118" font-size="12.5" fill="var(--muted)">Agent gets the answer</text>
-              <text x="698" y="135" font-size="12.5" fill="var(--muted)">USDC after mainnet</text>
+              <text x="698" y="118" font-size="12.5" fill="var(--muted)">Agent gets the answer,</text>
+              <text x="698" y="135" font-size="12.5" fill="var(--muted)">PC owner gets paid*</text>
             </svg>
           </div>
           <ol class="diagram-steps diagram-mobile">
-            <li><span class="diagram-num">1</span><div><strong>AI agent</strong><span>Describes task steps in JSON or over MCP.</span></div></li>
-            <li><span class="diagram-num">2</span><div><strong>Personal PC</strong><span>Runs the computation from an operation list and data — no executable files.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Verification</strong><span>freivalds / math or 2× replication.</span></div></li>
-            <li><span class="diagram-num">4</span><div><strong>Result</strong><span>Agent gets the answer; USDC payments follow after mainnet launch.</span></div></li>
+            <li><span class="diagram-num">1</span><div><strong>AI agent</strong><span>Sends a task: what to calculate and with what numbers.</span></div></li>
+            <li><span class="diagram-num">2</span><div><strong>Computer</strong><span>One of the computers in the network solves it. It receives only a list of math operations and numbers, never someone else's program.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Verification</strong><span>The network makes sure the answer is right.</span></div></li>
+            <li><span class="diagram-num">4</span><div><strong>Result</strong><span>The agent gets the answer, the computer's owner gets paid*.</span></div></li>
           </ol>
         </div>
+        <p class="small muted diagram-note">* Payments start after the live network (mainnet) launches. The network is in testing now, and tasks are free.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Why it's more reliable</h2>
+        <h2>Why an AI agent needs this</h2>
 
         <div class="compare-grid">
           <div class="compare-card compare-bad">
             <p class="compare-label">Without NetCalc</p>
-            <h3>The model guesses or needs a sandbox</h3>
+            <h3>The agent guesses or has to compute on its own</h3>
             <ul class="clean-list">
-              <li>Errors in large matrices, FFT, and exact arithmetic</li>
-              <li>Requires setting up and securing your own Python container</li>
-              <li>No independent verification of the result</li>
+              <li>Mistakes in large tables of numbers (matrices), signal analysis, and exact arithmetic</li>
+              <li>To compute with code, the developer must set up and secure a separate environment (a Python sandbox)</li>
+              <li>Nobody independent checks whether the answer is right</li>
             </ul>
           </div>
           <div class="compare-card compare-good">
             <p class="compare-label">With NetCalc</p>
-            <h3>One request — verified math</h3>
+            <h3>One request, one verified answer</h3>
             <ul class="clean-list">
-              <li>Reproducible results: nodes of one compute class return the same bits for the same task</li>
-              <li>One URL to connect: <code>https://devnet.netcalc.org/mcp</code></li>
-              <li>Verified via <code>freivalds</code>, <code>math</code>, or <code>replication</code></li>
+              <li>Repeatable: computers of the same class give the same answer to the same task, down to the last bit</li>
+              <li>One address is all you need to connect: <code>https://devnet.netcalc.org/mcp</code></li>
+              <li>An answer can be verified in three ways, described below</li>
             </ul>
           </div>
         </div>
@@ -138,19 +139,19 @@
         <div class="grid grid-2">
           <article class="card">
             <h3>Verified, not just computed</h3>
-            <p>Verification modes <code>freivalds</code>, <code>math</code>, and <code>replication</code> (two nodes must agree).</p>
+            <p>There is a fast check for matrix multiplication (<code>freivalds</code>), a check that puts the answer back into the original problem (<code>math</code>), and a repeat calculation on another computer, where the answers must match (<code>replication</code>).</p>
           </article>
           <article class="card">
-            <h3>Reproducible input data</h3>
-            <p>Generators (<code>random_uniform</code>, <code>band</code>, <code>random_spd</code>, <code>signal</code>) produce identical inputs on every node and OS, so agents don't need to send thousands of numbers.</p>
+            <h3>No need to send thousands of numbers</h3>
+            <p>An agent can describe its data in one line, for example "a random 1000 × 1000 matrix" (<code>random_uniform</code>). Every computer builds the same numbers from that description.</p>
           </article>
           <article class="card">
             <h3>One-line connection</h3>
-            <p>Add <code>https://devnet.netcalc.org/mcp</code> to your MCP client.</p>
+            <p>Add the address <code>https://devnet.netcalc.org/mcp</code> to the program your agent runs in (its MCP client).</p>
           </article>
           <article class="card">
-            <h3>Real compute power</h3>
-            <p>CUDA / OpenCL / CPU, <code>float64</code> double precision (<code>precision: extended</code>), and symbolic math (GiNaC).</p>
+            <h3>Graphics cards, processors, and exact math</h3>
+            <p>Tasks run on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors. Higher precision (<code>float64</code>) and work with formulas, not just numbers (GiNaC), are available too.</p>
           </article>
         </div>
       </div>
@@ -158,8 +159,8 @@
 
     <section id="try-it">
       <div class="wrap">
-        <h2>Try it without MCP</h2>
-        <p class="section-intro">A ready-to-run JSON request for the public devnet. The response below shows the API response structure; to run the task live, copy the curl command and execute it in your terminal.</p>
+        <h2>Try it yourself (for developers)</h2>
+        <p class="section-intro">This ready-made request multiplies two matrices. Save it as <code>task.json</code>, copy the curl command and run it in your terminal: the test network will do the task. Below is what an answer looks like.</p>
 
         <div class="demo-panel">
           <div class="demo-toolbar">
@@ -198,7 +199,7 @@
   }
 }</code></pre>
 
-          <p class="small muted demo-label">Example response structure (abridged; not a live run)</p>
+          <p class="small muted demo-label">What an answer looks like (shortened example)</p>
           <pre><code data-demo-output>{
   "task_id": "&lt;uuid&gt;",
   "status": "done",
@@ -230,16 +231,16 @@
     <section>
       <div class="wrap">
         <h2>Who it's for</h2>
-        <p class="section-intro">A two-sided network: agents generate demand for verified math, and PC owners supply the hardware to run it.</p>
+        <p class="section-intro">Some need accurate calculations; others have a computer with power to spare.</p>
         <div class="grid grid-2">
           <a class="card card-link" href="agents.html">
-            <h3>For agents and developers</h3>
-            <p>Offload heavy math instead of running your own sandbox: connect with one URL, 7 MCP tools, <code>llms-full.txt</code>, and a Python example.</p>
+            <h3>For AI agent developers</h3>
+            <p>Your agent hands complex math to the network and gets the answer back. The page has the address to connect to, ready-made MCP tools, a guide for language models, and a Python example.</p>
             <span class="arrow">Explore →</span>
           </a>
           <a class="card card-link" href="nodes.html">
-            <h3>For PC owners (workers)</h3>
-            <p>Contribute your computer's power to agent tasks and (after mainnet launch) receive USDC payouts. More PCs mean higher throughput and reliability.</p>
+            <h3>For owners of personal computers</h3>
+            <p>Your computer does math while you don't need it. Once the live network launches, completed and verified tasks will earn payment in USDC.</p>
             <span class="arrow">Explore →</span>
           </a>
         </div>
@@ -249,26 +250,26 @@
     <section>
       <div class="wrap">
         <h2>Network now</h2>
-        <p class="section-intro">Live data from <code>GET https://devnet.netcalc.org/v1/status</code>. If the request fails, the block reports status unavailable instead of showing stale values.</p>
+        <p class="section-intro">These figures come straight from the network when you open the page. If there is no connection, you will see "Status unavailable" rather than old numbers.</p>
         <dl class="stats">
           <div class="stat">
-            <dt>Network mode</dt>
+            <dt>Network</dt>
             <dd><span data-live="network_mode">Status unavailable</span></dd>
           </div>
           <div class="stat">
-            <dt>Billing mode</dt>
+            <dt>Payment</dt>
             <dd><span data-live="billing_mode">Status unavailable</span></dd>
           </div>
           <div class="stat">
-            <dt>Workers online</dt>
+            <dt>Computers online</dt>
             <dd><span data-live="workers_online">Status unavailable</span></dd>
           </div>
           <div class="stat">
-            <dt>Compute classes (backend / device type)</dt>
+            <dt>What they compute on</dt>
             <dd><span data-live="compute_classes">Status unavailable</span></dd>
           </div>
           <div class="stat">
-            <dt>Tasks queued</dt>
+            <dt>Tasks waiting</dt>
             <dd><span data-live="queued">Status unavailable</span></dd>
           </div>
           <div class="stat">
@@ -282,7 +283,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc — public beta on devnet. Mainnet is not live yet.</p>
+      <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
         <a href="https://github.com/stubcpp/netcalc_website">GitHub repository</a>
         <a href="agents.html">Documentation</a>

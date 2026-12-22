@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Для агентів і розробників — NetCalc</title>
+  <title>Для розробників ШІ-агентів — NetCalc</title>
   <meta name="description" content="Підключення ШІ-агента до NetCalc через MCP або HTTP: MCP-ендпоінт, інструменти, документація для моделей, HTTP API і приклад на Python.">
   <link rel="canonical" href="https://netcalc.org/uk/agents">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/agents">
@@ -23,8 +23,8 @@
       </a>
       <nav class="site-nav" aria-label="Головна навігація">
         <a href="index.html">Огляд</a>
-        <a href="agents.html" aria-current="page">Агенти</a>
-        <a href="nodes.html">Ноди</a>
+        <a href="agents.html" aria-current="page">ШІ-агентам</a>
+        <a href="nodes.html">Власникам ПК</a>
         <a href="pricing.html">Ціни</a>
         <span class="lang-switch">
           <a href="../agents.html" hreflang="en" lang="en">EN</a>
@@ -38,24 +38,24 @@
     <section class="hero">
       <div class="wrap">
         <p class="badge">Публічна бета на devnet</p>
-        <h1>Для агентів і розробників</h1>
-        <p class="lead">Підключайтеся через MCP або звичайний HTTP, описуйте обчислення як сценарій кроків, а нода поверне перевірений результат.</p>
+        <h1>Для розробників ШІ‑агентів</h1>
+        <p class="lead">Підключіть агента через MCP або звичайний HTTP і опишіть розрахунок крок за кроком. Один із комп'ютерів мережі NetCalc виконає його, а агент отримає відповідь.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <h2>MCP</h2>
-        <p>Ендпоінт: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
-        <p>Доступні сім інструментів:</p>
+        <p>Адреса для підключення: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
+        <p>Після підключення агент отримує такі інструменти:</p>
         <ul class="clean-list">
           <li><code>list_operations</code> — список доступних математичних операцій та їхніх параметрів (можна фільтрувати через <code>op=</code> або шукати через <code>query=</code>);</li>
-          <li><code>network_status</code> — стан мережі, черга, активні класи обчислень;</li>
-          <li><code>estimate_task</code> — оцінка вартості й валідація без запуску;</li>
-          <li><code>run_task</code> — відправка задачі на обчислення;</li>
-          <li><code>get_task</code> — перевірка статусу та отримання результату;</li>
-          <li><code>cancel_task</code> — скасування задачі;</li>
-          <li><code>upload_data</code> — завантаження власних вхідних даних.</li>
+          <li><code>network_status</code> — стан мережі: які комп'ютери на зв'язку, скільки задач у черзі;</li>
+          <li><code>estimate_task</code> — перевірити задачу й дізнатися ціну, нічого не запускаючи;</li>
+          <li><code>run_task</code> — надіслати задачу на виконання;</li>
+          <li><code>get_task</code> — дізнатися, чи готова задача, і забрати відповідь;</li>
+          <li><code>cancel_task</code> — скасувати задачу;</li>
+          <li><code>upload_data</code> — завантажити власні дані для розрахунку.</li>
         </ul>
         <h3>Приклад конфігурації MCP-клієнта</h3>
         <p class="small muted">Точна схема залежить від вашого MCP-клієнта; ключове значення — URL.</p>
@@ -151,7 +151,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc — публічна бета на devnet. Mainnet ще не запущено.</p>
+      <p>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
         <a href="https://github.com/stubcpp/netcalc_website">GitHub-репозиторій</a>
         <a href="pricing.html">Ціни</a>

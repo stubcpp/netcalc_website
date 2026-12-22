@@ -46,6 +46,18 @@
     return rounded + " %";
   }
 
+  // Words for the modes and devices the API names in short codes; an unknown code is shown as it is.
+  var WORDS = isUk
+    ? { testnet: "тестова", mainnet: "робоча", free: "безкоштовно", solana: "у USDC",
+        cuda: "відеокарта NVIDIA", opencl: "відеокарта", gpu: "відеокарта", cpu: "процесор" }
+    : { testnet: "test", mainnet: "live", free: "free of charge", solana: "in USDC",
+        cuda: "NVIDIA graphics card", opencl: "graphics card", gpu: "graphics card", cpu: "processor" };
+
+  function word(value) {
+    var key = String(value);
+    return Object.prototype.hasOwnProperty.call(WORDS, key) ? WORDS[key] : text(value);
+  }
+
   function days(value) {
     var number = asNumber(value);
     if (number === null) {
@@ -103,8 +115,8 @@
 
     var networkFeePercent = percent(pricing.network_fee);
     var networkFeeSentence = networkFeePercent === EMPTY ? EMPTY : (isUk
-      ? networkFeePercent + " ціни задачі лишається мережі, решта — ноді"
-      : networkFeePercent + " of the task price stays with the network, the rest goes to the node");
+      ? networkFeePercent + " ціни задачі лишається мережі, решта — власнику комп'ютера"
+      : networkFeePercent + " of the task price stays with the network, the rest goes to the computer's owner");
 
     var denseRealTime = tariffs.DENSE && tariffs.DENSE.real_time !== undefined && tariffs.DENSE.real_time !== null
       ? String(tariffs.DENSE.real_time)
@@ -118,18 +130,18 @@
       var ops = formatOps(unitOpsValue);
       if (ops !== EMPTY) {
         denseExample = isUk
-          ? "Приклад: задача на " + ops + " щільних операцій коштує " + denseRealTime + " мікро-USDC (DENSE, real-time), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC)."
-          : "Example: a task of " + ops + " dense operations costs " + denseRealTime + " micro-USDC (DENSE, real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).";
+          ? "Приклад: задача на " + ops + " звичайних операцій коштує " + denseRealTime + " мікро-USDC (терміново), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC)."
+          : "Example: a task of " + ops + " ordinary operations costs " + denseRealTime + " micro-USDC (real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).";
       }
     }
 
     var values = {
-      network_mode: text(data && data.network_mode),
-      billing_mode: text(data && data.billing_mode),
+      network_mode: word(data && data.network_mode),
+      billing_mode: word(data && data.billing_mode),
       workers_online: text(network.workers_online),
       queued: text(tasks.queued),
       estimated_wait_s: text(network.estimated_wait_s, isUk ? " с" : " s"),
-      unit_ops: text(pricing.unit_ops),
+      unit_ops: formatOps(pricing.unit_ops),
       min_task: text(pricing.min_task_micro_usdc),
       transfer: text(pricing.transfer_micro_usdc_per_mib),
       network_fee: networkFeePercent,
@@ -161,9 +173,13 @@
           if (!item) {
             continue;
           }
-          var backend = item.backend !== undefined && item.backend !== null ? String(item.backend) : "?";
-          var device = item.device_type !== undefined && item.device_type !== null ? String(item.device_type) : "?";
-          parts.push(backend + " / " + device);
+          var known = [item.backend, item.device_type].filter(function (code) {
+            return Object.prototype.hasOwnProperty.call(WORDS, String(code).toLowerCase());
+          });
+          var label = known.length ? word(String(known[0]).toLowerCase()) : text(item.backend);
+          if (parts.indexOf(label) < 0) {
+            parts.push(label);
+          }
         }
         setText(node, parts.length ? parts.join(", ") : noData);
         continue;
