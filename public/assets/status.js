@@ -114,9 +114,10 @@
     var tasks = network.tasks || {};
 
     var networkFeePercent = percent(pricing.network_fee);
-    var networkFeeSentence = networkFeePercent === EMPTY ? EMPTY : (isUk
-      ? networkFeePercent + " ціни задачі лишається мережі, решта — власнику комп'ютера"
-      : networkFeePercent + " of the task price stays with the network, the rest goes to the computer's owner");
+    var ownerSharePercent = networkFeePercent === EMPTY ? EMPTY : percent(1 - Number(pricing.network_fee));
+    var ownerShareSentence = ownerSharePercent === EMPTY ? EMPTY : (isUk
+      ? ownerSharePercent + " ціни задачі лишається власнику комп'ютера, решта — мережі"
+      : ownerSharePercent + " of the task price goes to the computer's owner, the rest to the network");
 
     var denseRealTime = tariffs.DENSE && tariffs.DENSE.real_time !== undefined && tariffs.DENSE.real_time !== null
       ? String(tariffs.DENSE.real_time)
@@ -145,7 +146,7 @@
       min_task: text(pricing.min_task_micro_usdc),
       transfer: text(pricing.transfer_micro_usdc_per_mib),
       network_fee: networkFeePercent,
-      network_fee_sentence: networkFeeSentence,
+      owner_share_sentence: ownerShareSentence,
       payout_delay: days(nodesPricing.payout_delay_days),
       probation: probation(nodesPricing.probation_results),
       dense_example: denseExample

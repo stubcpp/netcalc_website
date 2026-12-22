@@ -50,12 +50,13 @@
       <div class="wrap">
         <h2>How it works</h2>
         <p>You connect your personal computer to the NetCalc network. We call such a computer a <strong>node</strong>. When an AI agent needs a complex calculation, the network sends your computer a task; it works out the answer and sends it back. The network checks the answer, and the task is credited to you.</p>
-        <p>Any of these will do:</p>
+        <p>A computer can calculate not only on its processor but also on its graphics card. So it may have several parts able to do the work:</p>
         <ul class="clean-list">
-          <li>an NVIDIA graphics card;</li>
-          <li>Intel integrated graphics (built into the processor of many laptops and desktops);</li>
-          <li>a modern processor, even without a separate graphics card.</li>
+          <li><strong>The processor</strong>: every computer has one.</li>
+          <li><strong>Integrated graphics</strong>: built into the processor itself. NetCalc currently works with Intel graphics, found in many laptops.</li>
+          <li><strong>A separate (discrete) graphics card</strong>: a board of its own, usually the fastest of the three. NetCalc currently works with NVIDIA cards.</li>
         </ul>
+        <p>Any one of these parts will do. If you have no powerful graphics card, a modern processor is enough.</p>
         <div class="diagram-box">
           <div class="diagram-desktop" role="img" aria-label="The path of a task on your computer: the computer receives a task and solves it, the network checks the answer, and USDC payment follows once the live network launches.">
             <svg viewBox="0 0 820 110" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
@@ -115,7 +116,7 @@
         <p>Payment will be made in USDC, a cryptocurrency pegged to the US dollar. The rules are:</p>
         <ul class="clean-list">
           <li><strong>A bigger task costs more.</strong> The price depends on the amount of computation: the work done multiplied by the tariff.</li>
-          <li><strong>Most of it goes to the computer's owner.</strong> <span data-live="network_fee_sentence">Status unavailable</span>.</li>
+          <li><strong>Most of it goes to the computer's owner.</strong> <span data-live="owner_share_sentence">Status unavailable</span>.</li>
           <li><strong>The money is not available right away.</strong> The delay leaves time to finish verification and settle disputed answers.</li>
           <li><strong>Newcomers have a trial period.</strong> A new computer's first answers are checked so the network can be sure it calculates reliably and accurately.</li>
         </ul>
