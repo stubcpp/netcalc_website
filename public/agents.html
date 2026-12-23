@@ -127,8 +127,18 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3>Choosing how the answer is checked</h3>
+        <p>Add <code>options</code> to the task, next to <code>steps</code> and <code>attachments</code>:</p>
+        <pre><code>"options": {"verification": "math"}</code></pre>
+        <ul class="clean-list">
+          <li><code>freivalds</code>: a fast check of one matrix multiplication.</li>
+          <li><code>math</code>: the answer is put back into the original problem. Works for one supported operation, such as a decomposition or a linear system.</li>
+          <li><code>replication</code>: two computers of the same kind calculate the task, and their answers must match exactly.</li>
+        </ul>
+        <p>If there is no second computer for <code>replication</code>, one matrix multiplication is checked with <code>freivalds</code> instead, and <code>verification.fallback</code> in the answer says why. Other tasks get a clear error.</p>
         <h3>What the API returns</h3>
         <p>The response includes the task ID and execution status (<code>task_id</code>, <code>status</code>), computation result (<code>result</code>), verification details (<code>verification</code>), computation time (<code>compute_ms</code>), and cost (<code>cost</code>).</p>
+        <p><code>compute_ms</code> is how long the computer worked on the whole task, in milliseconds. Waiting in the queue, sending data and checking the answer are not included.</p>
       </div>
     </section>
 

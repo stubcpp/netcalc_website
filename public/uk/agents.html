@@ -127,8 +127,18 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3>Як вибрати спосіб перевірки</h3>
+        <p>Додайте до задачі <code>options</code>, поруч зі <code>steps</code> та <code>attachments</code>:</p>
+        <pre><code>"options": {"verification": "math"}</code></pre>
+        <ul class="clean-list">
+          <li><code>freivalds</code>: швидка перевірка одного множення матриць.</li>
+          <li><code>math</code>: відповідь підставляють назад в умову задачі. Працює для однієї підтримуваної операції, наприклад розкладу матриці чи системи рівнянь.</li>
+          <li><code>replication</code>: задачу рахують два однотипні комп'ютери, і відповіді мають збігтися повністю.</li>
+        </ul>
+        <p>Якщо другого комп'ютера для <code>replication</code> немає, одне множення матриць перевіряється способом <code>freivalds</code>, а поле <code>verification.fallback</code> у відповіді пояснює причину. Для інших задач прийде зрозуміла помилка.</p>
         <h3>Що повертає API</h3>
         <p>У відповіді приходять ключові поля задачі: ідентифікатор і статус виконання (<code>task_id</code>, <code>status</code>), результат обчислення (<code>result</code>), дані перевірки (<code>verification</code>), час обчислення (<code>compute_ms</code>) і вартість (<code>cost</code>).</p>
+        <p><code>compute_ms</code> показує, скільки мілісекунд комп'ютер працював над усією задачею. Очікування в черзі, пересилання даних і перевірка відповіді сюди не входять.</p>
       </div>
     </section>
 
