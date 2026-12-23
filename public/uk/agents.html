@@ -12,6 +12,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/status.js" defer></script>
+  <script src="../assets/demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -23,8 +24,8 @@
       </a>
       <nav class="site-nav" aria-label="Головна навігація">
         <a href="index.html">Огляд</a>
-        <a href="agents.html" aria-current="page">ШІ-агентам</a>
-        <a href="nodes.html">Власникам ПК</a>
+        <a href="agents.html" aria-current="page">Розробникам ШІ</a>
+        <a href="nodes.html">Власникам комп'ютерів</a>
         <a href="pricing.html">Ціни</a>
         <span class="lang-switch">
           <a href="../agents.html" hreflang="en" lang="en">EN</a>
@@ -40,6 +41,53 @@
         <p class="badge">Публічна бета на devnet</p>
         <h1>Для розробників ШІ‑агентів</h1>
         <p class="lead">Підключіть агента через MCP або звичайний HTTP і опишіть розрахунок крок за кроком. Один із комп'ютерів мережі NetCalc виконає його, а агент отримає відповідь.</p>
+        <p class="small muted">Не розробник, але маєте комп'ютер? <a href="nodes.html">Дізнайтеся, як приєднатися до мережі</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Навіщо це ШІ-агенту</h2>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-bad">
+            <p class="compare-label">Без NetCalc</p>
+            <h3>Агент вгадує або рахує власними силами</h3>
+            <ul class="clean-list">
+              <li>Помилки у великих таблицях чисел (матрицях), аналізі сигналів і точній арифметиці</li>
+              <li>Щоб рахувати кодом, розробник має налаштувати й захистити окреме середовище (Python-пісочницю)</li>
+              <li>Ніхто незалежний не перевіряє, чи правильна відповідь</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <p class="compare-label">З NetCalc</p>
+            <h3>Один запит — перевірена відповідь</h3>
+            <ul class="clean-list">
+              <li>Розрахунок можна повторити: комп'ютери одного класу дають для тієї самої задачі однакову відповідь, до останнього біта</li>
+              <li>Для підключення досить однієї адреси: <code>https://devnet.netcalc.org/mcp</code></li>
+              <li>Відповідь можна перевірити трьома способами — вони описані нижче</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Не лише порахували, а й перевірили</h3>
+            <p>Є швидка перевірка множення матриць (<code>freivalds</code>), перевірка підстановкою, коли відповідь звіряють з умовою задачі (<code>math</code>), і повторний розрахунок на іншому комп'ютері, коли відповіді мають збігтися (<code>replication</code>).</p>
+          </article>
+          <article class="card">
+            <h3>Не треба пересилати тисячі чисел</h3>
+            <p>Агент може описати дані одним рядком, наприклад «випадкова матриця 1000 × 1000» (<code>random_uniform</code>). Кожен комп'ютер створить за цим описом ті самі числа.</p>
+          </article>
+          <article class="card">
+            <h3>Підключення одним рядком</h3>
+            <p>Додайте адресу <code>https://devnet.netcalc.org/mcp</code> до програми, у якій працює ваш агент (MCP-клієнта).</p>
+          </article>
+          <article class="card">
+            <h3>Відеокарти, процесори й точна математика</h3>
+            <p>Задачі рахують відеокарти NVIDIA, інтегровані відеокарти Intel і звичайні процесори. Є підвищена точність (<code>float64</code>) і робота з формулами, а не лише з числами (GiNaC).</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -88,6 +136,77 @@
           <li><code>POST /v1/tasks?dry_run=1</code> — перевірка й ціна без запуску.</li>
           <li><code>GET /v1/tasks/{id}</code> — отримати статус і результат задачі.</li>
         </ul>
+      </div>
+    </section>
+
+    <section id="try-it">
+      <div class="wrap">
+        <h2>Спробуйте самі</h2>
+        <p class="section-intro">Це готовий запит, який множить дві матриці. Збережіть його у файл <code>task.json</code>, скопіюйте команду curl і запустіть її в терміналі — задачу виконає тестова мережа. Нижче показано, який вигляд має відповідь.</p>
+
+        <div class="demo-panel">
+          <div class="demo-toolbar">
+            <button type="button" class="btn btn-primary" data-copy-request>Скопіювати JSON</button>
+            <button type="button" class="btn" data-copy-curl>Скопіювати команду curl</button>
+            <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
+          </div>
+
+          <p class="small muted demo-label">Запит (<code>task.json</code>)</p>
+          <pre><code data-demo-request>{
+  "steps": [
+    {
+      "op": "OP_MATRIX_MULTIPLY",
+      "input_left": "attach:a",
+      "input_right": "attach:t",
+      "input_left_rows": 64,
+      "input_left_cols": 64,
+      "input_right_rows": 64,
+      "input_right_cols": 64,
+      "output": "result"
+    }
+  ],
+  "attachments": {
+    "a": {
+      "generate": "random_uniform",
+      "shape": [64, 64],
+      "seed": 7,
+      "low": -1,
+      "high": 1
+    },
+    "t": {
+      "generate": "band",
+      "n": 64,
+      "diagonals": {"-1": -1, "0": 2, "1": -1}
+    }
+  }
+}</code></pre>
+
+          <p class="small muted demo-label">Який вигляд має відповідь (скорочений приклад)</p>
+          <pre><code data-demo-output>{
+  "task_id": "&lt;uuid&gt;",
+  "status": "done",
+  "cost": {
+    "estimate_micro_usdc": &lt;number&gt;,
+    "currency": "micro-USDC"
+  },
+  "result": {
+    "kind": "numeric",
+    "format": "float32, rows(A) x cols(B)",
+    "encoding": "base64",
+    "data": "&lt;base64&gt;"
+  },
+  "verification": {
+    "mode": "&lt;mode&gt;",
+    "exact": &lt;boolean&gt;
+  },
+  "compute_ms": &lt;number&gt;
+}</code></pre>
+
+          <details class="demo-curl">
+            <summary class="small">Показати команду curl</summary>
+            <pre><code data-demo-curl>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
+          </details>
+        </div>
       </div>
     </section>
 

@@ -12,7 +12,6 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/status.js" defer></script>
-  <script src="assets/demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +23,8 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html" aria-current="page">Overview</a>
-        <a href="agents.html">AI agents</a>
-        <a href="nodes.html">PC owners</a>
+        <a href="agents.html">For AI developers</a>
+        <a href="nodes.html">For computer owners</a>
         <a href="pricing.html">Pricing</a>
         <span class="lang-switch">
           <a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -39,15 +38,33 @@
     <section class="hero">
       <div class="wrap">
         <p class="badge">Public beta on devnet</p>
-        <h1>Accurate, verified math for AI agents</h1>
-        <p class="lead">AI agents write well, but they can get complex calculations wrong. NetCalc does the math for them: an agent sends a task in one request (over MCP or HTTP), personal computers in the network work it out, and the agent gets back a finished, verified answer.</p>
-        <p>Two sides meet here. AI agents need accurate calculations. Home computers, meanwhile, are rarely fully busy: browsing or watching a film uses only part of what they can do. NetCalc gives that spare power something useful to work on. The more computers in the network, the more tasks it can handle.</p>
+        <h1>Accurate math for AI agents, done by ordinary computers</h1>
+        <p class="lead">AI agents write well, but they often get complex calculations wrong. NetCalc passes those calculations to personal computers in the network, verifies the answer and returns it to the agent.</p>
+        <p class="path-title">What brings you here?</p>
+        <div class="grid grid-2">
+          <a class="card card-link path-card" href="nodes.html">
+            <h2>I have a computer</h2>
+            <p>I want it to work in the network</p>
+            <ul class="clean-list">
+              <li>No programming needed</li>
+              <li>It calculates while you don't need it, and you can stop the program at any time</li>
+              <li>Once the live network launches, verified tasks will earn payment in USDC</li>
+            </ul>
+            <span class="arrow">How to join →</span>
+          </a>
+          <a class="card card-link path-card" href="agents.html">
+            <h2>I'm building an AI agent</h2>
+            <p>I want it to calculate without mistakes</p>
+            <ul class="clean-list">
+              <li>One address to connect, over MCP or HTTP</li>
+              <li>The network verifies the answer</li>
+              <li>All tasks are free during testing</li>
+            </ul>
+            <span class="arrow">How to connect an agent →</span>
+          </a>
+        </div>
         <div class="note">
           <p><strong>Where we are:</strong> the network is open for testing (public beta) and runs on devnet, Solana's test network, where no real money is used. All tasks are free for now. The live network with real payments (mainnet) has not launched yet.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="agents.html">I'm building an AI agent</a>
-          <a class="btn" href="nodes.html">I want to connect my computer</a>
         </div>
       </div>
     </section>
@@ -113,142 +130,6 @@
 
     <section>
       <div class="wrap">
-        <h2>Why an AI agent needs this</h2>
-
-        <div class="compare-grid">
-          <div class="compare-card compare-bad">
-            <p class="compare-label">Without NetCalc</p>
-            <h3>The agent guesses or has to compute on its own</h3>
-            <ul class="clean-list">
-              <li>Mistakes in large tables of numbers (matrices), signal analysis, and exact arithmetic</li>
-              <li>To compute with code, the developer must set up and secure a separate environment (a Python sandbox)</li>
-              <li>Nobody independent checks whether the answer is right</li>
-            </ul>
-          </div>
-          <div class="compare-card compare-good">
-            <p class="compare-label">With NetCalc</p>
-            <h3>One request, one verified answer</h3>
-            <ul class="clean-list">
-              <li>Repeatable: computers of the same class give the same answer to the same task, down to the last bit</li>
-              <li>One address is all you need to connect: <code>https://devnet.netcalc.org/mcp</code></li>
-              <li>An answer can be verified in three ways, described below</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>Verified, not just computed</h3>
-            <p>There is a fast check for matrix multiplication (<code>freivalds</code>), a check that puts the answer back into the original problem (<code>math</code>), and a repeat calculation on another computer, where the answers must match (<code>replication</code>).</p>
-          </article>
-          <article class="card">
-            <h3>No need to send thousands of numbers</h3>
-            <p>An agent can describe its data in one line, for example "a random 1000 × 1000 matrix" (<code>random_uniform</code>). Every computer builds the same numbers from that description.</p>
-          </article>
-          <article class="card">
-            <h3>One-line connection</h3>
-            <p>Add the address <code>https://devnet.netcalc.org/mcp</code> to the program your agent runs in (its MCP client).</p>
-          </article>
-          <article class="card">
-            <h3>Graphics cards, processors, and exact math</h3>
-            <p>Tasks run on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors. Higher precision (<code>float64</code>) and work with formulas, not just numbers (GiNaC), are available too.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="try-it">
-      <div class="wrap">
-        <h2>Try it yourself (for developers)</h2>
-        <p class="section-intro">This ready-made request multiplies two matrices. Save it as <code>task.json</code>, copy the curl command and run it in your terminal: the test network will do the task. Below is what an answer looks like.</p>
-
-        <div class="demo-panel">
-          <div class="demo-toolbar">
-            <button type="button" class="btn btn-primary" data-copy-request>Copy JSON</button>
-            <button type="button" class="btn" data-copy-curl>Copy curl command</button>
-            <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
-          </div>
-
-          <p class="small muted demo-label">Request (<code>task.json</code>)</p>
-          <pre><code data-demo-request>{
-  "steps": [
-    {
-      "op": "OP_MATRIX_MULTIPLY",
-      "input_left": "attach:a",
-      "input_right": "attach:t",
-      "input_left_rows": 64,
-      "input_left_cols": 64,
-      "input_right_rows": 64,
-      "input_right_cols": 64,
-      "output": "result"
-    }
-  ],
-  "attachments": {
-    "a": {
-      "generate": "random_uniform",
-      "shape": [64, 64],
-      "seed": 7,
-      "low": -1,
-      "high": 1
-    },
-    "t": {
-      "generate": "band",
-      "n": 64,
-      "diagonals": {"-1": -1, "0": 2, "1": -1}
-    }
-  }
-}</code></pre>
-
-          <p class="small muted demo-label">What an answer looks like (shortened example)</p>
-          <pre><code data-demo-output>{
-  "task_id": "&lt;uuid&gt;",
-  "status": "done",
-  "cost": {
-    "estimate_micro_usdc": &lt;number&gt;,
-    "currency": "micro-USDC"
-  },
-  "result": {
-    "kind": "numeric",
-    "format": "float32, rows(A) x cols(B)",
-    "encoding": "base64",
-    "data": "&lt;base64&gt;"
-  },
-  "verification": {
-    "mode": "&lt;mode&gt;",
-    "exact": &lt;boolean&gt;
-  },
-  "compute_ms": &lt;number&gt;
-}</code></pre>
-
-          <details class="demo-curl">
-            <summary class="small">Show curl command</summary>
-            <pre><code data-demo-curl>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>Who it's for</h2>
-        <p class="section-intro">Some need accurate calculations; others have a computer with power to spare.</p>
-        <div class="grid grid-2">
-          <a class="card card-link" href="agents.html">
-            <h3>For AI agent developers</h3>
-            <p>Your agent hands complex math to the network and gets the answer back. The page has the address to connect to, ready-made MCP tools, a guide for language models, and a Python example.</p>
-            <span class="arrow">Explore →</span>
-          </a>
-          <a class="card card-link" href="nodes.html">
-            <h3>For owners of personal computers</h3>
-            <p>Your computer does math while you don't need it. Once the live network launches, completed and verified tasks will earn payment in USDC.</p>
-            <span class="arrow">Explore →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
         <h2>Network now</h2>
         <p class="section-intro">These figures come straight from the network when you open the page. If there is no connection, you will see "Status unavailable" rather than old numbers.</p>
         <dl class="stats">
@@ -285,7 +166,8 @@
     <div class="wrap footer-inner">
       <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
-        <a href="agents.html">Documentation</a>
+        <a href="nodes.html">For computer owners</a>
+        <a href="agents.html">For AI developers</a>
       </div>
     </div>
   </footer>

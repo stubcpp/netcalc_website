@@ -12,7 +12,6 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/status.js" defer></script>
-  <script src="../assets/demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -24,8 +23,8 @@
       </a>
       <nav class="site-nav" aria-label="Головна навігація">
         <a href="index.html" aria-current="page">Огляд</a>
-        <a href="agents.html">ШІ-агентам</a>
-        <a href="nodes.html">Власникам ПК</a>
+        <a href="agents.html">Розробникам ШІ</a>
+        <a href="nodes.html">Власникам комп'ютерів</a>
         <a href="pricing.html">Ціни</a>
         <span class="lang-switch">
           <a href="../index.html" hreflang="en" lang="en">EN</a>
@@ -39,15 +38,33 @@
     <section class="hero">
       <div class="wrap">
         <p class="badge">Публічна бета на devnet</p>
-        <h1>Точна й перевірена математика для ШІ‑агентів</h1>
-        <p class="lead">ШІ-агенти добре пишуть тексти, але у складних розрахунках можуть помилятися. NetCalc рахує за них: агент надсилає задачу одним запитом (через MCP або HTTP), її виконують персональні комп'ютери учасників мережі, а агент отримує готову й перевірену відповідь.</p>
-        <p>Тут зустрічаються дві сторони. ШІ-агентам потрібні точні розрахунки. А персональні комп'ютери вдома здебільшого не завантажені на повну: переглядаючи сайти чи фільми, ми використовуємо лише частину їхньої потужності. NetCalc дає цій вільній потужності корисну роботу. Що більше комп'ютерів у мережі, то більше задач вона встигає виконати.</p>
+        <h1>Точна математика для ШІ‑агентів. Рахують звичайні комп'ютери</h1>
+        <p class="lead">ШІ-агенти добре пишуть тексти, але у складних розрахунках часто помиляються. NetCalc передає ці розрахунки персональним комп'ютерам учасників мережі, перевіряє відповідь і повертає її агенту.</p>
+        <p class="path-title">Що вас цікавить?</p>
+        <div class="grid grid-2">
+          <a class="card card-link path-card" href="nodes.html">
+            <h2>У мене є комп'ютер</h2>
+            <p>Хочу, щоб він працював у мережі</p>
+            <ul class="clean-list">
+              <li>Програмувати не потрібно</li>
+              <li>Комп'ютер рахує, коли він вам не потрібен; програму можна будь-коли зупинити</li>
+              <li>Після запуску робочої мережі за перевірені задачі нараховуватиметься оплата в USDC</li>
+            </ul>
+            <span class="arrow">Як приєднатися →</span>
+          </a>
+          <a class="card card-link path-card" href="agents.html">
+            <h2>Я створюю ШІ-агента</h2>
+            <p>Хочу, щоб він рахував без помилок</p>
+            <ul class="clean-list">
+              <li>Підключення однією адресою, через MCP або HTTP</li>
+              <li>Відповідь перевіряє мережа</li>
+              <li>Під час випробувань усі задачі безкоштовні</li>
+            </ul>
+            <span class="arrow">Як підключити агента →</span>
+          </a>
+        </div>
         <div class="note">
           <p><strong>Де ми зараз:</strong> мережа відкрита для випробувань (публічна бета) і працює в devnet — тестовій мережі Solana, де немає справжніх грошей. Усі задачі поки безкоштовні. Робочу мережу зі справжньою оплатою (mainnet) ще не запущено.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="agents.html">Я створюю ШІ-агента</a>
-          <a class="btn" href="nodes.html">Я хочу підключити свій комп'ютер</a>
         </div>
       </div>
     </section>
@@ -113,142 +130,6 @@
 
     <section>
       <div class="wrap">
-        <h2>Навіщо це ШІ-агенту</h2>
-
-        <div class="compare-grid">
-          <div class="compare-card compare-bad">
-            <p class="compare-label">Без NetCalc</p>
-            <h3>Агент вгадує або рахує власними силами</h3>
-            <ul class="clean-list">
-              <li>Помилки у великих таблицях чисел (матрицях), аналізі сигналів і точній арифметиці</li>
-              <li>Щоб рахувати кодом, розробник має налаштувати й захистити окреме середовище (Python-пісочницю)</li>
-              <li>Ніхто незалежний не перевіряє, чи правильна відповідь</li>
-            </ul>
-          </div>
-          <div class="compare-card compare-good">
-            <p class="compare-label">З NetCalc</p>
-            <h3>Один запит — перевірена відповідь</h3>
-            <ul class="clean-list">
-              <li>Розрахунок можна повторити: комп'ютери одного класу дають для тієї самої задачі однакову відповідь, до останнього біта</li>
-              <li>Для підключення досить однієї адреси: <code>https://devnet.netcalc.org/mcp</code></li>
-              <li>Відповідь можна перевірити трьома способами — вони описані нижче</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>Не лише порахували, а й перевірили</h3>
-            <p>Є швидка перевірка множення матриць (<code>freivalds</code>), перевірка підстановкою, коли відповідь звіряють з умовою задачі (<code>math</code>), і повторний розрахунок на іншому комп'ютері, коли відповіді мають збігтися (<code>replication</code>).</p>
-          </article>
-          <article class="card">
-            <h3>Не треба пересилати тисячі чисел</h3>
-            <p>Агент може описати дані одним рядком, наприклад «випадкова матриця 1000 × 1000» (<code>random_uniform</code>). Кожен комп'ютер створить за цим описом ті самі числа.</p>
-          </article>
-          <article class="card">
-            <h3>Підключення одним рядком</h3>
-            <p>Додайте адресу <code>https://devnet.netcalc.org/mcp</code> до програми, у якій працює ваш агент (MCP-клієнта).</p>
-          </article>
-          <article class="card">
-            <h3>Відеокарти, процесори й точна математика</h3>
-            <p>Задачі рахують відеокарти NVIDIA, інтегровані відеокарти Intel і звичайні процесори. Є підвищена точність (<code>float64</code>) і робота з формулами, а не лише з числами (GiNaC).</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="try-it">
-      <div class="wrap">
-        <h2>Спробуйте самі (для розробників)</h2>
-        <p class="section-intro">Це готовий запит, який множить дві матриці. Збережіть його у файл <code>task.json</code>, скопіюйте команду curl і запустіть її в терміналі — задачу виконає тестова мережа. Нижче показано, який вигляд має відповідь.</p>
-
-        <div class="demo-panel">
-          <div class="demo-toolbar">
-            <button type="button" class="btn btn-primary" data-copy-request>Скопіювати JSON</button>
-            <button type="button" class="btn" data-copy-curl>Скопіювати команду curl</button>
-            <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
-          </div>
-
-          <p class="small muted demo-label">Запит (<code>task.json</code>)</p>
-          <pre><code data-demo-request>{
-  "steps": [
-    {
-      "op": "OP_MATRIX_MULTIPLY",
-      "input_left": "attach:a",
-      "input_right": "attach:t",
-      "input_left_rows": 64,
-      "input_left_cols": 64,
-      "input_right_rows": 64,
-      "input_right_cols": 64,
-      "output": "result"
-    }
-  ],
-  "attachments": {
-    "a": {
-      "generate": "random_uniform",
-      "shape": [64, 64],
-      "seed": 7,
-      "low": -1,
-      "high": 1
-    },
-    "t": {
-      "generate": "band",
-      "n": 64,
-      "diagonals": {"-1": -1, "0": 2, "1": -1}
-    }
-  }
-}</code></pre>
-
-          <p class="small muted demo-label">Який вигляд має відповідь (скорочений приклад)</p>
-          <pre><code data-demo-output>{
-  "task_id": "&lt;uuid&gt;",
-  "status": "done",
-  "cost": {
-    "estimate_micro_usdc": &lt;number&gt;,
-    "currency": "micro-USDC"
-  },
-  "result": {
-    "kind": "numeric",
-    "format": "float32, rows(A) x cols(B)",
-    "encoding": "base64",
-    "data": "&lt;base64&gt;"
-  },
-  "verification": {
-    "mode": "&lt;mode&gt;",
-    "exact": &lt;boolean&gt;
-  },
-  "compute_ms": &lt;number&gt;
-}</code></pre>
-
-          <details class="demo-curl">
-            <summary class="small">Показати команду curl</summary>
-            <pre><code data-demo-curl>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>Для кого NetCalc</h2>
-        <p class="section-intro">Одним потрібні точні розрахунки, інші мають комп'ютер із вільною потужністю.</p>
-        <div class="grid grid-2">
-          <a class="card card-link" href="agents.html">
-            <h3>Розробникам ШІ-агентів</h3>
-            <p>Ваш агент передає складну математику мережі й отримує відповідь. На сторінці — адреса для підключення, готові інструменти MCP, опис для мовних моделей і приклад на Python.</p>
-            <span class="arrow">Перейти →</span>
-          </a>
-          <a class="card card-link" href="nodes.html">
-            <h3>Власникам персональних комп'ютерів</h3>
-            <p>Ваш комп'ютер виконує математичні розрахунки тоді, коли він вам не потрібен. Після запуску робочої мережі за виконані й перевірені задачі нараховуватиметься оплата в USDC.</p>
-            <span class="arrow">Перейти →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
         <h2>Мережа зараз</h2>
         <p class="section-intro">Ці дані надходять просто з мережі, коли ви відкриваєте сторінку. Якщо зв'язку немає, замість старих цифр ви побачите «Стан недоступний».</p>
         <dl class="stats">
@@ -285,7 +166,8 @@
     <div class="wrap footer-inner">
       <p>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
-        <a href="agents.html">Документація</a>
+        <a href="nodes.html">Власникам комп'ютерів</a>
+        <a href="agents.html">Розробникам ШІ</a>
       </div>
     </div>
   </footer>

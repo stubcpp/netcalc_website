@@ -12,6 +12,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/status.js" defer></script>
+  <script src="assets/demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,8 +24,8 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html">Overview</a>
-        <a href="agents.html" aria-current="page">AI agents</a>
-        <a href="nodes.html">PC owners</a>
+        <a href="agents.html" aria-current="page">For AI developers</a>
+        <a href="nodes.html">For computer owners</a>
         <a href="pricing.html">Pricing</a>
         <span class="lang-switch">
           <a href="agents.html" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -40,6 +41,53 @@
         <p class="badge">Public beta on devnet</p>
         <h1>For AI agent developers</h1>
         <p class="lead">Connect your agent over MCP or plain HTTP and describe the calculation step by step. One of the computers in the NetCalc network runs it, and the agent gets the answer.</p>
+        <p class="small muted">Not a developer, but have a computer? <a href="nodes.html">See how to join the network</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Why an AI agent needs this</h2>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-bad">
+            <p class="compare-label">Without NetCalc</p>
+            <h3>The agent guesses or has to compute on its own</h3>
+            <ul class="clean-list">
+              <li>Mistakes in large tables of numbers (matrices), signal analysis, and exact arithmetic</li>
+              <li>To compute with code, the developer must set up and secure a separate environment (a Python sandbox)</li>
+              <li>Nobody independent checks whether the answer is right</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <p class="compare-label">With NetCalc</p>
+            <h3>One request, one verified answer</h3>
+            <ul class="clean-list">
+              <li>Repeatable: computers of the same class give the same answer to the same task, down to the last bit</li>
+              <li>One address is all you need to connect: <code>https://devnet.netcalc.org/mcp</code></li>
+              <li>An answer can be verified in three ways, described below</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Verified, not just computed</h3>
+            <p>There is a fast check for matrix multiplication (<code>freivalds</code>), a check that puts the answer back into the original problem (<code>math</code>), and a repeat calculation on another computer, where the answers must match (<code>replication</code>).</p>
+          </article>
+          <article class="card">
+            <h3>No need to send thousands of numbers</h3>
+            <p>An agent can describe its data in one line, for example "a random 1000 × 1000 matrix" (<code>random_uniform</code>). Every computer builds the same numbers from that description.</p>
+          </article>
+          <article class="card">
+            <h3>One-line connection</h3>
+            <p>Add the address <code>https://devnet.netcalc.org/mcp</code> to the program your agent runs in (its MCP client).</p>
+          </article>
+          <article class="card">
+            <h3>Graphics cards, processors, and exact math</h3>
+            <p>Tasks run on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors. Higher precision (<code>float64</code>) and work with formulas, not just numbers (GiNaC), are available too.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -88,6 +136,77 @@
           <li><code>POST /v1/tasks?dry_run=1</code> — validate and price the task without running it.</li>
           <li><code>GET /v1/tasks/{id}</code> — fetch the task status and result.</li>
         </ul>
+      </div>
+    </section>
+
+    <section id="try-it">
+      <div class="wrap">
+        <h2>Try it yourself</h2>
+        <p class="section-intro">This ready-made request multiplies two matrices. Save it as <code>task.json</code>, copy the curl command and run it in your terminal: the test network will do the task. Below is what an answer looks like.</p>
+
+        <div class="demo-panel">
+          <div class="demo-toolbar">
+            <button type="button" class="btn btn-primary" data-copy-request>Copy JSON</button>
+            <button type="button" class="btn" data-copy-curl>Copy curl command</button>
+            <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
+          </div>
+
+          <p class="small muted demo-label">Request (<code>task.json</code>)</p>
+          <pre><code data-demo-request>{
+  "steps": [
+    {
+      "op": "OP_MATRIX_MULTIPLY",
+      "input_left": "attach:a",
+      "input_right": "attach:t",
+      "input_left_rows": 64,
+      "input_left_cols": 64,
+      "input_right_rows": 64,
+      "input_right_cols": 64,
+      "output": "result"
+    }
+  ],
+  "attachments": {
+    "a": {
+      "generate": "random_uniform",
+      "shape": [64, 64],
+      "seed": 7,
+      "low": -1,
+      "high": 1
+    },
+    "t": {
+      "generate": "band",
+      "n": 64,
+      "diagonals": {"-1": -1, "0": 2, "1": -1}
+    }
+  }
+}</code></pre>
+
+          <p class="small muted demo-label">What an answer looks like (shortened example)</p>
+          <pre><code data-demo-output>{
+  "task_id": "&lt;uuid&gt;",
+  "status": "done",
+  "cost": {
+    "estimate_micro_usdc": &lt;number&gt;,
+    "currency": "micro-USDC"
+  },
+  "result": {
+    "kind": "numeric",
+    "format": "float32, rows(A) x cols(B)",
+    "encoding": "base64",
+    "data": "&lt;base64&gt;"
+  },
+  "verification": {
+    "mode": "&lt;mode&gt;",
+    "exact": &lt;boolean&gt;
+  },
+  "compute_ms": &lt;number&gt;
+}</code></pre>
+
+          <details class="demo-curl">
+            <summary class="small">Show curl command</summary>
+            <pre><code data-demo-curl>curl -X POST 'https://devnet.netcalc.org/v1/tasks?wait=10' -H 'Content-Type: application/json' -d @task.json</code></pre>
+          </details>
+        </div>
       </div>
     </section>
 

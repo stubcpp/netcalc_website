@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --bg: #f6f8fb;
   --surface: #ffffff;
   --surface-2: #eef2f7;
@@ -12,22 +12,6 @@
   --code-bg: #edf1f7;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
   --radius: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0f18;
-    --surface: #111827;
-    --surface-2: #172033;
-    --text: #e7ecf3;
-    --muted: #a8b3c7;
-    --border: #2a364b;
-    --accent: #7fb0ff;
-    --accent-contrast: #07101f;
-    --accent-soft: #15233f;
-    --code-bg: #0d1422;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.25);
-  }
 }
 
 *,
@@ -844,4 +828,34 @@ thead th {
 
 .diagram-note {
   margin-top: 12px;
+}
+
+/* Two paths on the home page, steps on the owners' page */
+
+.path-title {
+  margin: 1.4rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.path-card {
+  border-width: 2px;
+}
+
+.path-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+}
+
+.path-card .clean-list {
+  margin-bottom: 0;
+}
+
+.path-card .arrow {
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.join-steps {
+  display: grid;
 }
