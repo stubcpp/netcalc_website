@@ -56,7 +56,7 @@
           <li><strong>Integrated graphics</strong>: built into the processor itself. NetCalc currently works with Intel graphics, found in many laptops.</li>
           <li><strong>A separate (discrete) graphics card</strong>: a board of its own, usually the fastest of the three. NetCalc currently works with NVIDIA cards.</li>
         </ul>
-        <p>Any one of these parts will do. If you have no powerful graphics card, a modern processor is enough.</p>
+        <p>One of these parts is enough. See <a href="#hardware">the table below</a> to check whether your computer will do.</p>
         <div class="diagram-box">
           <div class="diagram-desktop" role="img" aria-label="The path of a task on your computer: the computer receives a task and solves it, the network checks the answer, and USDC payment follows once the live network launches.">
             <svg viewBox="0 0 820 110" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
@@ -95,6 +95,52 @@
             <li><span class="diagram-num">4</span><div><strong>Payment</strong><span>Starts after the live network launches.</span></div></li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <div class="wrap">
+        <h2>Will my computer do?</h2>
+        <p>A simple guide: a computer no older than seven or eight years will almost certainly do. Computers with a separate NVIDIA graphics card get the most tasks.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you have</th><th>Examples</th><th>What to expect</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="What you have"><strong>An NVIDIA graphics card</strong></td>
+                <td data-label="Examples">GeForce GTX 1060 and newer, any GeForce RTX, workstation cards such as RTX A2000 or A4000</td>
+                <td data-label="What to expect"><strong>A great fit.</strong> It is the fastest at ordinary tasks, so it gets the most of them.</td>
+              </tr>
+              <tr>
+                <td data-label="What you have"><strong>A modern processor</strong> without a separate graphics card</td>
+                <td data-label="Examples">Intel Core i3, i5, i7 of the 8th generation (2018) or newer, any AMD Ryzen</td>
+                <td data-label="What to expect"><strong>Suitable.</strong> There will be fewer tasks: mostly exact whole numbers, formulas, and higher-precision calculations.</td>
+              </tr>
+              <tr>
+                <td data-label="What you have"><strong>Integrated Intel graphics</strong></td>
+                <td data-label="Examples">Intel UHD, Iris Xe, or Arc in laptops</td>
+                <td data-label="What to expect"><strong>Helps the processor,</strong> but is slow on its own, so it will not get many tasks.</td>
+              </tr>
+              <tr>
+                <td data-label="What you have"><strong>An AMD Radeon graphics card</strong></td>
+                <td data-label="Examples">Radeon RX</td>
+                <td data-label="What to expect"><strong>Not tested yet.</strong> For now, count on the processor of such a computer.</td>
+              </tr>
+              <tr>
+                <td data-label="What you have"><strong>An old or very weak computer</strong></td>
+                <td data-label="Examples">Celeron, Pentium, Atom, and computers made before 2013</td>
+                <td data-label="What to expect"><strong>Not suitable.</strong> It would calculate so slowly that the electricity would cost more than it earns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>You also need:</p>
+        <ul class="clean-list">
+          <li><strong>Memory (RAM)</strong>: 8 GB or more.</li>
+          <li><strong>Operating system</strong>: Windows 10 or 11 (64-bit) or a current Linux such as Ubuntu 24.04. There is no program for Macs, phones, or tablets yet.</li>
+          <li><strong>Internet</strong>: an ordinary home connection that does not drop often.</li>
+        </ul>
+        <p><strong>How to see what you have.</strong> In Windows, press Ctrl, Shift, and Esc together and open the Performance tab. It shows the names of the processor (CPU) and the graphics card (GPU), and the amount of memory.</p>
       </div>
     </section>
 
