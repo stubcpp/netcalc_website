@@ -62,32 +62,32 @@
                   <span class="tariff-name">DENSE</span>
                   <span class="tariff-desc">Звичайні розрахунки на відеокарті або процесорі</span>
                 </td>
-                <td class="num" data-label="Терміново"><span data-tariff="DENSE" data-metric="real_time">Стан недоступний</span></td>
-                <td class="num" data-label="Не терміново"><span data-tariff="DENSE" data-metric="batch">Стан недоступний</span></td>
+                <td class="num" data-label="Терміново"><span data-tariff="DENSE" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Не терміново"><span data-tariff="DENSE" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">DENSE_EXTENDED</span>
                   <span class="tariff-desc">Розрахунки підвищеної точності на процесорі</span>
                 </td>
-                <td class="num" data-label="Терміново"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">Стан недоступний</span></td>
-                <td class="num" data-label="Не терміново"><span data-tariff="DENSE_EXTENDED" data-metric="batch">Стан недоступний</span></td>
+                <td class="num" data-label="Терміново"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Не терміново"><span data-tariff="DENSE_EXTENDED" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">INTEGER</span>
                   <span class="tariff-desc">Точні розрахунки з цілими числами</span>
                 </td>
-                <td class="num" data-label="Терміново"><span data-tariff="INTEGER" data-metric="real_time">Стан недоступний</span></td>
-                <td class="num" data-label="Не терміново"><span data-tariff="INTEGER" data-metric="batch">Стан недоступний</span></td>
+                <td class="num" data-label="Терміново"><span data-tariff="INTEGER" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Не терміново"><span data-tariff="INTEGER" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">SYMBOLIC</span>
                   <span class="tariff-desc">Робота з формулами (GiNaC)</span>
                 </td>
-                <td class="num" data-label="Терміново"><span data-tariff="SYMBOLIC" data-metric="real_time">Стан недоступний</span></td>
-                <td class="num" data-label="Не терміново"><span data-tariff="SYMBOLIC" data-metric="batch">Стан недоступний</span></td>
+                <td class="num" data-label="Терміново"><span data-tariff="SYMBOLIC" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Не терміново"><span data-tariff="SYMBOLIC" data-metric="batch">—</span></td>
               </tr>
             </tbody>
           </table>
@@ -96,7 +96,8 @@
           <li><strong>Терміново</strong> (<code>real_time</code>) — агент чекає на відповідь просто зараз.</li>
           <li><strong>Не терміново</strong> (<code>batch</code>) — великі або масові задачі, які можуть зачекати.</li>
         </ul>
-        <p class="small muted"><span data-live="dense_example">Стан недоступний</span></p>
+        <p class="small muted"><span data-live="dense_example">—</span></p>
+        <p class="small muted live-json">Ті самі живі дані у форматі JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
 
@@ -107,21 +108,22 @@
         <dl class="stats">
           <div class="stat">
             <dt>Операцій в одиниці тарифу</dt>
-            <dd><span data-live="unit_ops">Стан недоступний</span></dd>
+            <dd><span data-live="unit_ops">—</span></dd>
           </div>
           <div class="stat">
             <dt>Найменша ціна задачі, мікро-USDC</dt>
-            <dd><span data-live="min_task">Стан недоступний</span></dd>
+            <dd><span data-live="min_task">—</span></dd>
           </div>
           <div class="stat">
             <dt>Передавання 1 МіБ даних, мікро-USDC</dt>
-            <dd><span data-live="transfer">Стан недоступний</span></dd>
+            <dd><span data-live="transfer">—</span></dd>
           </div>
           <div class="stat">
             <dt>Оплата зараз</dt>
-            <dd><span data-live="billing_mode">Стан недоступний</span></dd>
+            <dd><span data-live="billing_mode">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">Ті самі живі дані у форматі JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
   </main>

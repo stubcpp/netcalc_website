@@ -63,7 +63,7 @@
     <section>
       <div class="wrap">
         <h2>How it works</h2>
-        <p>You connect your personal computer to the NetCalc network. We call such a computer a <strong>node</strong>. When an AI agent needs a complex calculation, the network sends your computer a task; it works out the answer and sends it back. The network checks the answer, and the task is credited to you.</p>
+        <p>You connect your personal computer to the NetCalc network. We call such a computer a <strong>node</strong>. When an AI agent needs a complex calculation, the network sends your computer a task; it works out the answer and sends it back. The network can check the answer, and the task is credited to you.</p>
         <p>A computer can calculate not only on its processor but also on its graphics card. So it may have several parts able to do the work:</p>
         <ul class="clean-list">
           <li><strong>The processor</strong>: every computer has one.</li>
@@ -72,7 +72,7 @@
         </ul>
         <p>One of these parts is enough. See <a href="#hardware">the table below</a> to check whether your computer will do.</p>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="The path of a task on your computer: the computer receives a task and solves it, the network checks the answer, and USDC payment follows once the live network launches.">
+          <div class="diagram-desktop" role="img" aria-label="The path of a task on your computer: the computer receives a task and solves it, the network can check the answer, and USDC payment follows once the live network launches.">
             <svg viewBox="0 0 820 110" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -105,7 +105,7 @@
           <ol class="diagram-steps diagram-mobile">
             <li><span class="diagram-num">1</span><div><strong>Task</strong><span>Arrives on your computer from the network.</span></div></li>
             <li><span class="diagram-num">2</span><div><strong>Compute</strong><span>Your computer solves it on the graphics card or processor.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Check</strong><span>The network finds out whether the answer is right.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Check</strong><span>The network can check whether the answer is right.</span></div></li>
             <li><span class="diagram-num">4</span><div><strong>Payment</strong><span>Starts after the live network launches.</span></div></li>
           </ol>
         </div>
@@ -133,7 +133,7 @@
               <tr>
                 <td data-label="What you have"><strong>Integrated Intel graphics</strong></td>
                 <td data-label="Examples">Intel UHD, Iris Xe, or Arc in laptops</td>
-                <td data-label="What to expect"><strong>Helps the processor,</strong> but is slow on its own, so it will not get many tasks.</td>
+                <td data-label="What to expect"><strong>Suitable.</strong> Takes ordinary tasks, but is much slower than a separate card, so it will not get many.</td>
               </tr>
               <tr>
                 <td data-label="What you have"><strong>An AMD Radeon graphics card</strong></td>
@@ -176,7 +176,7 @@
         <p>Payment will be made in USDC, a cryptocurrency pegged to the US dollar. The rules are:</p>
         <ul class="clean-list">
           <li><strong>A bigger task costs more.</strong> The price depends on the amount of computation: the work done multiplied by the tariff.</li>
-          <li><strong>Most of it goes to the computer's owner.</strong> <span data-live="owner_share_sentence">Status unavailable</span>.</li>
+          <li><strong>Most of it goes to the computer's owner.</strong> <span data-live="owner_share_sentence">The current share is in the network status</span>.</li>
           <li><strong>The money is not available right away.</strong> The delay leaves time to finish verification and settle disputed answers.</li>
           <li><strong>Newcomers have a trial period.</strong> A new computer's first answers are checked so the network can be sure it calculates reliably and accurately.</li>
         </ul>
@@ -184,17 +184,18 @@
         <dl class="stats">
           <div class="stat">
             <dt>Network share</dt>
-            <dd><span data-live="network_fee">Status unavailable</span></dd>
+            <dd><span data-live="network_fee">—</span></dd>
           </div>
           <div class="stat">
             <dt>Payout delay</dt>
-            <dd><span data-live="payout_delay">Status unavailable</span></dd>
+            <dd><span data-live="payout_delay">—</span></dd>
           </div>
           <div class="stat">
             <dt>Trial period</dt>
-            <dd><span data-live="probation">Status unavailable</span></dd>
+            <dd><span data-live="probation">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">The same live figures as JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
         <div class="note">
           <p>We do not promise or forecast any income: it depends on the number of tasks, your computer, and your electricity price. The network is in testing now, and no real money is paid. Tariffs are on the <a href="pricing.html">pricing page</a>.</p>
         </div>

@@ -63,7 +63,7 @@
     <section>
       <div class="wrap">
         <h2>Як це працює</h2>
-        <p>Ви підключаєте свій персональний комп'ютер до мережі NetCalc. Такий комп'ютер ми називаємо <strong>нодою</strong> (вузлом мережі). Коли якомусь ШІ-агенту потрібен складний розрахунок, мережа надсилає вашому комп'ютеру задачу, він її рахує й повертає відповідь. Мережа перевіряє відповідь, і задачу зараховано.</p>
+        <p>Ви підключаєте свій персональний комп'ютер до мережі NetCalc. Такий комп'ютер ми називаємо <strong>нодою</strong> (вузлом мережі). Коли якомусь ШІ-агенту потрібен складний розрахунок, мережа надсилає вашому комп'ютеру задачу, він її рахує й повертає відповідь. Мережа може перевірити відповідь, і задачу зараховано.</p>
         <p>Комп'ютер може рахувати не лише на процесорі, а й на відеокарті. Тому в ньому буває кілька обчислювальних вузлів:</p>
         <ul class="clean-list">
           <li><strong>Процесор</strong> — є в кожному комп'ютері.</li>
@@ -72,7 +72,7 @@
         </ul>
         <p>Для розрахунків вистачить одного з цих вузлів. Чи підійде саме ваш комп'ютер, дивіться <a href="#hardware">в таблиці нижче</a>.</p>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="Шлях задачі на вашому комп'ютері: комп'ютер отримує задачу, рахує її, мережа перевіряє відповідь, після запуску робочої мережі нараховується оплата в USDC.">
+          <div class="diagram-desktop" role="img" aria-label="Шлях задачі на вашому комп'ютері: комп'ютер отримує задачу, рахує її, мережа може перевірити відповідь, після запуску робочої мережі нараховується оплата в USDC.">
             <svg viewBox="0 0 820 110" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -105,7 +105,7 @@
           <ol class="diagram-steps diagram-mobile">
             <li><span class="diagram-num">1</span><div><strong>Задача</strong><span>Надходить із мережі на ваш комп'ютер.</span></div></li>
             <li><span class="diagram-num">2</span><div><strong>Розрахунок</strong><span>Ваш комп'ютер рахує на відеокарті або процесорі.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>Мережа з'ясовує, чи правильна відповідь.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>Мережа може перевірити, чи правильна відповідь.</span></div></li>
             <li><span class="diagram-num">4</span><div><strong>Оплата</strong><span>Почнеться після запуску робочої мережі.</span></div></li>
           </ol>
         </div>
@@ -133,7 +133,7 @@
               <tr>
                 <td data-label="Що у вас є"><strong>Вбудована відеокарта Intel</strong></td>
                 <td data-label="Приклади">Intel UHD, Iris Xe, Arc у ноутбуках</td>
-                <td data-label="Чого чекати"><strong>Допоможе процесору,</strong> але сама по собі повільна, тому багато задач не отримає.</td>
+                <td data-label="Чого чекати"><strong>Підходить.</strong> Бере звичайні задачі, але значно повільніша за окрему відеокарту, тому багато задач не отримає.</td>
               </tr>
               <tr>
                 <td data-label="Що у вас є"><strong>Відеокарта AMD Radeon</strong></td>
@@ -176,7 +176,7 @@
         <p>Оплата нараховуватиметься в USDC — це криптовалюта, прив'язана до долара США. Правила такі:</p>
         <ul class="clean-list">
           <li><strong>Більша задача коштує більше.</strong> Ціна залежить від обсягу обчислень: кількість роботи множиться на тариф.</li>
-          <li><strong>Більшу частину отримує власник комп'ютера.</strong> <span data-live="owner_share_sentence">Стан недоступний</span>.</li>
+          <li><strong>Більшу частину отримує власник комп'ютера.</strong> <span data-live="owner_share_sentence">Поточна частка — у стані мережі</span>.</li>
           <li><strong>Гроші стають доступними не одразу.</strong> Невелика затримка потрібна, щоб завершити перевірку й розібратися зі спірними відповідями.</li>
           <li><strong>Новачки проходять пробний період.</strong> Перші відповіді нового комп'ютера перевіряються, щоб мережа переконалася: він рахує стабільно й точно.</li>
         </ul>
@@ -184,17 +184,18 @@
         <dl class="stats">
           <div class="stat">
             <dt>Частка мережі</dt>
-            <dd><span data-live="network_fee">Стан недоступний</span></dd>
+            <dd><span data-live="network_fee">—</span></dd>
           </div>
           <div class="stat">
             <dt>Затримка виплати</dt>
-            <dd><span data-live="payout_delay">Стан недоступний</span></dd>
+            <dd><span data-live="payout_delay">—</span></dd>
           </div>
           <div class="stat">
             <dt>Пробний період</dt>
-            <dd><span data-live="probation">Стан недоступний</span></dd>
+            <dd><span data-live="probation">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">Ті самі живі дані у форматі JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
         <div class="note">
           <p>Ми не обіцяємо й не прогнозуємо доходу: він залежить від кількості задач, вашого комп'ютера та ціни електроенергії. Зараз мережа тестова, і оплата не нараховується справжніми грошима. Тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
         </div>

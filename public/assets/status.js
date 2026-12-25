@@ -58,6 +58,20 @@
     return Object.prototype.hasOwnProperty.call(WORDS, key) ? WORDS[key] : text(value);
   }
 
+  // An OpenCL class is "ocl-gpu/<vendor>/<libraries>/<revision>". The value comes from the network: only a short
+  // plain name is shown for a vendor we do not know, anything else falls back to the general word.
+  var VENDORS = { nvidia: "NVIDIA", intel: "Intel", amd: "AMD" };
+
+  function openclLabel(computeClass) {
+    var parts = typeof computeClass === "string" ? computeClass.toLowerCase().split("/") : [];
+    var vendor = parts[0] === "ocl-gpu" ? parts[1] || "" : "";
+    if (vendor === "other" || !/^[a-z0-9][a-z0-9_-]{0,19}$/.test(vendor)) {
+      return WORDS.opencl;
+    }
+    var name = Object.prototype.hasOwnProperty.call(VENDORS, vendor) ? VENDORS[vendor] : vendor;
+    return isUk ? "відеокарта " + name : name + " graphics card";
+  }
+
   function days(value) {
     var number = asNumber(value);
     if (number === null) {
@@ -177,7 +191,8 @@
           var known = [item.backend, item.device_type].filter(function (code) {
             return Object.prototype.hasOwnProperty.call(WORDS, String(code).toLowerCase());
           });
-          var label = known.length ? word(String(known[0]).toLowerCase()) : text(item.backend);
+          var label = String(item.backend).toLowerCase() === "opencl" ? openclLabel(item.compute_class)
+            : known.length ? word(String(known[0]).toLowerCase()) : text(item.backend);
           if (parts.indexOf(label) < 0) {
             parts.push(label);
           }

@@ -416,6 +416,10 @@ pre code {
   color: var(--muted);
 }
 
+.stats + .live-json {
+  margin-top: 0.75rem;
+}
+
 /* Lists */
 
 .clean-list {

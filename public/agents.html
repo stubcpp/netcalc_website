@@ -61,7 +61,7 @@
           </div>
           <div class="compare-card compare-good">
             <p class="compare-label">With NetCalc</p>
-            <h3>One request, one verified answer</h3>
+            <h3>One request, one answer you can verify</h3>
             <ul class="clean-list">
               <li>Repeatable: computers of the same class give the same answer to the same task, down to the last bit</li>
               <li>One address is all you need to connect: <code>https://devnet.netcalc.org/mcp</code></li>
@@ -72,7 +72,7 @@
 
         <div class="grid grid-2">
           <article class="card">
-            <h3>Verified, not just computed</h3>
+            <h3>Not just computed: it can be verified</h3>
             <p>There is a fast check for matrix multiplication (<code>freivalds</code>), a check that puts the answer back into the original problem (<code>math</code>), and a repeat calculation on another computer, where the answers must match (<code>replication</code>).</p>
           </article>
           <article class="card">
@@ -103,7 +103,8 @@
           <li><code>run_task</code> — submit a task for execution;</li>
           <li><code>get_task</code> — check task status and fetch the result;</li>
           <li><code>cancel_task</code> — cancel a task;</li>
-          <li><code>upload_data</code> — upload custom input data.</li>
+          <li><code>upload_data</code> — upload custom input data;</li>
+          <li><code>request_operation</code> — tell the network operator which operation is missing and what you need it for (<code>name</code>, <code>use_case</code>).</li>
         </ul>
         <h3>Example MCP client configuration</h3>
         <p class="small muted">The exact schema depends on your MCP client; the essential value is the URL.</p>
@@ -254,6 +255,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li><code>math</code>: the answer is put back into the original problem. Works for one supported operation, such as a decomposition or a linear system.</li>
           <li><code>replication</code>: two computers of the same kind calculate the task, and their answers must match exactly.</li>
         </ul>
+        <p>Without this option the test network uses <code>trusted</code>: one computer calculates and the answer is not checked. Ask for a check when it matters.</p>
         <p>If there is no second computer for <code>replication</code>, one matrix multiplication is checked with <code>freivalds</code> instead, and <code>verification.fallback</code> in the answer says why. Other tasks get a clear error.</p>
         <h3>What the API returns</h3>
         <p>The response includes the task ID and execution status (<code>task_id</code>, <code>status</code>), computation result (<code>result</code>), verification details (<code>verification</code>), computation time (<code>compute_ms</code>), and cost (<code>cost</code>).</p>

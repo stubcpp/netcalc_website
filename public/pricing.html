@@ -62,32 +62,32 @@
                   <span class="tariff-name">DENSE</span>
                   <span class="tariff-desc">Ordinary calculations on a graphics card or processor</span>
                 </td>
-                <td class="num" data-label="Real-time"><span data-tariff="DENSE" data-metric="real_time">Status unavailable</span></td>
-                <td class="num" data-label="Batch"><span data-tariff="DENSE" data-metric="batch">Status unavailable</span></td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">DENSE_EXTENDED</span>
                   <span class="tariff-desc">Higher-precision calculations on a processor</span>
                 </td>
-                <td class="num" data-label="Real-time"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">Status unavailable</span></td>
-                <td class="num" data-label="Batch"><span data-tariff="DENSE_EXTENDED" data-metric="batch">Status unavailable</span></td>
+                <td class="num" data-label="Real-time"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="DENSE_EXTENDED" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">INTEGER</span>
                   <span class="tariff-desc">Exact calculations with whole numbers</span>
                 </td>
-                <td class="num" data-label="Real-time"><span data-tariff="INTEGER" data-metric="real_time">Status unavailable</span></td>
-                <td class="num" data-label="Batch"><span data-tariff="INTEGER" data-metric="batch">Status unavailable</span></td>
+                <td class="num" data-label="Real-time"><span data-tariff="INTEGER" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="INTEGER" data-metric="batch">—</span></td>
               </tr>
               <tr>
                 <td>
                   <span class="tariff-name">SYMBOLIC</span>
                   <span class="tariff-desc">Work with formulas (GiNaC)</span>
                 </td>
-                <td class="num" data-label="Real-time"><span data-tariff="SYMBOLIC" data-metric="real_time">Status unavailable</span></td>
-                <td class="num" data-label="Batch"><span data-tariff="SYMBOLIC" data-metric="batch">Status unavailable</span></td>
+                <td class="num" data-label="Real-time"><span data-tariff="SYMBOLIC" data-metric="real_time">—</span></td>
+                <td class="num" data-label="Batch"><span data-tariff="SYMBOLIC" data-metric="batch">—</span></td>
               </tr>
             </tbody>
           </table>
@@ -96,7 +96,8 @@
           <li><strong>Real-time</strong> — urgent tasks: the agent is waiting for the answer right now.</li>
           <li><strong>Batch</strong> — non-urgent or bulk tasks that can wait.</li>
         </ul>
-        <p class="small muted"><span data-live="dense_example">Status unavailable</span></p>
+        <p class="small muted"><span data-live="dense_example">—</span></p>
+        <p class="small muted live-json">The same live figures as JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
 
@@ -107,21 +108,22 @@
         <dl class="stats">
           <div class="stat">
             <dt>Operations per tariff unit</dt>
-            <dd><span data-live="unit_ops">Status unavailable</span></dd>
+            <dd><span data-live="unit_ops">—</span></dd>
           </div>
           <div class="stat">
             <dt>Minimum task price, micro-USDC</dt>
-            <dd><span data-live="min_task">Status unavailable</span></dd>
+            <dd><span data-live="min_task">—</span></dd>
           </div>
           <div class="stat">
             <dt>Transfer of 1 MiB of data, micro-USDC</dt>
-            <dd><span data-live="transfer">Status unavailable</span></dd>
+            <dd><span data-live="transfer">—</span></dd>
           </div>
           <div class="stat">
             <dt>Payment now</dt>
-            <dd><span data-live="billing_mode">Status unavailable</span></dd>
+            <dd><span data-live="billing_mode">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">The same live figures as JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
   </main>

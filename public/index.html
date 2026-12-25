@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NetCalc — accurate, verified math for AI agents</title>
-  <meta name="description" content="NetCalc is accurate, verified math for AI agents over MCP or HTTP: linear algebra, FFT, simulations and symbolic math on a distributed network of personal computers. Public beta on devnet.">
+  <title>NetCalc — accurate, verifiable math for AI agents</title>
+  <meta name="description" content="NetCalc is accurate, verifiable math for AI agents over MCP or HTTP: linear algebra, FFT, simulations and symbolic math on a distributed network of personal computers. Public beta on devnet.">
   <link rel="canonical" href="https://netcalc.org/">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
@@ -39,7 +39,7 @@
       <div class="wrap">
         <p class="badge">Public beta on devnet</p>
         <h1>Accurate math for AI agents, done by ordinary computers</h1>
-        <p class="lead">AI agents write well, but they often get complex calculations wrong. NetCalc passes those calculations to personal computers in the network, verifies the answer and returns it to the agent.</p>
+        <p class="lead">AI agents write well, but they often get complex calculations wrong. NetCalc passes those calculations to personal computers in the network, can verify the answer, and returns it to the agent.</p>
         <p class="path-title">What brings you here?</p>
         <div class="grid grid-2">
           <a class="card card-link path-card" href="nodes.html">
@@ -57,7 +57,7 @@
             <p>I want it to calculate without mistakes</p>
             <ul class="clean-list">
               <li>One address to connect, over MCP or HTTP</li>
-              <li>The network verifies the answer</li>
+              <li>The network can verify the answer</li>
               <li>All tasks are free during testing</li>
             </ul>
             <span class="arrow">How to connect an agent →</span>
@@ -72,9 +72,9 @@
     <section>
       <div class="wrap">
         <h2>How it works</h2>
-        <p class="section-intro">What happens to a single task, from an AI agent's request to a verified answer.</p>
+        <p class="section-intro">What happens to a single task, from an AI agent's request to an answer that can be verified.</p>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="How NetCalc works: an AI agent sends a request over MCP or HTTP, a personal computer in the network does the calculation, the network verifies the answer and returns it to the agent; USDC payments start after the live network launches.">
+          <div class="diagram-desktop" role="img" aria-label="How NetCalc works: an AI agent sends a request over MCP or HTTP, a personal computer in the network does the calculation, the network can verify the answer and returns it to the agent; USDC payments start after the live network launches.">
             <svg viewBox="0 0 880 180" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -104,8 +104,8 @@
               <rect x="474" y="46" width="28" height="22" rx="6" fill="var(--surface)"/>
               <text x="488" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">3</text>
               <text x="474" y="96" font-size="15" font-weight="700" fill="var(--text)">Verification</text>
-              <text x="474" y="118" font-size="12.5" fill="var(--muted)">The network makes sure</text>
-              <text x="474" y="135" font-size="12.5" fill="var(--muted)">the answer is right</text>
+              <text x="474" y="118" font-size="12.5" fill="var(--muted)">The network can</text>
+              <text x="474" y="135" font-size="12.5" fill="var(--muted)">verify the answer</text>
 
               <line x1="642" y1="90" x2="674" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
 
@@ -120,7 +120,7 @@
           <ol class="diagram-steps diagram-mobile">
             <li><span class="diagram-num">1</span><div><strong>AI agent</strong><span>Sends a task: what to calculate and with what numbers.</span></div></li>
             <li><span class="diagram-num">2</span><div><strong>Computer</strong><span>One of the computers in the network solves it. It receives only a list of math operations and numbers, never someone else's program.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Verification</strong><span>The network makes sure the answer is right.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Verification</strong><span>The network can verify the answer.</span></div></li>
             <li><span class="diagram-num">4</span><div><strong>Result</strong><span>The agent gets the answer, the computer's owner gets paid*.</span></div></li>
           </ol>
         </div>
@@ -135,29 +135,30 @@
         <dl class="stats">
           <div class="stat">
             <dt>Network</dt>
-            <dd><span data-live="network_mode">Status unavailable</span></dd>
+            <dd><span data-live="network_mode">—</span></dd>
           </div>
           <div class="stat">
             <dt>Payment</dt>
-            <dd><span data-live="billing_mode">Status unavailable</span></dd>
+            <dd><span data-live="billing_mode">—</span></dd>
           </div>
           <div class="stat">
             <dt>Computers online</dt>
-            <dd><span data-live="workers_online">Status unavailable</span></dd>
+            <dd><span data-live="workers_online">—</span></dd>
           </div>
           <div class="stat">
             <dt>What they compute on</dt>
-            <dd><span data-live="compute_classes">Status unavailable</span></dd>
+            <dd><span data-live="compute_classes">—</span></dd>
           </div>
           <div class="stat">
             <dt>Tasks waiting</dt>
-            <dd><span data-live="queued">Status unavailable</span></dd>
+            <dd><span data-live="queued">—</span></dd>
           </div>
           <div class="stat">
             <dt>Estimated wait</dt>
-            <dd><span data-live="estimated_wait_s">Status unavailable</span></dd>
+            <dd><span data-live="estimated_wait_s">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">The same live figures as JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
   </main>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NetCalc — точна й перевірена математика для ШІ-агентів</title>
-  <meta name="description" content="NetCalc — точна й перевірена математика для ШІ-агентів через MCP або HTTP: лінійна алгебра, FFT, симуляції та символьна математика на розподіленій мережі персональних комп'ютерів. Публічна бета на devnet.">
+  <title>NetCalc — точна математика з можливістю перевірки для ШІ-агентів</title>
+  <meta name="description" content="NetCalc — точна математика з можливістю перевірки для ШІ-агентів через MCP або HTTP: лінійна алгебра, FFT, симуляції та символьна математика на розподіленій мережі персональних комп'ютерів. Публічна бета на devnet.">
   <link rel="canonical" href="https://netcalc.org/uk/">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
@@ -39,7 +39,7 @@
       <div class="wrap">
         <p class="badge">Публічна бета на devnet</p>
         <h1>Точна математика для ШІ‑агентів. Рахують звичайні комп'ютери</h1>
-        <p class="lead">ШІ-агенти добре пишуть тексти, але у складних розрахунках часто помиляються. NetCalc передає ці розрахунки персональним комп'ютерам учасників мережі, перевіряє відповідь і повертає її агенту.</p>
+        <p class="lead">ШІ-агенти добре пишуть тексти, але у складних розрахунках часто помиляються. NetCalc передає ці розрахунки персональним комп'ютерам учасників мережі, може перевірити відповідь і повертає її агенту.</p>
         <p class="path-title">Що вас цікавить?</p>
         <div class="grid grid-2">
           <a class="card card-link path-card" href="nodes.html">
@@ -57,7 +57,7 @@
             <p>Хочу, щоб він рахував без помилок</p>
             <ul class="clean-list">
               <li>Підключення однією адресою, через MCP або HTTP</li>
-              <li>Відповідь перевіряє мережа</li>
+              <li>Мережа може перевірити відповідь</li>
               <li>Під час випробувань усі задачі безкоштовні</li>
             </ul>
             <span class="arrow">Як підключити агента →</span>
@@ -72,9 +72,9 @@
     <section>
       <div class="wrap">
         <h2>Як це працює</h2>
-        <p class="section-intro">Що відбувається з однією задачею — від запиту ШІ-агента до перевіреної відповіді.</p>
+        <p class="section-intro">Що відбувається з однією задачею — від запиту ШІ-агента до відповіді, яку можна перевірити.</p>
         <div class="diagram-box">
-          <div class="diagram-desktop" role="img" aria-label="Схема роботи NetCalc: ШІ-агент надсилає запит через MCP або HTTP, персональний комп'ютер учасника мережі виконує розрахунок, мережа перевіряє відповідь і повертає її агенту; оплата в USDC почнеться після запуску робочої мережі.">
+          <div class="diagram-desktop" role="img" aria-label="Схема роботи NetCalc: ШІ-агент надсилає запит через MCP або HTTP, персональний комп'ютер учасника мережі виконує розрахунок, мережа може перевірити відповідь і повертає її агенту; оплата в USDC почнеться після запуску робочої мережі.">
             <svg viewBox="0 0 880 180" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <marker id="nc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -104,8 +104,8 @@
               <rect x="474" y="46" width="28" height="22" rx="6" fill="var(--surface)"/>
               <text x="488" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">3</text>
               <text x="474" y="96" font-size="15" font-weight="700" fill="var(--text)">Перевірка</text>
-              <text x="474" y="118" font-size="12.5" fill="var(--muted)">Мережа впевнюється,</text>
-              <text x="474" y="135" font-size="12.5" fill="var(--muted)">що відповідь правильна</text>
+              <text x="474" y="118" font-size="12.5" fill="var(--muted)">Мережа може</text>
+              <text x="474" y="135" font-size="12.5" fill="var(--muted)">перевірити відповідь</text>
 
               <line x1="642" y1="90" x2="674" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
 
@@ -120,7 +120,7 @@
           <ol class="diagram-steps diagram-mobile">
             <li><span class="diagram-num">1</span><div><strong>ШІ-агент</strong><span>Надсилає задачу: що і з якими числами порахувати.</span></div></li>
             <li><span class="diagram-num">2</span><div><strong>Комп'ютер</strong><span>Хтось із учасників мережі рахує задачу. Він отримує лише перелік математичних дій і числа, а не чужі програми.</span></div></li>
-            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>Мережа впевнюється, що відповідь правильна.</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>Перевірка</strong><span>Мережа може перевірити відповідь.</span></div></li>
             <li><span class="diagram-num">4</span><div><strong>Результат</strong><span>Агент має відповідь, власник комп'ютера — оплату*.</span></div></li>
           </ol>
         </div>
@@ -135,29 +135,30 @@
         <dl class="stats">
           <div class="stat">
             <dt>Мережа</dt>
-            <dd><span data-live="network_mode">Стан недоступний</span></dd>
+            <dd><span data-live="network_mode">—</span></dd>
           </div>
           <div class="stat">
             <dt>Оплата</dt>
-            <dd><span data-live="billing_mode">Стан недоступний</span></dd>
+            <dd><span data-live="billing_mode">—</span></dd>
           </div>
           <div class="stat">
             <dt>Комп'ютерів на зв'язку</dt>
-            <dd><span data-live="workers_online">Стан недоступний</span></dd>
+            <dd><span data-live="workers_online">—</span></dd>
           </div>
           <div class="stat">
             <dt>На чому рахують</dt>
-            <dd><span data-live="compute_classes">Стан недоступний</span></dd>
+            <dd><span data-live="compute_classes">—</span></dd>
           </div>
           <div class="stat">
             <dt>Задач чекає в черзі</dt>
-            <dd><span data-live="queued">Стан недоступний</span></dd>
+            <dd><span data-live="queued">—</span></dd>
           </div>
           <div class="stat">
             <dt>Скільки чекати</dt>
-            <dd><span data-live="estimated_wait_s">Стан недоступний</span></dd>
+            <dd><span data-live="estimated_wait_s">—</span></dd>
           </div>
         </dl>
+        <p class="small muted live-json">Ті самі живі дані у форматі JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
   </main>
