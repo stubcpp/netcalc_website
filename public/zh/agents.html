@@ -26,8 +26,6 @@
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">概览</a>
         <a href="agents.html" aria-current="page">AI 开发者</a>
-        <a href="nodes.html">提供算力</a>
-        <a href="pricing.html">价格</a>
         <span class="lang-switch">
           <a href="../agents.html" hreflang="en" lang="en">EN</a>
           <a href="../uk/agents.html" hreflang="uk" lang="uk">УКР</a>
@@ -43,7 +41,10 @@
         <p class="badge">devnet 公开测试</p>
         <h1>致 AI 智能体开发者</h1>
         <p class="lead">通过 MCP 或普通 HTTP 连接您的智能体，逐步描述计算过程。NetCalc 网络中的一台电脑会完成计算，智能体得到答案。</p>
-        <p class="small muted">不是开发者，但有电脑？<a href="nodes.html">了解如何加入网络</a>。</p>
+        <div class="note" id="mainland-china">
+          <p><strong>致中国大陆的朋友：</strong>据我们了解，虚拟货币相关业务活动在中国大陆属于非法金融活动，被严格禁止。因此，身处中国大陆时，我们不建议您用自己的电脑加入网络，也不建议接受 USDC 报酬，请不要让自己承担风险。目前的测试网络完全免费，不涉及真实资金。</p>
+          <p>我们愿意与所有感兴趣的人交流：<a href="https://github.com/stubcpp/NetCalc-Release/issues/new">在 GitHub 上联系我们</a>。以上内容不是法律意见。</p>
+        </div>
       </div>
     </section>
 
@@ -437,7 +438,6 @@ with urllib.request.urlopen(req, timeout=60) as resp:
     <div class="wrap footer-inner">
       <p>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
       <div class="footer-links">
-        <a href="pricing.html">价格</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">提问</a>
       </div>
     </div>
