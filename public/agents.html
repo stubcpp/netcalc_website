@@ -40,7 +40,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Public beta on devnet</p>
+        <p class="badge" data-test-period>Public beta on devnet</p>
         <h1>For AI agent developers</h1>
         <p class="lead">Connect your agent over MCP or plain HTTP and tell it what you need to calculate. It will pass the task to the NetCalc network, one of the computers there will do the math, and the agent will get the answer.</p>
         <p class="small muted">Not a developer, but have a computer? <a href="nodes.html">See how to join the network</a>.</p>
@@ -50,7 +50,7 @@
     <section id="connect">
       <div class="wrap">
         <h2>Connect in a minute</h2>
-        <p class="section-intro">No account, no key, nothing to install. The network is in testing, so we do not charge for tasks yet; after the live network launches they will be paid (<a href="pricing.html">pricing</a>). Pick the program your agent runs in.</p>
+        <p class="section-intro" data-test-period>No account, no key, nothing to install. No fees are charged during the test period. After the live network launches, tasks will be paid at the rates on the <a href="pricing.html">pricing page</a>.</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -58,7 +58,7 @@
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>claude mcp add --transport http --scope user netcalc https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
-            <summary>Claude (web, Desktop)</summary>
+            <summary>Claude on the web and Desktop</summary>
             <p>Open <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>, press <strong>+ Add</strong> → <strong>Add custom connector</strong>, enter the address below, press <strong>Continue</strong> and choose <strong>No sign-in</strong>. In a team or a company its owner does this.</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -77,7 +77,7 @@
 }</code></pre></div>
           </details>
           <details class="connect">
-            <summary>VS Code (Copilot)</summary>
+            <summary>VS Code with Copilot</summary>
             <p>Run the command <strong>Chat: Open Customizations</strong> → <strong>MCP Servers</strong> → <strong>+</strong> in the group <strong>User</strong> → <strong>HTTP</strong>, and enter the address:</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -205,8 +205,8 @@ asyncio.run(main())</code></pre></div>
             <p class="compare-label">Without NetCalc</p>
             <h3>The agent guesses or has to compute on its own</h3>
             <ul class="clean-list">
-              <li>Mistakes in large tables of numbers (matrices), signal analysis, and exact arithmetic</li>
-              <li>To compute with code, the developer must set up and secure a separate environment (a Python sandbox)</li>
+              <li>Mistakes in matrices, signal analysis, and exact arithmetic</li>
+              <li>To compute with code, the developer must set up and secure a separate Python environment</li>
               <li>Nobody independent checks whether the answer is right</li>
             </ul>
           </div>
@@ -223,20 +223,20 @@ asyncio.run(main())</code></pre></div>
 
         <div class="grid grid-2">
           <article class="card">
-            <h3>Not just computed: it can be verified</h3>
-            <p>There is a fast check for matrix multiplication (<code>freivalds</code>), a check that puts the answer back into the original problem (<code>math</code>), and a repeat calculation on another computer, where the answers must match (<code>replication</code>).</p>
+            <h3>Answers can be verified</h3>
+            <p>The network has three checks. <code>freivalds</code> quickly checks a matrix multiplication. <code>math</code> puts the answer back into the original problem. <code>replication</code> repeats the calculation on another computer, and the answers must match.</p>
           </article>
           <article class="card">
             <h3>No need to send thousands of numbers</h3>
-            <p>An agent can describe its data in one line, for example "a random 1000 × 1000 matrix" (<code>random_uniform</code>). Every computer builds the same numbers from that description.</p>
+            <p>An agent can describe its data in one line, for example "a random 1000 × 1000 matrix". Every computer builds the same numbers from that description.</p>
           </article>
           <article class="card">
             <h3>One-line connection</h3>
-            <p>Add the address <code>https://devnet.netcalc.org/mcp</code> to the program your agent runs in (its MCP client).</p>
+            <p>Add the address <code>https://devnet.netcalc.org/mcp</code> to the program your agent runs in.</p>
           </article>
           <article class="card">
             <h3>Graphics cards, processors, and exact math</h3>
-            <p>NetCalc offers calculations on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors, higher precision (<code>float64</code>), exact whole-number arithmetic, and work with formulas (GiNaC).</p>
+            <p>NetCalc offers calculations on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors, <code>float64</code> precision, exact whole-number arithmetic, and work with formulas.</p>
           </article>
         </div>
       </div>
@@ -245,17 +245,17 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>MCP</h2>
-        <p>Address to connect to: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
+        <p>Address to connect to: <code>https://devnet.netcalc.org/mcp</code>. Connection type: Streamable HTTP.</p>
         <p>Once connected, the agent gets these tools:</p>
         <ul class="clean-list">
-          <li><code>list_operations</code> — list available math operations and their parameters (filter with <code>op=</code> or search with <code>query=</code>);</li>
+          <li><code>list_operations</code> — list available math operations and their parameters, with a search by name and description;</li>
           <li><code>network_status</code> — the state of the network: which computers are online and how many tasks are waiting;</li>
           <li><code>estimate_task</code> — check a task and learn its price without running anything;</li>
           <li><code>run_task</code> — submit a task for execution;</li>
           <li><code>get_task</code> — check task status and fetch the result;</li>
           <li><code>cancel_task</code> — cancel a task;</li>
           <li><code>upload_data</code> — upload custom input data;</li>
-          <li><code>request_operation</code> — tell the network operator which operation is missing and what you need it for (<code>name</code>, <code>use_case</code>).</li>
+          <li><code>request_operation</code> — tell the network operator which operation is missing and what you need it for.</li>
         </ul>
       </div>
     </section>
@@ -287,7 +287,7 @@ asyncio.run(main())</code></pre></div>
     <section id="try-it">
       <div class="wrap">
         <h2>Try it yourself</h2>
-        <p class="section-intro">This ready-made request multiplies two matrices. Save it as <code>task.json</code>, copy the curl command and run it in your terminal: the test network will do the task. Below is what an answer looks like.</p>
+        <p class="section-intro" data-test-period>This ready-made request multiplies two matrices. Save it as <code>task.json</code>, copy the curl command and run it in your terminal: the test network will do the task. Below is what an answer looks like.</p>
 
         <div class="demo-panel">
           <div class="demo-toolbar">
@@ -296,7 +296,7 @@ asyncio.run(main())</code></pre></div>
             <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
           </div>
 
-          <p class="small muted demo-label">Request (<code>task.json</code>)</p>
+          <p class="small muted demo-label">The request, file <code>task.json</code></p>
           <pre><code data-demo-request>{
   "steps": [
     {
@@ -326,7 +326,7 @@ asyncio.run(main())</code></pre></div>
   }
 }</code></pre>
 
-          <p class="small muted demo-label">What an answer looks like (shortened example)</p>
+          <p class="small muted demo-label">A shortened example of an answer</p>
           <pre><code data-demo-output>{
   "task_id": "&lt;uuid&gt;",
   "status": "done",
@@ -358,7 +358,7 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>Python example</h2>
-        <p class="section-intro">The same task, using only the Python standard library (<code>urllib</code>).</p>
+        <p class="section-intro">The same task, using only the Python standard library.</p>
         <pre><code>import json
 import urllib.request
 
@@ -399,10 +399,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li><code>math</code>: the answer is put back into the original problem. Works for one supported operation, such as a decomposition or a linear system.</li>
           <li><code>replication</code>: two computers of the same kind calculate the task, and their answers must match exactly.</li>
         </ul>
-        <p>Without this option the test network uses <code>trusted</code>: one computer calculates and the answer is not checked. Ask for a check when it matters.</p>
+        <p data-test-period>Without this option the test network uses <code>trusted</code>: one computer calculates and the answer is not checked. Ask for a check when it matters.</p>
         <p>If there is no second computer for <code>replication</code>, one matrix multiplication is checked with <code>freivalds</code> instead, and <code>verification.fallback</code> in the answer says why. Other tasks get a clear error.</p>
         <h3>What the API returns</h3>
-        <p>The response includes the task ID and execution status (<code>task_id</code>, <code>status</code>), computation result (<code>result</code>), verification details (<code>verification</code>), computation time (<code>compute_ms</code>), and cost (<code>cost</code>).</p>
+        <p>The main fields of the response: <code>task_id</code> is the task ID, <code>status</code> is its state, <code>result</code> is the answer, <code>verification</code> says how it was checked, <code>compute_ms</code> is the computation time, and <code>cost</code> is the price.</p>
         <p><code>compute_ms</code> is how long the computer worked on the whole task, in milliseconds. Waiting in the queue, sending data and checking the answer are not included.</p>
       </div>
     </section>
@@ -412,14 +412,14 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h2>Operation groups</h2>
         <ul class="clean-list">
           <li>Matrices: multiplication, Cholesky, eigenvalues, SVD, least squares</li>
-          <li>Vectors: sums and averages, maximum, the largest or smallest values (top-k), softmax</li>
+          <li>Vectors: sums and averages, maximum, the k largest or smallest values, softmax</li>
           <li>FFT, 2D and 3D convolutions</li>
-          <li>Sparse matrices, linear systems, differential equations (PDE)</li>
+          <li>Sparse matrices, linear systems, differential equations</li>
           <li>Interpolation: splines, 2D and 3D grids</li>
           <li>Particles: N-body forces, distances between points</li>
           <li>Option pricing by the Monte Carlo method</li>
-          <li>Exact whole numbers: large numbers modulo m, polynomials (NTT)</li>
-          <li>Formulas (GiNaC): derivatives, simplification, equations</li>
+          <li>Exact whole numbers: modular arithmetic with large numbers, polynomials</li>
+          <li>Formulas: derivatives, simplification, equations</li>
         </ul>
         <p>For the full list of operations, see <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>.</p>
       </div>
@@ -437,7 +437,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
+      <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
         <a href="pricing.html">Pricing</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Ask a question</a>

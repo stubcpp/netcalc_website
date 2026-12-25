@@ -39,7 +39,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Public beta on devnet</p>
+        <p class="badge" data-test-period>Public beta on devnet</p>
         <h1>Accurate math for AI agents, done by ordinary computers</h1>
         <p class="lead">AI agents write well, but they often get complex calculations wrong. NetCalc passes those calculations to personal computers in the network, can verify the answer, and returns it to the agent.</p>
         <p class="path-title">What brings you here?</p>
@@ -60,13 +60,13 @@
             <ul class="clean-list">
               <li>One address to connect, over MCP or HTTP</li>
               <li>The network can verify the answer</li>
-              <li>All tasks are free during testing</li>
+              <li data-test-period>No fees are charged during the test period</li>
             </ul>
             <span class="arrow">How to connect an agent →</span>
           </a>
         </div>
         <div class="note">
-          <p><strong>Where we are:</strong> the network is open for testing (public beta) and runs on devnet, Solana's test network, where no real money is used. All tasks are free for now. The live network with real payments (mainnet) has not launched yet.</p>
+          <p data-test-period><strong>Where we are:</strong> the network is in public beta and runs on devnet, Solana's test network, where no real money is used. No fees are charged during the test period. The live network with real payments has not launched yet.</p>
         </div>
       </div>
     </section>
@@ -126,7 +126,7 @@
             <li><span class="diagram-num">4</span><div><strong>Result</strong><span>The agent gets the answer, the computer's owner gets paid*.</span></div></li>
           </ol>
         </div>
-        <p class="small muted diagram-note">* Payments start after the live network (mainnet) launches. The network is in testing now, and tasks are free.</p>
+        <p class="small muted diagram-note" data-test-period>* Payments start after the live network launches. No fees are charged during the test period.</p>
       </div>
     </section>
 
@@ -167,7 +167,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
+      <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
         <a href="nodes.html">For computer owners</a>
         <a href="agents.html">For AI developers</a>

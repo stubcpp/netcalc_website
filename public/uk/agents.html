@@ -40,7 +40,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Публічна бета на devnet</p>
+        <p class="badge" data-test-period>Публічна бета на devnet</p>
         <h1>Для розробників ШІ‑агентів</h1>
         <p class="lead">Підключіть ШІ-агента через MCP або звичайний HTTP і поясніть йому, що саме потрібно розрахувати. Він передасть задачу в мережу NetCalc, один із її комп'ютерів виконає розрахунок, і агент отримає відповідь.</p>
         <p class="small muted">Не розробник, але маєте комп'ютер? <a href="nodes.html">Дізнайтеся, як приєднатися до мережі</a>.</p>
@@ -50,7 +50,7 @@
     <section id="connect">
       <div class="wrap">
         <h2>Підключення за хвилину</h2>
-        <p class="section-intro">Без реєстрації, без ключа, нічого не треба встановлювати. Зараз тестовий період, тому плати за задачі ми ще не беремо; після запуску робочої мережі вони будуть платними (<a href="pricing.html">ціни</a>). Виберіть програму, у якій працює ваш агент.</p>
+        <p class="section-intro" data-test-period>Без реєстрації, без ключа, нічого не треба встановлювати. Плата в тестовий період не нараховується. Після запуску робочої мережі задачі будуть платними, тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -58,7 +58,7 @@
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>claude mcp add --transport http --scope user netcalc https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
-            <summary>Claude (браузер, Desktop)</summary>
+            <summary>Claude у браузері та Desktop</summary>
             <p>Відкрийте <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>, натисніть <strong>+ Add</strong> → <strong>Add custom connector</strong>, вставте адресу нижче, натисніть <strong>Continue</strong> і виберіть <strong>No sign-in</strong>. У команді чи компанії це робить її власник.</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -77,7 +77,7 @@
 }</code></pre></div>
           </details>
           <details class="connect">
-            <summary>VS Code (Copilot)</summary>
+            <summary>VS Code з Copilot</summary>
             <p>Виконайте команду <strong>Chat: Open Customizations</strong> → <strong>MCP Servers</strong> → <strong>+</strong> у групі <strong>User</strong> → <strong>HTTP</strong> і введіть адресу:</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -205,8 +205,8 @@ asyncio.run(main())</code></pre></div>
             <p class="compare-label">Без NetCalc</p>
             <h3>Агент вгадує або рахує власними силами</h3>
             <ul class="clean-list">
-              <li>Помилки у великих таблицях чисел (матрицях), аналізі сигналів і точній арифметиці</li>
-              <li>Щоб рахувати кодом, розробник має налаштувати й захистити окреме середовище (Python-пісочницю)</li>
+              <li>Помилки в матрицях, аналізі сигналів і точній арифметиці</li>
+              <li>Щоб рахувати кодом, розробник має налаштувати й захистити окреме середовище Python</li>
               <li>Ніхто незалежний не перевіряє, чи правильна відповідь</li>
             </ul>
           </div>
@@ -223,20 +223,20 @@ asyncio.run(main())</code></pre></div>
 
         <div class="grid grid-2">
           <article class="card">
-            <h3>Не лише порахувати, а й перевірити</h3>
-            <p>Є швидка перевірка множення матриць (<code>freivalds</code>), перевірка підстановкою, коли відповідь звіряють з умовою задачі (<code>math</code>), і повторний розрахунок на іншому комп'ютері, коли відповіді мають збігтися (<code>replication</code>).</p>
+            <h3>Відповідь можна перевірити</h3>
+            <p>Мережа має три способи перевірки. <code>freivalds</code> швидко перевіряє множення матриць. <code>math</code> підставляє відповідь в умову задачі. <code>replication</code> повторює розрахунок на іншому комп'ютері, і відповіді мають збігтися.</p>
           </article>
           <article class="card">
             <h3>Не треба пересилати тисячі чисел</h3>
-            <p>Агент може описати дані одним рядком, наприклад «випадкова матриця 1000 × 1000» (<code>random_uniform</code>). Кожен комп'ютер створить за цим описом ті самі числа.</p>
+            <p>Агент може описати дані одним рядком, наприклад «випадкова матриця 1000 × 1000». Кожен комп'ютер створить за цим описом ті самі числа.</p>
           </article>
           <article class="card">
             <h3>Підключення одним рядком</h3>
-            <p>Додайте адресу <code>https://devnet.netcalc.org/mcp</code> до програми, у якій працює ваш агент (MCP-клієнта).</p>
+            <p>Додайте адресу <code>https://devnet.netcalc.org/mcp</code> до програми, у якій працює ваш агент.</p>
           </article>
           <article class="card">
             <h3>Відеокарти, процесори й точна математика</h3>
-            <p>NetCalc має розрахунки на відеокартах NVIDIA, інтегрованих відеокартах Intel і звичайних процесорах, підвищену точність (<code>float64</code>), точну арифметику цілих чисел і роботу з формулами (GiNaC).</p>
+            <p>NetCalc має розрахунки на відеокартах NVIDIA, інтегрованих відеокартах Intel і звичайних процесорах, точність <code>float64</code>, точну арифметику цілих чисел і роботу з формулами.</p>
           </article>
         </div>
       </div>
@@ -245,17 +245,17 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>MCP</h2>
-        <p>Адреса для підключення: <code>https://devnet.netcalc.org/mcp</code> (Streamable HTTP).</p>
+        <p>Адреса для підключення: <code>https://devnet.netcalc.org/mcp</code>. Тип з'єднання: Streamable HTTP.</p>
         <p>Після підключення агент отримує такі інструменти:</p>
         <ul class="clean-list">
-          <li><code>list_operations</code> — список доступних математичних операцій та їхніх параметрів (можна фільтрувати через <code>op=</code> або шукати через <code>query=</code>);</li>
+          <li><code>list_operations</code> — список доступних математичних операцій та їхніх параметрів, з пошуком за назвою й описом;</li>
           <li><code>network_status</code> — стан мережі: які комп'ютери на зв'язку, скільки задач у черзі;</li>
           <li><code>estimate_task</code> — перевірити задачу й дізнатися ціну, нічого не запускаючи;</li>
           <li><code>run_task</code> — надіслати задачу на виконання;</li>
           <li><code>get_task</code> — дізнатися, чи готова задача, і забрати відповідь;</li>
           <li><code>cancel_task</code> — скасувати задачу;</li>
           <li><code>upload_data</code> — завантажити власні дані для розрахунку;</li>
-          <li><code>request_operation</code> — повідомити оператора мережі, якої операції бракує і для чого вона потрібна (<code>name</code>, <code>use_case</code>).</li>
+          <li><code>request_operation</code> — повідомити оператора мережі, якої операції бракує і для чого вона потрібна.</li>
         </ul>
       </div>
     </section>
@@ -287,7 +287,7 @@ asyncio.run(main())</code></pre></div>
     <section id="try-it">
       <div class="wrap">
         <h2>Спробуйте самі</h2>
-        <p class="section-intro">Це готовий запит, який множить дві матриці. Збережіть його у файл <code>task.json</code>, скопіюйте команду curl і запустіть її в терміналі — задачу виконає тестова мережа. Нижче показано, який вигляд має відповідь.</p>
+        <p class="section-intro" data-test-period>Це готовий запит, який множить дві матриці. Збережіть його у файл <code>task.json</code>, скопіюйте команду curl і запустіть її в терміналі — задачу виконає тестова мережа. Нижче показано, який вигляд має відповідь.</p>
 
         <div class="demo-panel">
           <div class="demo-toolbar">
@@ -296,7 +296,7 @@ asyncio.run(main())</code></pre></div>
             <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
           </div>
 
-          <p class="small muted demo-label">Запит (<code>task.json</code>)</p>
+          <p class="small muted demo-label">Запит, файл <code>task.json</code></p>
           <pre><code data-demo-request>{
   "steps": [
     {
@@ -326,7 +326,7 @@ asyncio.run(main())</code></pre></div>
   }
 }</code></pre>
 
-          <p class="small muted demo-label">Який вигляд має відповідь (скорочений приклад)</p>
+          <p class="small muted demo-label">Скорочений приклад відповіді</p>
           <pre><code data-demo-output>{
   "task_id": "&lt;uuid&gt;",
   "status": "done",
@@ -358,7 +358,7 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>Приклад на Python</h2>
-        <p class="section-intro">Та сама задача, лише зі стандартною бібліотекою Python (<code>urllib</code>).</p>
+        <p class="section-intro">Та сама задача, лише зі стандартною бібліотекою Python.</p>
         <pre><code>import json
 import urllib.request
 
@@ -399,10 +399,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li><code>math</code>: відповідь підставляють назад в умову задачі. Працює для однієї підтримуваної операції, наприклад розкладу матриці чи системи рівнянь.</li>
           <li><code>replication</code>: задачу рахують два однотипні комп'ютери, і відповіді мають збігтися повністю.</li>
         </ul>
-        <p>Без цього параметра тестова мережа використовує <code>trusted</code>: рахує один комп'ютер, і відповідь не перевіряється. Якщо це важливо, замовте перевірку.</p>
+        <p data-test-period>Без цього параметра тестова мережа використовує <code>trusted</code>: рахує один комп'ютер, і відповідь не перевіряється. Якщо це важливо, замовте перевірку.</p>
         <p>Якщо другого комп'ютера для <code>replication</code> немає, одне множення матриць перевіряється способом <code>freivalds</code>, а поле <code>verification.fallback</code> у відповіді пояснює причину. Для інших задач прийде зрозуміла помилка.</p>
         <h3>Що повертає API</h3>
-        <p>У відповіді приходять ключові поля задачі: ідентифікатор і статус виконання (<code>task_id</code>, <code>status</code>), результат обчислення (<code>result</code>), дані перевірки (<code>verification</code>), час обчислення (<code>compute_ms</code>) і вартість (<code>cost</code>).</p>
+        <p>Головні поля відповіді: <code>task_id</code> — номер задачі, <code>status</code> — її стан, <code>result</code> — результат, <code>verification</code> — як його перевірено, <code>compute_ms</code> — час обчислення, <code>cost</code> — вартість.</p>
         <p><code>compute_ms</code> показує, скільки мілісекунд комп'ютер працював над усією задачею. Очікування в черзі, пересилання даних і перевірка відповіді сюди не входять.</p>
       </div>
     </section>
@@ -412,14 +412,14 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h2>Групи операцій</h2>
         <ul class="clean-list">
           <li>Матриці: множення, розклад Холецького, власні значення, SVD, найменші квадрати</li>
-          <li>Вектори: суми й середні, максимум, найбільші чи найменші значення (top-k), softmax</li>
+          <li>Вектори: суми й середні, максимум, k найбільших чи найменших значень, softmax</li>
           <li>FFT, двовимірні й тривимірні згортки</li>
-          <li>Розріджені матриці, системи лінійних рівнянь, диференціальні рівняння (PDE)</li>
+          <li>Розріджені матриці, системи лінійних рівнянь, диференціальні рівняння</li>
           <li>Інтерполяція: сплайни, двовимірні й тривимірні сітки</li>
-          <li>Частинки: сили між багатьма тілами (N-body), відстані між точками</li>
+          <li>Частинки: сили між багатьма тілами, відстані між точками</li>
           <li>Ціна опціонів методом Монте-Карло</li>
-          <li>Точні цілі числа: великі числа за модулем, многочлени (NTT)</li>
-          <li>Формули (GiNaC): похідні, спрощення, рівняння</li>
+          <li>Точні цілі числа: арифметика великих чисел за модулем, многочлени</li>
+          <li>Формули: похідні, спрощення, рівняння</li>
         </ul>
         <p>Повний список — у <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>.</p>
       </div>
@@ -437,7 +437,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
+      <p data-test-period>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
         <a href="pricing.html">Ціни</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Поставити питання</a>

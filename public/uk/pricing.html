@@ -38,16 +38,16 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Публічна бета на devnet</p>
+        <p class="badge" data-test-period>Публічна бета на devnet</p>
         <h1>Ціни</h1>
-        <p class="lead">Скільки коштує розрахунок у мережі NetCalc. Поки мережа тестова, усі задачі безкоштовні, а ціни нижче показано для ознайомлення.</p>
+        <p class="lead" data-test-period>Скільки коштує розрахунок у мережі NetCalc. Плата в тестовий період не нараховується, ціни нижче показано для ознайомлення.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <h2>Тарифи за видами розрахунків</h2>
-        <p class="section-intro">Ціна вказана в мікро-USDC за 10<sup>12</sup> (трильйон) математичних операцій. Мікро-USDC — це одна мільйонна частка USDC. Цифри надходять просто з мережі; якщо зв'язку немає, замість старих значень ви побачите «Стан недоступний».</p>
+        <p class="section-intro">Ціна вказана в мікро-USDC за 10<sup>12</sup> математичних операцій, тобто за трильйон. Мікро-USDC — це одна мільйонна частка USDC. Цифри надходять просто з мережі; якщо зв'язку немає, замість старих значень ви побачите «Стан недоступний».</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -85,7 +85,7 @@
               <tr>
                 <td>
                   <span class="tariff-name">SYMBOLIC</span>
-                  <span class="tariff-desc">Робота з формулами (GiNaC)</span>
+                  <span class="tariff-desc">Робота з формулами</span>
                 </td>
                 <td class="num" data-label="Терміново"><span data-tariff="SYMBOLIC" data-metric="real_time">—</span></td>
                 <td class="num" data-label="Не терміново"><span data-tariff="SYMBOLIC" data-metric="batch">—</span></td>
@@ -94,8 +94,8 @@
           </table>
         </div>
         <ul class="clean-list small muted">
-          <li><strong>Терміново</strong> (<code>real_time</code>) — агент чекає на відповідь просто зараз.</li>
-          <li><strong>Не терміново</strong> (<code>batch</code>) — великі або масові задачі, які можуть зачекати.</li>
+          <li><strong>Терміново</strong> — агент чекає на відповідь просто зараз.</li>
+          <li><strong>Не терміново</strong> — великі або масові задачі, які можуть зачекати.</li>
         </ul>
         <p class="small muted"><span data-live="dense_example">—</span></p>
         <p class="small muted live-json">Ті самі живі дані у форматі JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
@@ -131,7 +131,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
+      <p data-test-period>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
         <a href="agents.html">Документація</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Поставити питання</a>

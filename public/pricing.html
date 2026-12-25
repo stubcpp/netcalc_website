@@ -38,16 +38,16 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Public beta on devnet</p>
+        <p class="badge" data-test-period>Public beta on devnet</p>
         <h1>Pricing</h1>
-        <p class="lead">What a calculation in the NetCalc network costs. While the network is in testing, all tasks are free, and the prices below are for reference.</p>
+        <p class="lead" data-test-period>What a calculation in the NetCalc network costs. No fees are charged during the test period, and the prices below are for reference.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <h2>Tariffs by type of calculation</h2>
-        <p class="section-intro">Prices are in micro-USDC per 10<sup>12</sup> (one trillion) math operations. A micro-USDC is one millionth of a USDC. The figures come straight from the network; if there is no connection, you will see "Status unavailable" rather than old values.</p>
+        <p class="section-intro">Prices are in micro-USDC per 10<sup>12</sup> math operations, that is, one trillion. A micro-USDC is one millionth of a USDC. The figures come straight from the network; if there is no connection, you will see "Status unavailable" rather than old values.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -85,7 +85,7 @@
               <tr>
                 <td>
                   <span class="tariff-name">SYMBOLIC</span>
-                  <span class="tariff-desc">Work with formulas (GiNaC)</span>
+                  <span class="tariff-desc">Work with formulas</span>
                 </td>
                 <td class="num" data-label="Real-time"><span data-tariff="SYMBOLIC" data-metric="real_time">—</span></td>
                 <td class="num" data-label="Batch"><span data-tariff="SYMBOLIC" data-metric="batch">—</span></td>
@@ -131,7 +131,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
+      <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
         <a href="agents.html">Documentation</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Ask a question</a>

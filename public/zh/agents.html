@@ -38,11 +38,11 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">devnet 公开测试</p>
+        <p class="badge" data-test-period>devnet 公开测试</p>
         <h1>致 AI 智能体开发者</h1>
         <p class="lead">通过 MCP 或普通 HTTP 连接您的智能体，告诉它需要计算什么。它会把任务交给 NetCalc 网络，由其中一台电脑完成计算，再把答案返回给智能体。</p>
         <div class="note" id="mainland-china">
-          <p><strong>致中国大陆的朋友：</strong>据我们了解，虚拟货币相关业务活动在中国大陆属于非法金融活动，被严格禁止。因此，身处中国大陆时，我们不建议您用自己的电脑加入网络，也不建议接受 USDC 报酬，请不要让自己承担风险。目前处于测试阶段，暂不收费，也不涉及真实资金。</p>
+          <p data-test-period><strong>致中国大陆的朋友：</strong>据我们了解，虚拟货币相关业务活动在中国大陆属于非法金融活动，被严格禁止。因此，身处中国大陆时，我们不建议您用自己的电脑加入网络，也不建议接受 USDC 报酬，请不要让自己承担风险。测试期间不收费，也不涉及真实资金。</p>
           <p>我们愿意与所有感兴趣的人交流：<a href="https://github.com/stubcpp/NetCalc-Release/issues/new">在 GitHub 上联系我们</a>。以上内容不是法律意见。</p>
         </div>
       </div>
@@ -51,7 +51,7 @@
     <section id="connect">
       <div class="wrap">
         <h2>一分钟连接</h2>
-        <p class="section-intro">无需注册，无需密钥，无需安装。目前处于测试阶段，我们暂不收费；正式网络上线后，任务将收费。请选择您的智能体所用的程序。</p>
+        <p class="section-intro" data-test-period>无需注册，无需密钥，无需安装。测试期间不收费。正式网络上线后，任务将收费。</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -59,7 +59,7 @@
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>claude mcp add --transport http --scope user netcalc https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
-            <summary>Claude（网页版、桌面版）</summary>
+            <summary>Claude 网页版和桌面版</summary>
             <p>打开 <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>，点击 <strong>+ Add</strong> → <strong>Add custom connector</strong>，填入下面的地址，点击 <strong>Continue</strong>，选择 <strong>No sign-in</strong>。团队或公司账户由其所有者操作。</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -78,7 +78,7 @@
 }</code></pre></div>
           </details>
           <details class="connect">
-            <summary>VS Code (Copilot)</summary>
+            <summary>VS Code 与 Copilot</summary>
             <p>执行命令 <strong>Chat: Open Customizations</strong> → <strong>MCP Servers</strong> → <strong>User</strong> 组中的 <strong>+</strong> → <strong>HTTP</strong>，然后输入地址：</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
@@ -206,8 +206,8 @@ asyncio.run(main())</code></pre></div>
             <p class="compare-label">没有 NetCalc</p>
             <h3>智能体只能猜测，或自己想办法计算</h3>
             <ul class="clean-list">
-              <li>在大型数表（矩阵）、信号分析和精确算术中出错</li>
-              <li>要用代码计算，开发者必须搭建并保护单独的环境（Python 沙箱）</li>
+              <li>在矩阵、信号分析和精确算术中出错</li>
+              <li>要用代码计算，开发者必须搭建并保护单独的 Python 环境</li>
               <li>没有独立的一方检查答案是否正确</li>
             </ul>
           </div>
@@ -224,20 +224,20 @@ asyncio.run(main())</code></pre></div>
 
         <div class="grid grid-2">
           <article class="card">
-            <h3>不只是计算，还可以验证</h3>
-            <p>矩阵乘法有快速检查（<code>freivalds</code>）；可以把答案代回原题检查（<code>math</code>）；也可以在另一台电脑上重新计算，两个答案必须一致（<code>replication</code>）。</p>
+            <h3>答案可以验证</h3>
+            <p>网络有三种检查方式。<code>freivalds</code> 快速检查矩阵乘法。<code>math</code> 把答案代回原题。<code>replication</code> 在另一台电脑上重新计算，两个答案必须一致。</p>
           </article>
           <article class="card">
             <h3>不需要发送成千上万个数字</h3>
-            <p>智能体可以用一行描述数据，例如“1000 × 1000 的随机矩阵”（<code>random_uniform</code>）。每台电脑都会根据描述生成相同的数字。</p>
+            <p>智能体可以用一行描述数据，例如“1000 × 1000 的随机矩阵”。每台电脑都会根据描述生成相同的数字。</p>
           </article>
           <article class="card">
             <h3>一行即可连接</h3>
-            <p>把地址 <code>https://devnet.netcalc.org/mcp</code> 添加到运行智能体的程序（MCP 客户端）中。</p>
+            <p>把地址 <code>https://devnet.netcalc.org/mcp</code> 添加到运行智能体的程序中。</p>
           </article>
           <article class="card">
             <h3>显卡、处理器和精确计算</h3>
-            <p>NetCalc 支持在 NVIDIA 显卡、Intel 集成显卡和普通处理器上计算，支持更高精度（<code>float64</code>）、精确整数运算和公式运算（GiNaC）。</p>
+            <p>NetCalc 支持在 NVIDIA 显卡、Intel 集成显卡和普通处理器上计算，支持 <code>float64</code> 精度、精确整数运算和公式运算。</p>
           </article>
         </div>
       </div>
@@ -246,17 +246,17 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>MCP</h2>
-        <p>连接地址：<code>https://devnet.netcalc.org/mcp</code>（Streamable HTTP）。</p>
+        <p>连接地址：<code>https://devnet.netcalc.org/mcp</code>。连接类型：Streamable HTTP。</p>
         <p>连接后，智能体会获得以下工具：</p>
         <ul class="clean-list">
-          <li><code>list_operations</code>：列出可用的数学运算及其参数（用 <code>op=</code> 筛选，或用 <code>query=</code> 搜索）；</li>
+          <li><code>list_operations</code>：列出可用的数学运算及其参数，可按名称和说明搜索；</li>
           <li><code>network_status</code>：网络状态，即哪些电脑在线、有多少任务在排队；</li>
           <li><code>estimate_task</code>：检查任务并查询价格，不实际运行；</li>
           <li><code>run_task</code>：提交任务并运行；</li>
           <li><code>get_task</code>：查看任务状态并获取结果；</li>
           <li><code>cancel_task</code>：取消任务；</li>
           <li><code>upload_data</code>：上传自己的数据；</li>
-          <li><code>request_operation</code>：告诉网络运营者缺少哪种运算以及用途（<code>name</code>、<code>use_case</code>）。</li>
+          <li><code>request_operation</code>：告诉网络运营者缺少哪种运算以及用途。</li>
         </ul>
       </div>
     </section>
@@ -269,7 +269,7 @@ asyncio.run(main())</code></pre></div>
           <li><a href="https://devnet.netcalc.org/llms-full.txt"><code>https://devnet.netcalc.org/llms-full.txt</code></a></li>
           <li><a href="https://devnet.netcalc.org/openapi.json"><code>https://devnet.netcalc.org/openapi.json</code></a></li>
         </ul>
-        <p><code>llms-full.txt</code> 完整描述了格式、运算、价格和错误（英文）。可以把它作为上下文交给智能体。</p>
+        <p>英文文档 <code>llms-full.txt</code> 完整描述了格式、运算、价格和错误。可以把它作为上下文交给智能体。</p>
       </div>
     </section>
 
@@ -288,7 +288,7 @@ asyncio.run(main())</code></pre></div>
     <section id="try-it">
       <div class="wrap">
         <h2>亲自试试</h2>
-        <p class="section-intro">这个现成的请求会把两个矩阵相乘。把它保存为 <code>task.json</code>，复制 curl 命令并在终端中运行，测试网络就会完成任务。下面是答案的样子。</p>
+        <p class="section-intro" data-test-period>这个现成的请求会把两个矩阵相乘。把它保存为 <code>task.json</code>，复制 curl 命令并在终端中运行，测试网络就会完成任务。下面是答案的样子。</p>
 
         <div class="demo-panel">
           <div class="demo-toolbar">
@@ -297,7 +297,7 @@ asyncio.run(main())</code></pre></div>
             <span class="demo-status muted small" data-copy-status aria-live="polite"></span>
           </div>
 
-          <p class="small muted demo-label">请求（<code>task.json</code>）</p>
+          <p class="small muted demo-label">请求文件 <code>task.json</code></p>
           <pre><code data-demo-request>{
   "steps": [
     {
@@ -327,7 +327,7 @@ asyncio.run(main())</code></pre></div>
   }
 }</code></pre>
 
-          <p class="small muted demo-label">答案的样子（简化示例）</p>
+          <p class="small muted demo-label">答案的简化示例</p>
           <pre><code data-demo-output>{
   "task_id": "&lt;uuid&gt;",
   "status": "done",
@@ -359,7 +359,7 @@ asyncio.run(main())</code></pre></div>
     <section>
       <div class="wrap">
         <h2>Python 示例</h2>
-        <p class="section-intro">同一个任务，只使用 Python 标准库（<code>urllib</code>）。</p>
+        <p class="section-intro">同一个任务，只使用 Python 标准库。</p>
         <pre><code>import json
 import urllib.request
 
@@ -400,10 +400,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li><code>math</code>：把答案代回原题检查。适用于单个受支持的运算，例如矩阵分解或线性方程组。</li>
           <li><code>replication</code>：由两台同类电脑分别计算，答案必须完全一致。</li>
         </ul>
-        <p>如果不指定，测试网络使用 <code>trusted</code>：由一台电脑计算，不检查答案。如果结果很重要，请要求检查。</p>
+        <p data-test-period>如果不指定，测试网络使用 <code>trusted</code>：由一台电脑计算，不检查答案。如果结果很重要，请要求检查。</p>
         <p>如果没有第二台电脑进行 <code>replication</code>，单次矩阵乘法会改用 <code>freivalds</code> 检查，答案中的 <code>verification.fallback</code> 会说明原因。其他任务会返回清楚的错误信息。</p>
         <h3>API 返回的内容</h3>
-        <p>响应包含任务编号和状态（<code>task_id</code>、<code>status</code>）、计算结果（<code>result</code>）、验证信息（<code>verification</code>）、计算时间（<code>compute_ms</code>）和费用（<code>cost</code>）。</p>
+        <p>响应的主要字段：<code>task_id</code> 是任务编号，<code>status</code> 是状态，<code>result</code> 是结果，<code>verification</code> 说明检查方式，<code>compute_ms</code> 是计算时间，<code>cost</code> 是费用。</p>
         <p><code>compute_ms</code> 是电脑完成整个任务所用的毫秒数，不包括排队、传输数据和检查答案的时间。</p>
       </div>
     </section>
@@ -413,14 +413,14 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h2>运算类别</h2>
         <ul class="clean-list">
           <li>矩阵：乘法、Cholesky 分解、特征值、SVD、最小二乘</li>
-          <li>向量：求和与平均、最大值、最大或最小的若干个值（top-k）、softmax</li>
+          <li>向量：求和与平均、最大值、最大或最小的 k 个值、softmax</li>
           <li>FFT、二维和三维卷积</li>
-          <li>稀疏矩阵、线性方程组、偏微分方程（PDE）</li>
+          <li>稀疏矩阵、线性方程组、偏微分方程</li>
           <li>插值：样条、二维和三维网格</li>
           <li>粒子：N 体作用力、点间距离</li>
           <li>用蒙特卡罗方法计算期权价格</li>
-          <li>精确整数：大数模运算、多项式（NTT）</li>
-          <li>公式（GiNaC）：求导、化简、解方程</li>
+          <li>精确整数：大数模运算、多项式</li>
+          <li>公式：求导、化简、解方程</li>
         </ul>
         <p>完整的运算列表见 <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>。</p>
       </div>
@@ -438,7 +438,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
+      <p data-test-period>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
       <div class="footer-links">
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">提问</a>
       </div>

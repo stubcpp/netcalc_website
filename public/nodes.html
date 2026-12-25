@@ -38,11 +38,11 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">Public beta on devnet</p>
+        <p class="badge" data-test-period>Public beta on devnet</p>
         <h1>Your computer can be useful while you're not using it</h1>
         <p class="lead">Personal computers rarely work at full power. While you read the news, watch a film, or step away, the processor and graphics card mostly rest. That spare time can go to useful work: math calculations for AI agents.</p>
         <div class="note">
-          <p><strong>Where we are:</strong> the network is open for testing (public beta) and runs on devnet, Solana's test network, where no real money is used. All tasks are free for now. The live network with real payments (mainnet) has not launched yet.</p>
+          <p data-test-period><strong>Where we are:</strong> the network is in public beta and runs on devnet, Solana's test network, where no real money is used. No fees are charged during the test period. The live network with real payments has not launched yet.</p>
         </div>
         <p class="small muted">Building an AI agent? <a href="agents.html">Go to the developers' page</a>.</p>
       </div>
@@ -69,7 +69,7 @@
         <ul class="clean-list">
           <li><strong>The processor</strong>: every computer has one.</li>
           <li><strong>Integrated graphics</strong>: built into the processor itself. NetCalc currently works with Intel graphics, found in many laptops.</li>
-          <li><strong>A separate (discrete) graphics card</strong>: a board of its own, usually faster than the processor and the integrated graphics card. NetCalc currently works with NVIDIA cards.</li>
+          <li><strong>A separate graphics card</strong>: a board of its own, usually faster than the processor and the integrated graphics card. NetCalc currently works with NVIDIA cards.</li>
         </ul>
         <p>One of these parts is enough. See <a href="#hardware">the table below</a> to check whether your computer will do.</p>
         <div class="diagram-box">
@@ -128,7 +128,7 @@
               </tr>
               <tr>
                 <td data-label="What you have"><strong>A modern processor</strong> without a separate graphics card</td>
-                <td data-label="Examples">Intel Core i3, i5, i7 of the 8th generation (2018) or newer, any AMD Ryzen</td>
+                <td data-label="Examples">Intel Core i3, i5, i7 of the 8th generation or newer, sold since 2018, any AMD Ryzen</td>
                 <td data-label="What to expect"><strong>Suitable.</strong> There will be fewer tasks: mostly exact whole numbers, formulas, and higher-precision calculations.</td>
               </tr>
               <tr>
@@ -151,11 +151,11 @@
         </div>
         <p>You also need:</p>
         <ul class="clean-list">
-          <li><strong>Memory (RAM)</strong>: 8 GB or more.</li>
-          <li><strong>Operating system</strong>: Windows 10 or 11 (64-bit) or a current Linux such as Ubuntu 24.04. There is no program for Macs, phones, or tablets yet.</li>
+          <li><strong>Memory</strong>: 8 GB or more.</li>
+          <li><strong>Operating system</strong>: 64-bit Windows 10 or 11, or a current Linux such as Ubuntu 24.04. There is no program for Macs, phones, or tablets yet.</li>
           <li><strong>Internet</strong>: an ordinary home connection that does not drop often.</li>
         </ul>
-        <p><strong>How to see what you have.</strong> In Windows, press Ctrl, Shift, and Esc together and open the Performance tab. It shows the names of the processor (CPU) and the graphics card (GPU), and the amount of memory.</p>
+        <p><strong>How to see what you have.</strong> In Windows, press Ctrl, Shift, and Esc together and open the Performance tab. It shows the name of the processor under CPU, the name of the graphics card under GPU, and the amount of memory.</p>
       </div>
     </section>
 
@@ -198,7 +198,7 @@
         </dl>
         <p class="small muted live-json">The same live figures as JSON: <a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
         <div class="note">
-          <p>We do not promise or forecast any income: it depends on the number of tasks, your computer, and your electricity price. The network is in testing now, and no real money is paid. Tariffs are on the <a href="pricing.html">pricing page</a>.</p>
+          <p data-test-period>We do not promise or forecast any income: it depends on the number of tasks, your computer, and your electricity price. The network is in testing now, and no real money is paid. Tariffs are on the <a href="pricing.html">pricing page</a>.</p>
         </div>
       </div>
     </section>
@@ -215,7 +215,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
+      <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
         <a href="pricing.html">Pricing</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Ask a question</a>

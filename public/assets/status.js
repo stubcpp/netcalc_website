@@ -56,7 +56,7 @@
   var WORDS = {
     testnet: t("test", "тестова", "测试网络"),
     mainnet: t("live", "робоча", "正式网络"),
-    free: t("free of charge", "безкоштовно", "免费"),
+    free: t("not charged yet", "поки не нараховується", "暂不收费"),
     solana: t("in USDC", "у USDC", "以 USDC 支付"),
     cuda: t("NVIDIA graphics card", "відеокарта NVIDIA", "NVIDIA 显卡"),
     opencl: t("graphics card", "відеокарта", "显卡"),
@@ -157,9 +157,9 @@
       var ops = formatOps(unitOpsValue);
       if (ops !== EMPTY) {
         denseExample = t(
-          "Example: a task of " + ops + " ordinary operations costs " + denseRealTime + " micro-USDC (real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).",
-          "Приклад: задача на " + ops + " звичайних операцій коштує " + denseRealTime + " мікро-USDC (терміново), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC).",
-          "例如：一个包含 " + ops + " 次普通运算的任务，实时价格为 " + denseRealTime + " 微 USDC，但不低于单个任务的最低价格（" + String(minTaskValue) + " 微 USDC）。");
+          "Example: a task of " + ops + " ordinary operations costs " + denseRealTime + " micro-USDC in real time. The minimum price of a task is " + String(minTaskValue) + " micro-USDC.",
+          "Приклад: задача на " + ops + " звичайних операцій коштує " + denseRealTime + " мікро-USDC, якщо відповідь потрібна терміново. Мінімальна ціна задачі — " + String(minTaskValue) + " мікро-USDC.",
+          "例如：一个包含 " + ops + " 次普通运算的任务，实时价格为 " + denseRealTime + " 微 USDC。单个任务的最低价格为 " + String(minTaskValue) + " 微 USDC。");
       }
     }
 

@@ -37,7 +37,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="badge">devnet 公开测试</p>
+        <p class="badge" data-test-period>devnet 公开测试</p>
         <h1>为 AI 智能体做准确的计算，由普通电脑完成</h1>
         <p class="lead">AI 智能体擅长写作，但复杂的计算常常出错。NetCalc 把这些计算交给网络中的个人电脑，可以验证答案，再把答案返回给智能体。</p>
         <p class="path-title">从这里开始</p>
@@ -48,16 +48,16 @@
             <ul class="clean-list">
               <li>只需一个地址，通过 MCP 或 HTTP 连接</li>
               <li>网络可以验证答案</li>
-              <li>测试期间所有任务免费</li>
+              <li data-test-period>测试期间不收费</li>
             </ul>
             <span class="arrow">如何连接智能体 →</span>
           </a>
         </div>
         <div class="note">
-          <p><strong>目前进展：</strong>网络正在公开测试，运行在 Solana 的测试网 devnet 上，不涉及真实资金。现在所有任务都免费。使用真实付款的正式网络（mainnet）尚未上线。</p>
+          <p data-test-period><strong>目前进展：</strong>网络正在公开测试，运行在 Solana 的测试网 devnet 上，不涉及真实资金。测试期间不收费。使用真实付款的正式网络尚未上线。</p>
         </div>
         <div class="note" id="mainland-china">
-          <p><strong>致中国大陆的朋友：</strong>据我们了解，虚拟货币相关业务活动在中国大陆属于非法金融活动，被严格禁止。因此，身处中国大陆时，我们不建议您用自己的电脑加入网络，也不建议接受 USDC 报酬，请不要让自己承担风险。目前处于测试阶段，暂不收费，也不涉及真实资金。</p>
+          <p data-test-period><strong>致中国大陆的朋友：</strong>据我们了解，虚拟货币相关业务活动在中国大陆属于非法金融活动，被严格禁止。因此，身处中国大陆时，我们不建议您用自己的电脑加入网络，也不建议接受 USDC 报酬，请不要让自己承担风险。测试期间不收费，也不涉及真实资金。</p>
           <p>我们愿意与所有感兴趣的人交流：<a href="https://github.com/stubcpp/NetCalc-Release/issues/new">在 GitHub 上联系我们</a>。以上内容不是法律意见。</p>
         </div>
       </div>
@@ -118,7 +118,7 @@
             <li><span class="diagram-num">4</span><div><strong>结果</strong><span>智能体得到答案，电脑所有者获得报酬*。</span></div></li>
           </ol>
         </div>
-        <p class="small muted diagram-note">* 付款在正式网络（mainnet）上线后开始。目前处于测试阶段，任务免费。</p>
+        <p class="small muted diagram-note" data-test-period>* 付款在正式网络上线后开始。测试期间不收费。</p>
       </div>
     </section>
 
@@ -152,14 +152,14 @@
             <dd><span data-live="estimated_wait_s">—</span></dd>
           </div>
         </dl>
-        <p class="small muted live-json">同样的实时数据（JSON）：<a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
+        <p class="small muted live-json">同样的实时数据，JSON 格式：<a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
+      <p data-test-period>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
       <div class="footer-links">
         <a href="agents.html">AI 开发者</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">提问</a>
