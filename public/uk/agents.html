@@ -91,6 +91,16 @@ url = "https://devnet.netcalc.org/mcp"</code></pre></div>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>gemini mcp add --transport http --scope user netcalc https://devnet.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
+            <summary>OpenCode</summary>
+            <p>Виконайте в терміналі. Підійде будь-яка модель, з якою ви працюєте в OpenCode, зокрема DeepSeek.</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>opencode mcp add netcalc --global --url https://devnet.netcalc.org/mcp</code></pre></div>
+          </details>
+          <details class="connect">
+            <summary>Kimi CLI</summary>
+            <p>Виконайте в терміналі:</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>kimi mcp add --transport http netcalc https://devnet.netcalc.org/mcp</code></pre></div>
+          </details>
+          <details class="connect">
             <summary>Інша програма</summary>
             <p>Підійде будь-який MCP-клієнт. Йому потрібні адреса, тип <strong>Streamable HTTP</strong> і режим без входу:</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>https://devnet.netcalc.org/mcp</code></pre></div>
@@ -129,6 +139,38 @@ answer = client.responses.create(
     input="Use netcalc: find the eigenvalues of the symmetric matrix [[4,1,0],[1,3,1],[0,1,2]].",
 )
 print(answer.output_text)</code></pre></div>
+          </details>
+          <details class="connect">
+            <summary>DeepSeek API</summary>
+            <p>API DeepSeek сам до MCP-серверів не під'єднується, тому інструменти йому передає ця коротка програма. Для іншого сервісу з API, сумісним з OpenAI, змініть <code>base_url</code> і <code>model</code>.</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code># pip install openai "mcp&gt;=2"
+import asyncio, json
+
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+from openai import AsyncOpenAI
+
+llm = AsyncOpenAI(base_url="https://api.deepseek.com", api_key="YOUR_KEY")
+
+
+async def main():
+    async with streamable_http_client("https://devnet.netcalc.org/mcp") as (read, write, *_), ClientSession(read, write) as net:
+        await net.initialize()
+        tools = [{"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.input_schema}}
+                 for t in (await net.list_tools()).tools]
+        messages = [{"role": "user", "content": "Use netcalc: find the eigenvalues of the symmetric matrix [[4,1,0],[1,3,1],[0,1,2]]."}]
+        while True:
+            answer = await llm.chat.completions.create(model="deepseek-flash", messages=messages, tools=tools)
+            message = answer.choices[0].message
+            messages.append(message.model_dump(exclude_none=True))
+            if not message.tool_calls:
+                return print(message.content)
+            for call in message.tool_calls:
+                result = await net.call_tool(call.function.name, json.loads(call.function.arguments))
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": "\n".join(c.text for c in result.content)})
+
+
+asyncio.run(main())</code></pre></div>
           </details>
           <details class="connect">
             <summary>LangChain</summary>
