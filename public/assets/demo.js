@@ -8,10 +8,6 @@
   var requestBtn = document.querySelector("[data-copy-request]");
   var curlBtn = document.querySelector("[data-copy-curl]");
 
-  if (!requestBtn && !curlBtn) {
-    return;
-  }
-
   function setStatus(message) {
     if (statusEl) {
       statusEl.textContent = message;
@@ -37,18 +33,19 @@
     return ok;
   }
 
-  function copy(text) {
+  function copy(text, show) {
+    show = show || setStatus;
     if (!text) {
       return;
     }
     var done = function () {
-      setStatus(isUk ? "Скопійовано" : "Copied");
+      show(isUk ? "Скопійовано" : "Copied");
     };
     var failed = function () {
       if (fallbackCopy(text)) {
         done();
       } else {
-        setStatus(isUk ? "Не вдалося скопіювати" : "Copy failed");
+        show(isUk ? "Не вдалося скопіювати" : "Copy failed");
       }
     };
 
@@ -58,6 +55,17 @@
       failed();
     }
   }
+
+  // "Copy" next to a block of code
+  document.querySelectorAll("[data-copy-next]").forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      copy(btn.parentNode.querySelector("code").textContent, function (message) {
+        btn.textContent = message;
+        setTimeout(function () { btn.textContent = label; }, 1500);
+      });
+    });
+  });
 
   if (requestBtn && requestEl) {
     requestBtn.addEventListener("click", function () {

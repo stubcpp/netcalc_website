@@ -863,3 +863,44 @@ thead th {
 .join-steps {
   display: grid;
 }
+
+/* Connect in a minute (agents.html) */
+.connect {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0 0 0.6rem;
+  padding: 0 1rem;
+}
+.connect summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.75rem 0;
+}
+.copy-box {
+  position: relative;
+  margin: 0 0 1rem;
+}
+.connect-list + h3,
+.copy-box + p + h3 {
+  margin-top: 2rem;
+}
+pre.wrap-text code {
+  white-space: pre-wrap;
+}
+.copy-box pre {
+  margin: 0;
+  padding-right: 7.5rem;
+}
+.copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.85rem;
+}
+@media (max-width: 600px) {
+  .copy-box pre { padding-right: 1rem; padding-top: 3rem; }
+}
+.download {
+  margin-top: 2rem;
+}
