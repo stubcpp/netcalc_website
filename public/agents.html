@@ -42,7 +42,7 @@
       <div class="wrap">
         <p class="badge">Public beta on devnet</p>
         <h1>For AI agent developers</h1>
-        <p class="lead">Connect your agent over MCP or plain HTTP and describe the calculation step by step. One of the computers in the NetCalc network runs it, and the agent gets the answer.</p>
+        <p class="lead">Connect your agent over MCP or plain HTTP and tell it what you need to calculate. It will pass the task to the NetCalc network, one of the computers there will do the math, and the agent will get the answer.</p>
         <p class="small muted">Not a developer, but have a computer? <a href="nodes.html">See how to join the network</a>.</p>
       </div>
     </section>
@@ -50,7 +50,7 @@
     <section id="connect">
       <div class="wrap">
         <h2>Connect in a minute</h2>
-        <p class="section-intro">No account, no key, nothing to install: the network is open for testing and free. Pick the program your agent runs in.</p>
+        <p class="section-intro">No account, no key, nothing to install. The network is in testing, so we do not charge for tasks yet; after the live network launches they will be paid (<a href="pricing.html">pricing</a>). Pick the program your agent runs in.</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -236,7 +236,7 @@ asyncio.run(main())</code></pre></div>
           </article>
           <article class="card">
             <h3>Graphics cards, processors, and exact math</h3>
-            <p>Tasks run on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors. Higher precision (<code>float64</code>) and work with formulas, not just numbers (GiNaC), are available too.</p>
+            <p>NetCalc offers calculations on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors, higher precision (<code>float64</code>), exact whole-number arithmetic, and work with formulas (GiNaC).</p>
           </article>
         </div>
       </div>
@@ -411,13 +411,15 @@ with urllib.request.urlopen(req, timeout=60) as resp:
       <div class="wrap">
         <h2>Operation groups</h2>
         <ul class="clean-list">
-          <li>Dense linear algebra (GEMM, Cholesky, eigenvalues, SVD, least squares)</li>
-          <li>FFT and convolutions</li>
-          <li>Sparse and PDE solvers</li>
-          <li>Monte Carlo</li>
-          <li>N-body</li>
-          <li>Exact integer arithmetic (modular, NTT polynomials)</li>
-          <li>Symbolic math with GiNaC</li>
+          <li>Matrices: multiplication, Cholesky, eigenvalues, SVD, least squares</li>
+          <li>Vectors: sums and averages, maximum, the largest or smallest values (top-k), softmax</li>
+          <li>FFT, 2D and 3D convolutions</li>
+          <li>Sparse matrices, linear systems, differential equations (PDE)</li>
+          <li>Interpolation: splines, 2D and 3D grids</li>
+          <li>Particles: N-body forces, distances between points</li>
+          <li>Option pricing by the Monte Carlo method</li>
+          <li>Exact whole numbers: large numbers modulo m, polynomials (NTT)</li>
+          <li>Formulas (GiNaC): derivatives, simplification, equations</li>
         </ul>
         <p>For the full list of operations, see <a href="https://devnet.netcalc.org/llms-full.txt"><code>llms-full.txt</code></a>.</p>
       </div>
