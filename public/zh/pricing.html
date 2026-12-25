@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>价格 — NetCalc</title>
+  <meta name="description" content="NetCalc 各类计算的实时价格、单个任务的最低费用和数据传输价格。">
+  <link rel="canonical" href="https://netcalc.org/zh/pricing">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/pricing">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/pricing">
+  <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/pricing">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/pricing">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="NetCalc 标志" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">概览</a>
+        <a href="agents.html">AI 开发者</a>
+        <a href="nodes.html">提供算力</a>
+        <a href="pricing.html" aria-current="page">价格</a>
+        <span class="lang-switch">
+          <a href="../pricing.html" hreflang="en" lang="en">EN</a>
+          <a href="../uk/pricing.html" hreflang="uk" lang="uk">УКР</a>
+          <a href="pricing.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">devnet 公开测试</p>
+        <h1>价格</h1>
+        <p class="lead">在 NetCalc 网络中计算需要多少钱。测试期间所有任务免费，以下价格仅供参考。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>按计算类型计价</h2>
+        <p class="section-intro">价格单位为每 10<sup>12</sup>（一万亿）次数学运算的微 USDC。1 微 USDC 等于百万分之一 USDC。数据直接来自网络；如果无法连接，这里会显示“状态不可用”，而不是旧数据。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">计算类型</th>
+                <th scope="col" class="num">实时</th>
+                <th scope="col" class="num">批量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE</span>
+                  <span class="tariff-desc">在显卡或处理器上的普通计算</span>
+                </td>
+                <td class="num" data-label="实时"><span data-tariff="DENSE" data-metric="real_time">—</span></td>
+                <td class="num" data-label="批量"><span data-tariff="DENSE" data-metric="batch">—</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">DENSE_EXTENDED</span>
+                  <span class="tariff-desc">在处理器上的高精度计算</span>
+                </td>
+                <td class="num" data-label="实时"><span data-tariff="DENSE_EXTENDED" data-metric="real_time">—</span></td>
+                <td class="num" data-label="批量"><span data-tariff="DENSE_EXTENDED" data-metric="batch">—</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">INTEGER</span>
+                  <span class="tariff-desc">精确的整数计算</span>
+                </td>
+                <td class="num" data-label="实时"><span data-tariff="INTEGER" data-metric="real_time">—</span></td>
+                <td class="num" data-label="批量"><span data-tariff="INTEGER" data-metric="batch">—</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="tariff-name">SYMBOLIC</span>
+                  <span class="tariff-desc">公式运算（GiNaC）</span>
+                </td>
+                <td class="num" data-label="实时"><span data-tariff="SYMBOLIC" data-metric="real_time">—</span></td>
+                <td class="num" data-label="批量"><span data-tariff="SYMBOLIC" data-metric="batch">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="clean-list small muted">
+          <li><strong>实时</strong>：紧急任务，智能体正在等待答案。</li>
+          <li><strong>批量</strong>：可以等待的不紧急任务或大批任务。</li>
+        </ul>
+        <p class="small muted"><span data-live="dense_example">—</span></p>
+        <p class="small muted live-json">同样的实时数据（JSON）：<a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>价格的其他组成部分</h2>
+        <p>USDC 是与美元挂钩的加密货币。1 USDC = 1 000 000 微 USDC，因此 1 000 微 USDC 等于 0.001 USDC。</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt>每个计价单位的运算次数</dt>
+            <dd><span data-live="unit_ops">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>单个任务的最低价格（微 USDC）</dt>
+            <dd><span data-live="min_task">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>传输 1 MiB 数据（微 USDC）</dt>
+            <dd><span data-live="transfer">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>目前付款方式</dt>
+            <dd><span data-live="billing_mode">—</span></dd>
+          </div>
+        </dl>
+        <p class="small muted live-json">同样的实时数据（JSON）：<a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
+      <div class="footer-links">
+        <a href="agents.html">文档</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

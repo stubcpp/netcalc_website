@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var isUk = (document.documentElement.lang || "").toLowerCase().indexOf("uk") === 0;
+  var LANG = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
   var statusEl = document.querySelector("[data-copy-status]");
   var requestEl = document.querySelector("[data-demo-request]");
   var curlEl = document.querySelector("[data-demo-curl]");
@@ -39,13 +39,13 @@
       return;
     }
     var done = function () {
-      show(isUk ? "Скопійовано" : "Copied");
+      show({ uk: "Скопійовано", zh: "已复制" }[LANG] || "Copied");
     };
     var failed = function () {
       if (fallbackCopy(text)) {
         done();
       } else {
-        show(isUk ? "Не вдалося скопіювати" : "Copy failed");
+        show({ uk: "Не вдалося скопіювати", zh: "复制失败" }[LANG] || "Copy failed");
       }
     };
 

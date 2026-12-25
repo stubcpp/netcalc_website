@@ -1,10 +1,16 @@
 (function () {
   "use strict";
 
-  var isUk = (document.documentElement.lang || "").toLowerCase().indexOf("uk") === 0;
-  var UNAVAILABLE = isUk ? "Стан недоступний" : "Status unavailable";
+  var LANG = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
+
+  // The text in the language of the page.
+  function t(en, uk, zh) {
+    return LANG === "uk" ? uk : LANG === "zh" ? zh : en;
+  }
+
+  var UNAVAILABLE = t("Status unavailable", "Стан недоступний", "状态不可用");
   var EMPTY = "—";
-  var noData = isUk ? "Немає даних" : "No data";
+  var noData = t("No data", "Немає даних", "暂无数据");
   var liveNodes = document.querySelectorAll("[data-live], [data-tariff]");
 
   if (!liveNodes.length) {
@@ -47,11 +53,16 @@
   }
 
   // Words for the modes and devices the API names in short codes; an unknown code is shown as it is.
-  var WORDS = isUk
-    ? { testnet: "тестова", mainnet: "робоча", free: "безкоштовно", solana: "у USDC",
-        cuda: "відеокарта NVIDIA", opencl: "відеокарта", gpu: "відеокарта", cpu: "процесор" }
-    : { testnet: "test", mainnet: "live", free: "free of charge", solana: "in USDC",
-        cuda: "NVIDIA graphics card", opencl: "graphics card", gpu: "graphics card", cpu: "processor" };
+  var WORDS = {
+    testnet: t("test", "тестова", "测试网络"),
+    mainnet: t("live", "робоча", "正式网络"),
+    free: t("free of charge", "безкоштовно", "免费"),
+    solana: t("in USDC", "у USDC", "以 USDC 支付"),
+    cuda: t("NVIDIA graphics card", "відеокарта NVIDIA", "NVIDIA 显卡"),
+    opencl: t("graphics card", "відеокарта", "显卡"),
+    gpu: t("graphics card", "відеокарта", "显卡"),
+    cpu: t("processor", "процесор", "处理器")
+  };
 
   function word(value) {
     var key = String(value);
@@ -69,7 +80,7 @@
       return WORDS.opencl;
     }
     var name = Object.prototype.hasOwnProperty.call(VENDORS, vendor) ? VENDORS[vendor] : vendor;
-    return isUk ? "відеокарта " + name : name + " graphics card";
+    return t(name + " graphics card", "відеокарта " + name, name + " 显卡");
   }
 
   function days(value) {
@@ -77,7 +88,7 @@
     if (number === null) {
       return EMPTY;
     }
-    return number + (isUk ? " днів" : " days");
+    return number + t(" days", " днів", " 天");
   }
 
   function probation(value) {
@@ -85,7 +96,7 @@
     if (number === null) {
       return EMPTY;
     }
-    if (isUk) {
+    if (LANG === "uk") {
       var mod10 = Math.abs(number) % 10;
       var mod100 = Math.abs(number) % 100;
       var word = "результатів";
@@ -96,7 +107,7 @@
       }
       return number + " " + word;
     }
-    return number + (number === 1 ? " result" : " results");
+    return number + t(number === 1 ? " result" : " results", "", " 个结果");
   }
 
   function formatOps(value) {
@@ -129,9 +140,10 @@
 
     var networkFeePercent = percent(pricing.network_fee);
     var ownerSharePercent = networkFeePercent === EMPTY ? EMPTY : percent(1 - Number(pricing.network_fee));
-    var ownerShareSentence = ownerSharePercent === EMPTY ? EMPTY : (isUk
-      ? ownerSharePercent + " ціни задачі лишається власнику комп'ютера, решта — мережі"
-      : ownerSharePercent + " of the task price goes to the computer's owner, the rest to the network");
+    var ownerShareSentence = ownerSharePercent === EMPTY ? EMPTY : t(
+      ownerSharePercent + " of the task price goes to the computer's owner, the rest to the network",
+      ownerSharePercent + " ціни задачі лишається власнику комп'ютера, решта — мережі",
+      "任务价格的 " + ownerSharePercent + " 归电脑所有者，其余归网络");
 
     var denseRealTime = tariffs.DENSE && tariffs.DENSE.real_time !== undefined && tariffs.DENSE.real_time !== null
       ? String(tariffs.DENSE.real_time)
@@ -144,9 +156,10 @@
         unitOpsValue !== undefined && unitOpsValue !== null && unitOpsValue !== "") {
       var ops = formatOps(unitOpsValue);
       if (ops !== EMPTY) {
-        denseExample = isUk
-          ? "Приклад: задача на " + ops + " звичайних операцій коштує " + denseRealTime + " мікро-USDC (терміново), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC)."
-          : "Example: a task of " + ops + " ordinary operations costs " + denseRealTime + " micro-USDC (real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).";
+        denseExample = t(
+          "Example: a task of " + ops + " ordinary operations costs " + denseRealTime + " micro-USDC (real-time), but never less than the minimum task fee (" + String(minTaskValue) + " micro-USDC).",
+          "Приклад: задача на " + ops + " звичайних операцій коштує " + denseRealTime + " мікро-USDC (терміново), але не менше мінімальної ціни задачі (" + String(minTaskValue) + " мікро-USDC).",
+          "例如：一个包含 " + ops + " 次普通运算的任务，实时价格为 " + denseRealTime + " 微 USDC，但不低于单个任务的最低价格（" + String(minTaskValue) + " 微 USDC）。");
       }
     }
 
@@ -155,7 +168,7 @@
       billing_mode: word(data && data.billing_mode),
       workers_online: text(network.workers_online),
       queued: text(tasks.queued),
-      estimated_wait_s: text(network.estimated_wait_s, isUk ? " с" : " s"),
+      estimated_wait_s: text(network.estimated_wait_s, t(" s", " с", " 秒")),
       unit_ops: formatOps(pricing.unit_ops),
       min_task: text(pricing.min_task_micro_usdc),
       transfer: text(pricing.transfer_micro_usdc_per_mib),

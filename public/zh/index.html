@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetCalc — 为 AI 智能体提供准确、可验证的数学计算</title>
+  <meta name="description" content="NetCalc 通过 MCP 或 HTTP 为 AI 智能体提供准确、可验证的数学计算：线性代数、FFT、模拟和符号运算，由个人电脑组成的分布式网络完成。现于 devnet 公开测试。">
+  <link rel="canonical" href="https://netcalc.org/zh/">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/logo.svg" alt="NetCalc 标志" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">概览</a>
+        <a href="agents.html">AI 开发者</a>
+        <a href="nodes.html">提供算力</a>
+        <a href="pricing.html">价格</a>
+        <span class="lang-switch">
+          <a href="../index.html" hreflang="en" lang="en">EN</a>
+          <a href="../uk/" hreflang="uk" lang="uk">УКР</a>
+          <a href="index.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge">devnet 公开测试</p>
+        <h1>为 AI 智能体做准确的计算，由普通电脑完成</h1>
+        <p class="lead">AI 智能体擅长写作，但复杂的计算常常出错。NetCalc 把这些计算交给网络中的个人电脑，可以验证答案，再把答案返回给智能体。</p>
+        <p class="path-title">您想做什么？</p>
+        <div class="grid grid-2">
+          <a class="card card-link path-card" href="nodes.html">
+            <h2>我有一台电脑</h2>
+            <p>想让它加入网络工作</p>
+            <ul class="clean-list">
+              <li>不需要会编程</li>
+              <li>在您不用电脑时计算，程序可以随时停止</li>
+              <li>正式网络上线后，通过验证的任务将以 USDC 支付报酬</li>
+            </ul>
+            <span class="arrow">如何加入 →</span>
+          </a>
+          <a class="card card-link path-card" href="agents.html">
+            <h2>我在开发 AI 智能体</h2>
+            <p>想让它计算不出错</p>
+            <ul class="clean-list">
+              <li>只需一个地址，通过 MCP 或 HTTP 连接</li>
+              <li>网络可以验证答案</li>
+              <li>测试期间所有任务免费</li>
+            </ul>
+            <span class="arrow">如何连接智能体 →</span>
+          </a>
+        </div>
+        <div class="note">
+          <p><strong>目前进展：</strong>网络正在公开测试，运行在 Solana 的测试网 devnet 上，不涉及真实资金。现在所有任务都免费。使用真实付款的正式网络（mainnet）尚未上线。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>工作原理</h2>
+        <p class="section-intro">一个任务的全过程：从 AI 智能体的请求，到可以验证的答案。</p>
+        <div class="diagram-box">
+          <div class="diagram-desktop" role="img" aria-label="NetCalc 的工作原理：AI 智能体通过 MCP 或 HTTP 发送请求，网络中的一台个人电脑完成计算，网络可以验证答案并返回给智能体；USDC 付款在正式网络上线后开始。">
+            <svg viewBox="0 0 880 180" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="nc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+                </marker>
+              </defs>
+
+              <rect x="10" y="30" width="180" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="26" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="40" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">1</text>
+              <text x="26" y="96" font-size="15" font-weight="700" fill="var(--text)">AI 智能体</text>
+              <text x="26" y="118" font-size="12.5" fill="var(--muted)">发送任务：算什么、</text>
+              <text x="26" y="135" font-size="12.5" fill="var(--muted)">用哪些数据</text>
+
+              <line x1="194" y1="90" x2="226" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="234" y="30" width="180" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="250" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="264" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">2</text>
+              <text x="250" y="96" font-size="15" font-weight="700" fill="var(--text)">电脑</text>
+              <text x="250" y="118" font-size="12.5" fill="var(--muted)">由网络中的</text>
+              <text x="250" y="135" font-size="12" fill="var(--muted)">一台电脑计算</text>
+
+              <line x1="418" y1="90" x2="450" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="458" y="30" width="180" height="120" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <rect x="474" y="46" width="28" height="22" rx="6" fill="var(--surface)"/>
+              <text x="488" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">3</text>
+              <text x="474" y="96" font-size="15" font-weight="700" fill="var(--text)">验证</text>
+              <text x="474" y="118" font-size="12.5" fill="var(--muted)">网络可以</text>
+              <text x="474" y="135" font-size="12.5" fill="var(--muted)">验证答案</text>
+
+              <line x1="642" y1="90" x2="674" y2="90" stroke="var(--accent)" stroke-width="2" marker-end="url(#nc-arrow)"/>
+
+              <rect x="682" y="30" width="188" height="120" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <rect x="698" y="46" width="28" height="22" rx="6" fill="var(--accent-soft)"/>
+              <text x="712" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">4</text>
+              <text x="698" y="96" font-size="15" font-weight="700" fill="var(--text)">结果</text>
+              <text x="698" y="118" font-size="12.5" fill="var(--muted)">智能体得到答案，</text>
+              <text x="698" y="135" font-size="12.5" fill="var(--muted)">电脑所有者获得报酬*</text>
+            </svg>
+          </div>
+          <ol class="diagram-steps diagram-mobile">
+            <li><span class="diagram-num">1</span><div><strong>AI 智能体</strong><span>发送任务：算什么、用哪些数字。</span></div></li>
+            <li><span class="diagram-num">2</span><div><strong>电脑</strong><span>由网络中的一台电脑计算。它只会收到数学运算的列表和数字，绝不会收到别人的程序。</span></div></li>
+            <li><span class="diagram-num">3</span><div><strong>验证</strong><span>网络可以验证答案。</span></div></li>
+            <li><span class="diagram-num">4</span><div><strong>结果</strong><span>智能体得到答案，电脑所有者获得报酬*。</span></div></li>
+          </ol>
+        </div>
+        <p class="small muted diagram-note">* 付款在正式网络（mainnet）上线后开始。目前处于测试阶段，任务免费。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>网络现状</h2>
+        <p class="section-intro">打开页面时，数据直接来自网络。如果无法连接，这里会显示“状态不可用”，而不是旧数据。</p>
+        <dl class="stats">
+          <div class="stat">
+            <dt>网络</dt>
+            <dd><span data-live="network_mode">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>付款</dt>
+            <dd><span data-live="billing_mode">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>在线电脑</dt>
+            <dd><span data-live="workers_online">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>计算设备</dt>
+            <dd><span data-live="compute_classes">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>排队任务</dt>
+            <dd><span data-live="queued">—</span></dd>
+          </div>
+          <div class="stat">
+            <dt>预计等待</dt>
+            <dd><span data-live="estimated_wait_s">—</span></dd>
+          </div>
+        </dl>
+        <p class="small muted live-json">同样的实时数据（JSON）：<a href="https://devnet.netcalc.org/v1/status">devnet.netcalc.org/v1/status</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
+      <div class="footer-links">
+        <a href="nodes.html">提供算力</a>
+        <a href="agents.html">AI 开发者</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
