@@ -236,7 +236,7 @@ asyncio.run(main())</code></pre></div>
           </article>
           <article class="card">
             <h3>Graphics cards, processors, and exact math</h3>
-            <p>NetCalc offers calculations on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors, <code>float64</code> precision, exact whole-number arithmetic, and work with formulas.</p>
+            <p>NetCalc offers calculations on NVIDIA graphics cards, Intel integrated graphics, and ordinary processors, <a href="#float64"><code>float64</code></a> precision, exact whole-number arithmetic, and work with formulas.</p>
           </article>
         </div>
       </div>
@@ -434,6 +434,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>This operation has two outputs, so each one gets a name after <code>buffer:</code>. <code>options.return</code> lists the ones to send back. The eigenvalues come in <code>outputs.evals.data</code> as float32 numbers in base64. This line of Python gives 1.268, 3 and 4.732:</p>
         <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
         <p>Over MCP the numbers come already decoded. To get the vectors too, write <code>["evals", "evecs"]</code>.</p>
+        <h3 id="float64">A more precise answer: float64</h3>
+        <p>Numbers come as <code>float32</code>, about seven digits. For about sixteen digits add to the task:</p>
+        <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
+        <p>Send the data itself as <code>float32</code>: the operation reads it that way, and data marked <code>float64</code> is refused with an explanation. Such tasks run on processors and cost more. Matrices, linear systems, FFT, convolutions and N-body support it. Plans under limits and polynomials always use <code>float64</code>.</p>
         <h3>Choosing how the answer is checked</h3>
         <p>Add <code>options</code> to the task, next to <code>steps</code> and <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
@@ -447,6 +451,25 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h3>What the API returns</h3>
         <p>The main fields of the response: <code>task_id</code> is the task ID, <code>status</code> is its state, <code>result</code> is the answer, <code>verification</code> says how it was checked, <code>compute_ms</code> is the computation time, and <code>cost</code> is the price.</p>
         <p><code>compute_ms</code> is how long the computer worked on the whole task, in milliseconds. Waiting in the queue, sending data and checking the answer are not included.</p>
+        <h3 id="waiting">When the answer takes longer than 10 seconds</h3>
+        <p>The task keeps running, and the server replies with code <code>202</code> and a <code>task_id</code>. Ask for the result until <code>status</code> becomes <code>done</code>, <code>failed</code> or <code>cancelled</code>:</p>
+        <pre><code>GET https://devnet.netcalc.org/v1/tasks/&lt;task_id&gt;?wait=10</code></pre>
+        <p>Over MCP the agent calls <code>get_task</code> with the same <code>task_id</code>. The result is kept for one hour. Do not send the task again while it is running.</p>
+        <h3 id="errors">When something goes wrong</h3>
+        <p>Every error has the same form. Programs should look at <code>error_code</code>; <code>hint</code> says what to change:</p>
+        <pre><code>{
+  "error_code": "NoCapableWorker",
+  "message": "...",
+  "hint": "...",
+  "current_limits": {...}
+}</code></pre>
+        <ul class="clean-list">
+          <li><code>400</code>: a mistake in the task. Fix it as <code>hint</code> says and send again.</li>
+          <li><code>413</code>: the task is too big. <code>current_limits</code> shows the limits.</li>
+          <li><code>429</code>: too many requests. Wait as many seconds as the <code>Retry-After</code> header says.</li>
+          <li><code>500</code>: a computer failed or time ran out. Send the task again; for <code>Timeout</code> raise <code>options.timeout_s</code>.</li>
+          <li><code>503</code> with <code>NoCapableWorker</code>: no suitable computer is online now. Try later. The free computers are listed at <a href="https://devnet.netcalc.org/v1/status"><code>/v1/status</code></a>.</li>
+        </ul>
       </div>
     </section>
 

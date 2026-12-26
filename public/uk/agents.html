@@ -236,7 +236,7 @@ asyncio.run(main())</code></pre></div>
           </article>
           <article class="card">
             <h3>Відеокарти, процесори й точна математика</h3>
-            <p>NetCalc має розрахунки на відеокартах NVIDIA, інтегрованих відеокартах Intel і звичайних процесорах, точність <code>float64</code>, точну арифметику цілих чисел і роботу з формулами.</p>
+            <p>NetCalc має розрахунки на відеокартах NVIDIA, інтегрованих відеокартах Intel і звичайних процесорах, точність <a href="#float64"><code>float64</code></a>, точну арифметику цілих чисел і роботу з формулами.</p>
           </article>
         </div>
       </div>
@@ -434,6 +434,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>Ця операція має два результати, тому кожен отримує ім'я після <code>buffer:</code>. У <code>options.return</code> перелічіть ті, які треба повернути. Власні значення прийдуть у полі <code>outputs.evals.data</code> як числа float32 у base64. Цей рядок на Python дає 1.268, 3 і 4.732:</p>
         <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
         <p>Через MCP числа приходять уже розкодованими. Щоб отримати й вектори, напишіть <code>["evals", "evecs"]</code>.</p>
+        <h3 id="float64">Точніша відповідь: float64</h3>
+        <p>Числа приходять як <code>float32</code>, це приблизно сім знаків. Щоб отримати близько шістнадцяти, додайте до задачі:</p>
+        <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
+        <p>Самі дані надсилайте як <code>float32</code>: операція читає їх саме так, а дані з позначкою <code>float64</code> сервер відхилить і пояснить чому. Такі задачі рахують процесори, і коштують вони дорожче. Це працює для матриць, систем рівнянь, FFT, згорток і задачі багатьох тіл. Пошук найкращого плану та многочлени завжди рахуються у <code>float64</code>.</p>
         <h3>Як вибрати спосіб перевірки</h3>
         <p>Додайте до задачі <code>options</code>, поруч зі <code>steps</code> та <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
@@ -447,6 +451,25 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h3>Що повертає API</h3>
         <p>Головні поля відповіді: <code>task_id</code> — номер задачі, <code>status</code> — її стан, <code>result</code> — результат, <code>verification</code> — як його перевірено, <code>compute_ms</code> — час обчислення, <code>cost</code> — вартість.</p>
         <p><code>compute_ms</code> показує, скільки мілісекунд комп'ютер працював над усією задачею. Очікування в черзі, пересилання даних і перевірка відповіді сюди не входять.</p>
+        <h3 id="waiting">Якщо відповідь не встигла за 10 секунд</h3>
+        <p>Задача рахується далі, а сервер відповідає кодом <code>202</code> і номером <code>task_id</code>. Питайте результат, доки <code>status</code> не стане <code>done</code>, <code>failed</code> або <code>cancelled</code>:</p>
+        <pre><code>GET https://devnet.netcalc.org/v1/tasks/&lt;task_id&gt;?wait=10</code></pre>
+        <p>Через MCP агент викликає <code>get_task</code> з тим самим <code>task_id</code>. Результат зберігається годину. Поки задача рахується, не надсилайте її вдруге.</p>
+        <h3 id="errors">Якщо щось пішло не так</h3>
+        <p>Усі помилки мають однаковий вигляд. Програмі потрібне поле <code>error_code</code>, а <code>hint</code> підказує, що змінити:</p>
+        <pre><code>{
+  "error_code": "NoCapableWorker",
+  "message": "...",
+  "hint": "...",
+  "current_limits": {...}
+}</code></pre>
+        <ul class="clean-list">
+          <li><code>400</code>: помилка в задачі. Виправте її за підказкою <code>hint</code> і надішліть знову.</li>
+          <li><code>413</code>: задача завелика. Межі показано в <code>current_limits</code>.</li>
+          <li><code>429</code>: забагато запитів. Зачекайте стільки секунд, скільки вказано в заголовку <code>Retry-After</code>.</li>
+          <li><code>500</code>: збій комп'ютера або вичерпано час. Надішліть задачу ще раз; для <code>Timeout</code> збільште <code>options.timeout_s</code>.</li>
+          <li><code>503</code> з кодом <code>NoCapableWorker</code>: зараз у мережі немає відповідного комп'ютера. Спробуйте пізніше. Вільні комп'ютери видно на <a href="https://devnet.netcalc.org/v1/status"><code>/v1/status</code></a>.</li>
+        </ul>
       </div>
     </section>
 

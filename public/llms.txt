@@ -1,0 +1,11 @@
+# NetCalc
+
+> A compute network for AI agents: matrices, FFT, linear and integer programming, Monte Carlo, exact integers and formulas over MCP or HTTP. Answers can be verified.
+
+- [Short guide for models](https://devnet.netcalc.org/llms.txt): how to send a task and read the answer
+- [Full guide for models](https://devnet.netcalc.org/llms-full.txt): every operation with its parameters, prices, limits, errors, examples
+- [OpenAPI 3.1](https://devnet.netcalc.org/openapi.json)
+- [MCP server](https://devnet.netcalc.org/mcp): Streamable HTTP
+- [For developers of AI agents](https://netcalc.org/agents): connecting, examples, precision, errors
+- [Status of the network](https://devnet.netcalc.org/v1/status): computers online now
+- [Library for Python](https://pypi.org/project/netcalc-client/)

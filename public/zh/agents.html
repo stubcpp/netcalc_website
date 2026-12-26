@@ -237,7 +237,7 @@ asyncio.run(main())</code></pre></div>
           </article>
           <article class="card">
             <h3>显卡、处理器和精确计算</h3>
-            <p>NetCalc 支持在 NVIDIA 显卡、Intel 集成显卡和普通处理器上计算，支持 <code>float64</code> 精度、精确整数运算和公式运算。</p>
+            <p>NetCalc 支持在 NVIDIA 显卡、Intel 集成显卡和普通处理器上计算，支持 <a href="#float64"><code>float64</code></a> 精度、精确整数运算和公式运算。</p>
           </article>
         </div>
       </div>
@@ -435,6 +435,10 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>该运算有两个输出，因此每个输出都要在 <code>buffer:</code> 后面取一个名字。在 <code>options.return</code> 中列出需要返回的输出。特征值位于 <code>outputs.evals.data</code>，为 base64 编码的 float32 数值。用这行 Python 可得到 1.268、3 和 4.732：</p>
         <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
         <p>通过 MCP 返回的数值已经解码。如果还需要特征向量，请写 <code>["evals", "evecs"]</code>。</p>
+        <h3 id="float64">更高精度的答案：float64</h3>
+        <p>默认返回 <code>float32</code> 数值，约七位有效数字。如果需要约十六位，请在任务中加入：</p>
+        <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
+        <p>数据本身仍以 <code>float32</code> 发送：运算就是这样读取的，标记为 <code>float64</code> 的数据会被拒绝并说明原因。这类任务在处理器上运行，价格更高。支持矩阵、线性方程组、FFT、卷积和 N 体问题。约束条件下的最优方案和多项式始终使用 <code>float64</code>。</p>
         <h3>选择答案的检查方式</h3>
         <p>在任务中加入 <code>options</code>，与 <code>steps</code> 和 <code>attachments</code> 并列：</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
@@ -448,6 +452,25 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <h3>API 返回的内容</h3>
         <p>响应的主要字段：<code>task_id</code> 是任务编号，<code>status</code> 是状态，<code>result</code> 是结果，<code>verification</code> 说明检查方式，<code>compute_ms</code> 是计算时间，<code>cost</code> 是费用。</p>
         <p><code>compute_ms</code> 是电脑完成整个任务所用的毫秒数，不包括排队、传输数据和检查答案的时间。</p>
+        <h3 id="waiting">如果 10 秒内没有得到答案</h3>
+        <p>任务会继续运行，服务器返回状态码 <code>202</code> 和 <code>task_id</code>。请反复查询，直到 <code>status</code> 变为 <code>done</code>、<code>failed</code> 或 <code>cancelled</code>：</p>
+        <pre><code>GET https://devnet.netcalc.org/v1/tasks/&lt;task_id&gt;?wait=10</code></pre>
+        <p>通过 MCP 时，智能体使用同一个 <code>task_id</code> 调用 <code>get_task</code>。结果保留一小时。任务运行期间请不要重复提交。</p>
+        <h3 id="errors">出现错误时</h3>
+        <p>所有错误的格式都相同。程序应读取 <code>error_code</code>，<code>hint</code> 会说明需要修改什么：</p>
+        <pre><code>{
+  "error_code": "NoCapableWorker",
+  "message": "...",
+  "hint": "...",
+  "current_limits": {...}
+}</code></pre>
+        <ul class="clean-list">
+          <li><code>400</code>：任务有误。请按 <code>hint</code> 修改后重新提交。</li>
+          <li><code>413</code>：任务过大。限制见 <code>current_limits</code>。</li>
+          <li><code>429</code>：请求过多。请等待 <code>Retry-After</code> 响应头给出的秒数。</li>
+          <li><code>500</code>：计算机出现故障或超时。请重新提交；如果是 <code>Timeout</code>，请增大 <code>options.timeout_s</code>。</li>
+          <li><code>503</code> 且 <code>error_code</code> 为 <code>NoCapableWorker</code>：当前没有合适的计算机在线，请稍后再试。在线计算机见 <a href="https://devnet.netcalc.org/v1/status"><code>/v1/status</code></a>。</li>
+        </ul>
       </div>
     </section>
 
