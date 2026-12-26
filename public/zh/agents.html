@@ -356,10 +356,29 @@ asyncio.run(main())</code></pre></div>
       </div>
     </section>
 
+    <section id="python">
+      <div class="wrap">
+        <h2>Python 库</h2>
+        <p class="section-intro">调用一个函数，由网络中的计算机完成计算，返回 numpy 数组。</p>
+        <pre><code>pip install netcalc-client</code></pre>
+        <pre><code>from netcalc_client import NetCalc
+
+nc = NetCalc()
+
+values, vectors = nc.eigh([[4, 1, 0], [1, 3, 1], [0, 1, 2]])
+print(values)                                       # [1.2679491 3.        4.7320504]
+
+print(nc.solve_equation("(x-2)*(x-3) = 0", "x"))    # {3,2}
+print(nc.diff("x^2*sin(x)", "x"))
+</code></pre>
+        <p>该库支持矩阵、线性方程组、FFT、期权定价、大整数和公式运算。加上 <code>verify=True</code>，网络会检查答案。全部函数的英文说明见 <a href="https://pypi.org/project/netcalc-client/">PyPI</a>。</p>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
-        <h2>Python 示例</h2>
-        <p class="section-intro">同一个任务，只使用 Python 标准库。</p>
+        <h2>不使用库的 Python 示例</h2>
+        <p class="section-intro">矩阵乘法，只使用 Python 标准库。</p>
         <pre><code>import json
 import urllib.request
 

@@ -355,10 +355,29 @@ asyncio.run(main())</code></pre></div>
       </div>
     </section>
 
+    <section id="python">
+      <div class="wrap">
+        <h2>Бібліотека для Python</h2>
+        <p class="section-intro">Ви викликаєте функцію, комп'ютер мережі рахує, ви отримуєте масив numpy.</p>
+        <pre><code>pip install netcalc-client</code></pre>
+        <pre><code>from netcalc_client import NetCalc
+
+nc = NetCalc()
+
+values, vectors = nc.eigh([[4, 1, 0], [1, 3, 1], [0, 1, 2]])
+print(values)                                       # [1.2679491 3.        4.7320504]
+
+print(nc.solve_equation("(x-2)*(x-3) = 0", "x"))    # {3,2}
+print(nc.diff("x^2*sin(x)", "x"))
+</code></pre>
+        <p>У бібліотеці є матриці, системи рівнянь, FFT, ціни опціонів, великі цілі числа та формули. З параметром <code>verify=True</code> мережа перевіряє відповідь. Усі функції описано на <a href="https://pypi.org/project/netcalc-client/">PyPI</a> англійською.</p>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
-        <h2>Приклад на Python</h2>
-        <p class="section-intro">Та сама задача, лише зі стандартною бібліотекою Python.</p>
+        <h2>Приклад на Python без бібліотеки</h2>
+        <p class="section-intro">Множення матриць, лише стандартна бібліотека Python.</p>
         <pre><code>import json
 import urllib.request
 
