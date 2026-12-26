@@ -370,8 +370,12 @@ print(values)                                       # [1.2679491 3.        4.732
 
 print(nc.solve_equation("(x-2)*(x-3) = 0", "x"))    # {3,2}
 print(nc.diff("x^2*sin(x)", "x"))
+
+# 最优方案：最多 24 小时工时和 12 块木板
+plan = nc.linprog([30, 20], [[3, 1], [1, 1]], row_upper=[24, 12], integer=True, maximize=True)
+print(plan.x, plan.objective)                        # [6. 6.] 300.0
 </code></pre>
-        <p>该库支持矩阵、线性方程组、FFT、期权定价、大整数和公式运算。加上 <code>verify=True</code>，网络会检查答案。全部函数的英文说明见 <a href="https://pypi.org/project/netcalc-client/">PyPI</a>。</p>
+        <p>该库支持矩阵、线性方程组、约束条件下的最优方案、FFT、期权定价、大整数和公式运算。加上 <code>verify=True</code>，网络会检查答案。全部函数的英文说明见 <a href="https://pypi.org/project/netcalc-client/">PyPI</a>。</p>
       </div>
     </section>
 
@@ -435,6 +439,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li>向量：求和与平均、最大值、最大或最小的 k 个值、softmax</li>
           <li>FFT、二维和三维卷积</li>
           <li>稀疏矩阵、线性方程组、偏微分方程</li>
+          <li>约束条件下的最优方案，可用小数或仅用整数：生产、排程、路线</li>
           <li>插值：样条、二维和三维网格</li>
           <li>粒子：N 体作用力、点间距离</li>
           <li>用蒙特卡罗方法计算期权价格</li>

@@ -369,8 +369,12 @@ print(values)                                       # [1.2679491 3.        4.732
 
 print(nc.solve_equation("(x-2)*(x-3) = 0", "x"))    # {3,2}
 print(nc.diff("x^2*sin(x)", "x"))
+
+# the best plan: at most 24 hours of work and 12 boards
+plan = nc.linprog([30, 20], [[3, 1], [1, 1]], row_upper=[24, 12], integer=True, maximize=True)
+print(plan.x, plan.objective)                        # [6. 6.] 300.0
 </code></pre>
-        <p>The library covers matrices, linear systems, FFT, option pricing, big integers and formulas. With <code>verify=True</code> the network checks the answer. All functions are described on <a href="https://pypi.org/project/netcalc-client/">PyPI</a>.</p>
+        <p>The library covers matrices, linear systems, the best plan under limits, FFT, option pricing, big integers and formulas. With <code>verify=True</code> the network checks the answer. All functions are described on <a href="https://pypi.org/project/netcalc-client/">PyPI</a>.</p>
       </div>
     </section>
 
@@ -434,6 +438,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
           <li>Vectors: sums and averages, maximum, the k largest or smallest values, softmax</li>
           <li>FFT, 2D and 3D convolutions</li>
           <li>Sparse matrices, linear systems, differential equations</li>
+          <li>The best plan under limits, with fractions or whole numbers: production, schedules, routes</li>
           <li>Interpolation: splines, 2D and 3D grids</li>
           <li>Particles: N-body forces, distances between points</li>
           <li>Option pricing by the Monte Carlo method</li>
