@@ -243,6 +243,33 @@ asyncio.run(main())</code></pre></div>
       </div>
     </section>
 
+    <section id="why-not-python">
+      <div class="wrap">
+        <h2>为什么不直接用 Python？</h2>
+        <p class="section-intro">如果您的智能体可以安全地运行 Python，小型计算请直接使用它：更快，而且免费。NetCalc 适用于下面这些情况。</p>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3>更适合用自己的 Python</h3>
+            <ul class="clean-list">
+              <li>数据量小，计算瞬间完成</li>
+              <li>您已经有安全的环境来运行模型编写的代码</li>
+              <li>数据需要保密：在 NetCalc 中，执行任务的计算机能看到这些数字</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <h3>更适合用 NetCalc</h3>
+            <ul class="clean-list">
+              <li>智能体没有地方运行代码，或者不允许运行代码</li>
+              <li>任务对智能体所在的机器来说太重：大型矩阵、数百万次蒙特卡罗模拟、约束很多的规划问题</li>
+              <li>结果需要让其他人信任，网络的检查比智能体自己的说法更有分量</li>
+              <li>需要参数说明清楚的现成运算：模型只需写一个简短的请求，不必编写程序</li>
+            </ul>
+          </div>
+        </div>
+        <p>测试网络默认不检查答案。如果结果很重要，请通过 <a href="#verification"><code>options.verification</code></a> 要求检查。检查会大大降低答案出错的可能性，但它不是数学证明。</p>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <h2>MCP</h2>
@@ -439,7 +466,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>默认返回 <code>float32</code> 数值，约七位有效数字。如果需要约十六位，请在任务中加入：</p>
         <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
         <p>数据本身仍以 <code>float32</code> 发送：运算就是这样读取的，标记为 <code>float64</code> 的数据会被拒绝并说明原因。这类任务在处理器上运行，价格更高。支持矩阵、线性方程组、FFT、卷积和 N 体问题。约束条件下的最优方案和多项式始终使用 <code>float64</code>。</p>
-        <h3>选择答案的检查方式</h3>
+        <h3 id="verification">选择答案的检查方式</h3>
         <p>在任务中加入 <code>options</code>，与 <code>steps</code> 和 <code>attachments</code> 并列：</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
         <ul class="clean-list">

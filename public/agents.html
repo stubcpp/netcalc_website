@@ -242,6 +242,33 @@ asyncio.run(main())</code></pre></div>
       </div>
     </section>
 
+    <section id="why-not-python">
+      <div class="wrap">
+        <h2>Why not just Python?</h2>
+        <p class="section-intro">If your agent can run Python safely, use it for small calculations: it is faster and free. NetCalc is for the cases below.</p>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3>Your own Python is better</h3>
+            <ul class="clean-list">
+              <li>The data is small and the calculation takes a moment</li>
+              <li>You already have a safe place to run code written by a model</li>
+              <li>The numbers are secret: in NetCalc the computer that does the task sees them</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-good">
+            <h3>NetCalc is better</h3>
+            <ul class="clean-list">
+              <li>The agent has nowhere to run code, or running it is not allowed</li>
+              <li>The task is too heavy for the machine the agent lives on: large matrices, millions of Monte Carlo scenarios, plans with many limits</li>
+              <li>Someone else has to trust the result, and a check by the network means more than the agent's own word</li>
+              <li>You want ready operations with described parameters, so the model writes a short request instead of a program</li>
+            </ul>
+          </div>
+        </div>
+        <p>By default the test network does not check answers. When it matters, ask for a check with <a href="#verification"><code>options.verification</code></a>. A check makes a wrong answer far less likely, but it is not a mathematical proof.</p>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <h2>MCP</h2>
@@ -438,7 +465,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>Numbers come as <code>float32</code>, about seven digits. For about sixteen digits add to the task:</p>
         <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
         <p>Send the data itself as <code>float32</code>: the operation reads it that way, and data marked <code>float64</code> is refused with an explanation. Such tasks run on processors and cost more. Matrices, linear systems, FFT, convolutions and N-body support it. Plans under limits and polynomials always use <code>float64</code>.</p>
-        <h3>Choosing how the answer is checked</h3>
+        <h3 id="verification">Choosing how the answer is checked</h3>
         <p>Add <code>options</code> to the task, next to <code>steps</code> and <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
         <ul class="clean-list">
