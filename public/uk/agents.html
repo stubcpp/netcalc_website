@@ -414,6 +414,26 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3 id="exact-request">Точний запит: власні значення</h3>
+        <p>Надішліть це тіло на <code>POST https://devnet.netcalc.org/v1/tasks?wait=10</code>:</p>
+        <pre><code>{
+  "steps": [
+    {
+      "op": "OP_EIGEN_VALUES_VECTORS",
+      "input_left": "attach:a",
+      "matrix_size": 3,
+      "output_eigenvalues": "buffer:evals",
+      "output_eigenvectors": "buffer:evecs"
+    }
+  ],
+  "attachments": {
+    "a": {"float32": [[4, 1, 0], [1, 3, 1], [0, 1, 2]]}
+  },
+  "options": {"return": ["evals"]}
+}</code></pre>
+        <p>Ця операція має два результати, тому кожен отримує ім'я після <code>buffer:</code>. У <code>options.return</code> перелічіть ті, які треба повернути. Власні значення прийдуть у полі <code>outputs.evals.data</code> як числа float32 у base64. Цей рядок на Python дає 1.268, 3 і 4.732:</p>
+        <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
+        <p>Через MCP числа приходять уже розкодованими. Щоб отримати й вектори, напишіть <code>["evals", "evecs"]</code>.</p>
         <h3>Як вибрати спосіб перевірки</h3>
         <p>Додайте до задачі <code>options</code>, поруч зі <code>steps</code> та <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>

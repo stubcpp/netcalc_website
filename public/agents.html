@@ -414,6 +414,26 @@ req = urllib.request.Request(
 with urllib.request.urlopen(req, timeout=60) as resp:
     print(json.dumps(json.load(resp), indent=2))
 </code></pre>
+        <h3 id="exact-request">Exact request: eigenvalues</h3>
+        <p>Send this body to <code>POST https://devnet.netcalc.org/v1/tasks?wait=10</code>:</p>
+        <pre><code>{
+  "steps": [
+    {
+      "op": "OP_EIGEN_VALUES_VECTORS",
+      "input_left": "attach:a",
+      "matrix_size": 3,
+      "output_eigenvalues": "buffer:evals",
+      "output_eigenvectors": "buffer:evecs"
+    }
+  ],
+  "attachments": {
+    "a": {"float32": [[4, 1, 0], [1, 3, 1], [0, 1, 2]]}
+  },
+  "options": {"return": ["evals"]}
+}</code></pre>
+        <p>This operation has two outputs, so each one gets a name after <code>buffer:</code>. <code>options.return</code> lists the ones to send back. The eigenvalues come in <code>outputs.evals.data</code> as float32 numbers in base64. This line of Python gives 1.268, 3 and 4.732:</p>
+        <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
+        <p>Over MCP the numbers come already decoded. To get the vectors too, write <code>["evals", "evecs"]</code>.</p>
         <h3>Choosing how the answer is checked</h3>
         <p>Add <code>options</code> to the task, next to <code>steps</code> and <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
