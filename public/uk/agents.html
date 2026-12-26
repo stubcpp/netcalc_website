@@ -279,6 +279,7 @@ asyncio.run(main())</code></pre></div>
           <li><code>network_status</code> — стан мережі: які комп'ютери на зв'язку, скільки задач у черзі;</li>
           <li><code>estimate_task</code> — перевірити задачу й дізнатися ціну, нічого не запускаючи;</li>
           <li><code>run_task</code> — надіслати задачу на виконання;</li>
+          <li><code>compute_many</code> — одна операція для кількох незалежних наборів даних, до 256 за один виклик;</li>
           <li><code>get_task</code> — дізнатися, чи готова задача, і забрати відповідь;</li>
           <li><code>cancel_task</code> — скасувати задачу;</li>
           <li><code>upload_data</code> — завантажити власні дані для розрахунку;</li>
@@ -402,6 +403,15 @@ plan = nc.linprog([30, 20], [[3, 1], [1, 1]], row_upper=[24, 12], integer=True, 
 print(plan.x, plan.objective)                        # [6. 6.] 300.0
 </code></pre>
         <p>У бібліотеці є матриці, системи рівнянь, пошук найкращого плану за обмежень, FFT, ціни опціонів, великі цілі числа та формули. З параметром <code>verify=True</code> мережа перевіряє відповідь. Усі функції описано на <a href="https://pypi.org/project/netcalc-client/">PyPI</a> англійською.</p>
+        <h3 id="many">Багато обчислень одразу</h3>
+        <p>Для сотні матриць чи сигналів цикл не потрібен. Функція <code>many</code> надсилає їх одним запитом, до 256 за раз. Це значно швидше, а дрібні обчислення коштують менше. Якщо якісь дані не можна порахувати, на їхньому місці буде помилка, а решта порахується.</p>
+        <pre><code>import numpy as np
+
+matrices = [np.diag([1.0, k]) for k in range(2, 102)]
+answers = nc.many(nc.eigh, matrices)
+values, vectors = answers[0]           # у тому самому порядку
+</code></pre>
+        <p>Без бібліотеки це <code>POST /v1/batches</code>, для агентів через MCP — <code>compute_many</code>.</p>
       </div>
     </section>
 

@@ -279,6 +279,7 @@ asyncio.run(main())</code></pre></div>
           <li><code>network_status</code> — the state of the network: which computers are online and how many tasks are waiting;</li>
           <li><code>estimate_task</code> — check a task and learn its price without running anything;</li>
           <li><code>run_task</code> — submit a task for execution;</li>
+          <li><code>compute_many</code> — one operation for up to 256 independent inputs in a single call;</li>
           <li><code>get_task</code> — check task status and fetch the result;</li>
           <li><code>cancel_task</code> — cancel a task;</li>
           <li><code>upload_data</code> — upload custom input data;</li>
@@ -402,6 +403,15 @@ plan = nc.linprog([30, 20], [[3, 1], [1, 1]], row_upper=[24, 12], integer=True, 
 print(plan.x, plan.objective)                        # [6. 6.] 300.0
 </code></pre>
         <p>The library covers matrices, linear systems, the best plan under limits, FFT, option pricing, big integers and formulas. With <code>verify=True</code> the network checks the answer. All functions are described on <a href="https://pypi.org/project/netcalc-client/">PyPI</a>.</p>
+        <h3 id="many">Many inputs at once</h3>
+        <p>A hundred matrices or signals do not need a loop. The function <code>many</code> sends them in one request, up to 256 at a time. That is much faster, and small computations cost less. An input that cannot be computed gets an error in its place, the others are computed.</p>
+        <pre><code>import numpy as np
+
+matrices = [np.diag([1.0, k]) for k in range(2, 102)]
+answers = nc.many(nc.eigh, matrices)
+values, vectors = answers[0]           # in the order of the inputs
+</code></pre>
+        <p>Without the library this is <code>POST /v1/batches</code>, for MCP agents it is <code>compute_many</code>.</p>
       </div>
     </section>
 

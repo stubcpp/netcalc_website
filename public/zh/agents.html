@@ -280,6 +280,7 @@ asyncio.run(main())</code></pre></div>
           <li><code>network_status</code>：网络状态，即哪些电脑在线、有多少任务在排队；</li>
           <li><code>estimate_task</code>：检查任务并查询价格，不实际运行；</li>
           <li><code>run_task</code>：提交任务并运行；</li>
+          <li><code>compute_many</code>：一次调用，对最多 256 组独立数据执行同一运算；</li>
           <li><code>get_task</code>：查看任务状态并获取结果；</li>
           <li><code>cancel_task</code>：取消任务；</li>
           <li><code>upload_data</code>：上传自己的数据；</li>
@@ -403,6 +404,15 @@ plan = nc.linprog([30, 20], [[3, 1], [1, 1]], row_upper=[24, 12], integer=True, 
 print(plan.x, plan.objective)                        # [6. 6.] 300.0
 </code></pre>
         <p>该库支持矩阵、线性方程组、约束条件下的最优方案、FFT、期权定价、大整数和公式运算。加上 <code>verify=True</code>，网络会检查答案。全部函数的英文说明见 <a href="https://pypi.org/project/netcalc-client/">PyPI</a>。</p>
+        <h3 id="many">一次计算多组数据</h3>
+        <p>上百个矩阵或信号不需要循环。函数 <code>many</code> 用一个请求发送，每次最多 256 组。这样快得多，小型计算的价格也更低。无法计算的数据会在对应位置返回错误，其余照常计算。</p>
+        <pre><code>import numpy as np
+
+matrices = [np.diag([1.0, k]) for k in range(2, 102)]
+answers = nc.many(nc.eigh, matrices)
+values, vectors = answers[0]           # 顺序与输入一致
+</code></pre>
+        <p>不使用库时对应 <code>POST /v1/batches</code>，MCP 智能体使用 <code>compute_many</code>。</p>
       </div>
     </section>
 
