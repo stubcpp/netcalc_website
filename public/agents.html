@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For AI agent developers — NetCalc</title>
-  <meta name="description" content="Connect an AI agent to NetCalc over MCP or HTTP: MCP endpoint, tools, model documentation, HTTP API and a Python example.">
+  <title>Math MCP server and HTTP API for AI agents — NetCalc</title>
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor, OpenCode or your own agent to NetCalc over MCP or HTTP: matrices, FFT, optimization, exact integers. Settings and examples.">
   <link rel="canonical" href="https://netcalc.org/agents">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/agents">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/agents">
   <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/agents">
   <link rel="alternate" hreflang="x-default" href="https://netcalc.org/agents">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Math MCP server and HTTP API for AI agents — NetCalc">
+  <meta property="og:description" content="Connect Claude, ChatGPT, Cursor, OpenCode or your own agent to NetCalc over MCP or HTTP: matrices, FFT, optimization, exact integers. Settings and examples.">
+  <meta property="og:url" content="https://netcalc.org/agents">
+  <meta property="og:image" content="https://netcalc.org/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="A robot uses a large calculator connected to three computers">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/status.js" defer></script>
@@ -19,19 +30,19 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="/">
         <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
         <span>NetCalc</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Overview</a>
-        <a href="agents.html" aria-current="page">For AI developers</a>
-        <a href="nodes.html">For computer owners</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="/">Overview</a>
+        <a href="/agents" aria-current="page">For AI developers</a>
+        <a href="/nodes">For computer owners</a>
+        <a href="/pricing">Pricing</a>
         <span class="lang-switch">
-          <a href="agents.html" hreflang="en" lang="en" aria-current="true">EN</a>
-          <a href="uk/agents.html" hreflang="uk" lang="uk">УКР</a>
-          <a href="zh/agents.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+          <a href="/agents" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="/uk/agents" hreflang="uk" lang="uk">УКР</a>
+          <a href="/zh/agents" hreflang="zh-Hans" lang="zh-Hans">中文</a>
         </span>
       </nav>
     </div>
@@ -43,14 +54,14 @@
         <p class="badge" data-test-period>Public beta on devnet</p>
         <h1>For AI agent developers</h1>
         <p class="lead">Connect your agent over MCP or plain HTTP and tell it what you need to calculate. It will pass the task to the NetCalc network, one of the computers there will do the math, and the agent will get the answer.</p>
-        <p class="small muted">Not a developer, but have a computer? <a href="nodes.html">See how to join the network</a>.</p>
+        <p class="small muted">Not a developer, but have a computer? <a href="/nodes">See how to join the network</a>.</p>
       </div>
     </section>
 
     <section id="connect">
       <div class="wrap">
         <h2>Connect in a minute</h2>
-        <p class="section-intro" data-test-period>No account, no key, nothing to install. No fees are charged during the test period. After the live network launches, tasks will be paid at the rates on the <a href="pricing.html">pricing page</a>.</p>
+        <p class="section-intro" data-test-period>No account, no key, nothing to install. No fees are charged during the test period. After the live network launches, tasks will be paid at the rates on the <a href="/pricing">pricing page</a>.</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -570,7 +581,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
     <div class="wrap footer-inner">
       <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
       <div class="footer-links">
-        <a href="pricing.html">Pricing</a>
+        <a href="/pricing">Pricing</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Ask a question</a>
       </div>
     </div>

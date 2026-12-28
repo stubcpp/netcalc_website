@@ -8,10 +8,10 @@ Hosted on Cloudflare Pages (build output directory: `public`).
 ## Local preview
 
 ```bash
-cd public && python3 -m http.server 8000
+npx wrangler dev
 ```
 
-Then open <http://localhost:8000>.
+Links between pages have no `.html`, the same as the addresses given to search engines, so a plain file server does not open them.
 
 The site brief and task log are in [`netcalc-site.md`](netcalc-site.md) (not published).
 
@@ -29,6 +29,7 @@ The sentence about fees is the same everywhere, so one replacement per language 
 - `Плата в тестовий період не нараховується`
 - `测试期间不收费`
 
-The page descriptions for search engines also mention devnet: `grep -rn "devnet" public --include=*.html | grep description`.
+The page descriptions for search engines and for link previews also mention the test period, each text twice:
+`grep -rnE '(description|og:description)" content' public`.
 
 The figures under "Network now" and on the pricing page come from the network and change by themselves.

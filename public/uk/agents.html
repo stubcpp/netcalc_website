@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Для розробників ШІ-агентів — NetCalc</title>
-  <meta name="description" content="Підключення ШІ-агента до NetCalc через MCP або HTTP: MCP-ендпоінт, інструменти, документація для моделей, HTTP API і приклад на Python.">
+  <title>Математика для ШІ-агентів: MCP-сервер і HTTP API — NetCalc</title>
+  <meta name="description" content="Підключіть Claude, ChatGPT, Cursor, OpenCode або власного агента до NetCalc через MCP чи HTTP: матриці, FFT, оптимізація, точні цілі числа. Є приклади.">
   <link rel="canonical" href="https://netcalc.org/uk/agents">
   <link rel="alternate" hreflang="en" href="https://netcalc.org/agents">
   <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/agents">
   <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/agents">
   <link rel="alternate" hreflang="x-default" href="https://netcalc.org/agents">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetCalc">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Математика для ШІ-агентів: MCP-сервер і HTTP API — NetCalc">
+  <meta property="og:description" content="Підключіть Claude, ChatGPT, Cursor, OpenCode або власного агента до NetCalc через MCP чи HTTP: матриці, FFT, оптимізація, точні цілі числа. Є приклади.">
+  <meta property="og:url" content="https://netcalc.org/uk/agents">
+  <meta property="og:image" content="https://netcalc.org/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Робот користується великим калькулятором, з'єднаним із трьома комп'ютерами">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/status.js" defer></script>
@@ -19,19 +30,19 @@
   <a class="skip-link" href="#main">Перейти до вмісту</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="/uk/">
         <img src="../assets/logo.svg" alt="Логотип NetCalc" width="32" height="32">
         <span>NetCalc</span>
       </a>
       <nav class="site-nav" aria-label="Головна навігація">
-        <a href="index.html">Огляд</a>
-        <a href="agents.html" aria-current="page">Розробникам ШІ</a>
-        <a href="nodes.html">Власникам комп'ютерів</a>
-        <a href="pricing.html">Ціни</a>
+        <a href="/uk/">Огляд</a>
+        <a href="/uk/agents" aria-current="page">Розробникам ШІ</a>
+        <a href="/uk/nodes">Власникам комп'ютерів</a>
+        <a href="/uk/pricing">Ціни</a>
         <span class="lang-switch">
-          <a href="../agents.html" hreflang="en" lang="en">EN</a>
-          <a href="agents.html" hreflang="uk" lang="uk" aria-current="true">УКР</a>
-          <a href="../zh/agents.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+          <a href="/agents" hreflang="en" lang="en">EN</a>
+          <a href="/uk/agents" hreflang="uk" lang="uk" aria-current="true">УКР</a>
+          <a href="/zh/agents" hreflang="zh-Hans" lang="zh-Hans">中文</a>
         </span>
       </nav>
     </div>
@@ -43,14 +54,14 @@
         <p class="badge" data-test-period>Публічна бета на devnet</p>
         <h1>Для розробників ШІ‑агентів</h1>
         <p class="lead">Підключіть ШІ-агента через MCP або звичайний HTTP і поясніть йому, що саме потрібно розрахувати. Він передасть задачу в мережу NetCalc, один із її комп'ютерів виконає розрахунок, і агент отримає відповідь.</p>
-        <p class="small muted">Не розробник, але маєте комп'ютер? <a href="nodes.html">Дізнайтеся, як приєднатися до мережі</a>.</p>
+        <p class="small muted">Не розробник, але маєте комп'ютер? <a href="/uk/nodes">Дізнайтеся, як приєднатися до мережі</a>.</p>
       </div>
     </section>
 
     <section id="connect">
       <div class="wrap">
         <h2>Підключення за хвилину</h2>
-        <p class="section-intro" data-test-period>Без реєстрації, без ключа, нічого не треба встановлювати. Плата в тестовий період не нараховується. Після запуску робочої мережі задачі будуть платними, тарифи — на <a href="pricing.html">сторінці цін</a>.</p>
+        <p class="section-intro" data-test-period>Без реєстрації, без ключа, нічого не треба встановлювати. Плата в тестовий період не нараховується. Після запуску робочої мережі задачі будуть платними, тарифи — на <a href="/uk/pricing">сторінці цін</a>.</p>
         <div class="connect-list">
           <details class="connect" open>
             <summary>Claude Code</summary>
@@ -570,7 +581,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
     <div class="wrap footer-inner">
       <p data-test-period>NetCalc — мережа відкрита для випробувань. Робочу мережу зі справжньою оплатою ще не запущено.</p>
       <div class="footer-links">
-        <a href="pricing.html">Ціни</a>
+        <a href="/uk/pricing">Ціни</a>
         <a href="https://github.com/stubcpp/NetCalc-Release/issues">Поставити питання</a>
       </div>
     </div>
