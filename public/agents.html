@@ -478,10 +478,30 @@ with urllib.request.urlopen(req, timeout=60) as resp:
         <p>This operation has two outputs, so each one gets a name after <code>buffer:</code>. <code>options.return</code> lists the ones to send back. The eigenvalues come in <code>outputs.evals.data</code> as float32 numbers in base64. This line of Python gives 1.268, 3 and 4.732:</p>
         <pre><code>numpy.frombuffer(base64.b64decode(answer["outputs"]["evals"]["data"]), "&lt;f4")</code></pre>
         <p>Over MCP the numbers come already decoded. To get the vectors too, write <code>["evals", "evecs"]</code>.</p>
+        <h3 id="sizes">Sizes come from the data</h3>
+        <p>When a matrix is written as nested lists, like <code>[[4, 1], [1, 3]]</code>, its size is already clear. Parameters such as <code>matrix_size</code>, <code>input_left_rows</code> and <code>total_elements</code> can then be left out. The same goes for generated data. If you send data as base64 or upload it beforehand, give the sizes.</p>
+        <h3 id="long-integers">Long whole numbers</h3>
+        <p>Write whole numbers longer than 15 digits as text. Many programs, including those written in JavaScript, round such numbers when they send them, and the network would then compute a different problem. This request raises a long number to a power modulo another one:</p>
+        <pre><code>{
+  "steps": [
+    {
+      "op": "OP_MOD_BIGINT_POW",
+      "base": "attach:b",
+      "exp": "attach:e",
+      "mod": "attach:m"
+    }
+  ],
+  "attachments": {
+    "b": {"bigint": "987654321987654321"},
+    "e": {"bigint": "1234567890123"},
+    "m": {"bigint": "170141183460469231731687303715884105727"}
+  }
+}</code></pre>
+        <p>Over MCP the answer comes in the field <code>result.integer</code> as text with every digit: 131891279613920596691838346237836650053. Over HTTP it is in <code>result.data</code> as 64-bit words in base64, the lowest word first.</p>
         <h3 id="float64">A more precise answer: float64</h3>
         <p>Numbers come as <code>float32</code>, about seven digits. For about sixteen digits add to the task:</p>
         <pre><code>"options": {"precision": "extended", "result_dtype": "float64"}</code></pre>
-        <p>Send the data itself as <code>float32</code>: the operation reads it that way, and data marked <code>float64</code> is refused with an explanation. Such tasks run on processors and cost more. Matrices, linear systems, FFT, convolutions and N-body support it. Plans under limits and polynomials always use <code>float64</code>.</p>
+        <p>Send the data itself as <code>float32</code>: the operation reads it that way. A list of numbers marked <code>float64</code> is converted, and the answer has a warning about it. Such tasks run on processors and cost more. Matrices, linear systems, FFT, convolutions and N-body support it. Plans under limits and polynomials always use <code>float64</code>.</p>
         <h3 id="verification">Choosing how the answer is checked</h3>
         <p>Add <code>options</code> to the task, next to <code>steps</code> and <code>attachments</code>:</p>
         <pre><code>"options": {"verification": "math"}</code></pre>
@@ -508,7 +528,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
   "current_limits": {...}
 }</code></pre>
         <ul class="clean-list">
-          <li><code>400</code>: a mistake in the task. Fix it as <code>hint</code> says and send again.</li>
+          <li><code>400</code>: a mistake in the task. Fix it as <code>hint</code> says and send again. If a parameter name is wrong, <code>message</code> lists the right ones.</li>
           <li><code>413</code>: the task is too big. <code>current_limits</code> shows the limits.</li>
           <li><code>429</code>: too many requests. Wait as many seconds as the <code>Retry-After</code> header says.</li>
           <li><code>500</code>: a computer failed or time ran out. Send the task again; for <code>Timeout</code> raise <code>options.timeout_s</code>.</li>
