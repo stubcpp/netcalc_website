@@ -33,3 +33,8 @@ The page descriptions for search engines and for link previews also mention the 
 `grep -rnE '(description|og:description)" content' public`.
 
 The figures under "Network now" and on the pricing page come from the network and change by themselves.
+
+## Page about data
+
+`privacy.html`, `uk/privacy.html` and `zh/privacy.html` describe what the network really stores. When the storage times,
+the logs or the hosting change, correct all three pages and their date.

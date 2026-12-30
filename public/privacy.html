@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens to your data — NetCalc</title>
+  <meta name="description" content="What NetCalc receives when an AI agent sends a calculation, how long it is kept, who can see it, and how to have it deleted.">
+  <link rel="canonical" href="https://netcalc.org/privacy">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/privacy">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/privacy">
+  <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/privacy">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="What happens to your data — NetCalc">
+  <meta property="og:description" content="What NetCalc receives when an AI agent sends a calculation, how long it is kept, who can see it, and how to have it deleted.">
+  <meta property="og:url" content="https://netcalc.org/privacy">
+  <meta property="og:image" content="https://netcalc.org/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="A robot uses a large calculator connected to three computers">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="assets/logo.svg" alt="NetCalc logo" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Overview</a>
+        <a href="/agents">For AI developers</a>
+        <a href="/nodes">For computer owners</a>
+        <a href="/pricing">Pricing</a>
+        <span class="lang-switch">
+          <a href="/privacy" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="/uk/privacy" hreflang="uk" lang="uk">УКР</a>
+          <a href="/zh/privacy" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge" data-test-period>Public beta on devnet</p>
+        <h1>What happens to your data</h1>
+        <p class="lead">To calculate something for you, NetCalc has to receive your numbers and pass them to another computer. This page says who sees them on the way, what is saved and when it is deleted.</p>
+        <p class="small muted">Last updated: 30 December 2026.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The main thing first</h2>
+        <p><strong>Do not send confidential data.</strong> Calculations are done by computers that belong to different people. Your numbers travel over encrypted connections, but the computer that calculates has to work with them in the clear. The NetCalc program does not show them to its owner and does not save them to disk. Still, a skilled owner has full control of the computer and could read them from memory.</p>
+        <p>So names, medical records, passwords, keys and trade secrets should not be part of a task. If you only need the arithmetic, send bare numbers without explaining what they mean.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What happens to a task</h2>
+        <p><strong>The input numbers and formulas</strong> stay in the memory of our server while the task is running. We do not save them to our database or write them to the logs.</p>
+        <p><strong>The result</strong> is saved on our server so that your agent can collect it. It is deleted one hour after the task ends.</p>
+        <p><strong>Data you upload separately</strong> for use in several tasks is deleted 24 hours after the upload, and you can delete it sooner.</p>
+        <p>When you ask for an answer to be checked by repeating the calculation, the same data goes to more than one computer.</p>
+        <p>Anyone who knows the long random number of a task sent without a key can collect its result, so do not publish that number.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What stays after a task</h2>
+        <p>We keep an accounting record: the random number of the task, the time and the calculated price. If the request carried a key or a wallet address, the record is linked to it. The key itself is not saved, only a fingerprint from which it cannot be restored.</p>
+        <p>We also add up how many times each operation was used on each day and how long it took. These totals do not say who sent the tasks.</p>
+        <p>If an agent searches for an operation we do not have, or asks us to add one, we keep the text of that search or request. It helps us choose what to build next, so please leave personal data out of it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Internet addresses and logs</h2>
+        <p>Like any server on the internet, ours sees the address a request came from. It writes the address, the time and the page requested to a log, which we use to find faults and stop attacks. We keep this log for up to 35 days. The web server also keeps its own log of errors, where the oldest records are overwritten as it fills up.</p>
+        <p>If you register to get a key, we save the address you registered from together with the date. A key is not required while the network is being tested.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>If you share your computer</h2>
+        <p>The network receives the operating system, the models of the processor and graphics cards, the amount of memory, the driver version, the measured speed and power use, the version of the program and its public key. If you enter a wallet address for payments, we receive that too. We need this to choose suitable tasks and to count what the computer has earned. These records have no fixed deletion date.</p>
+        <p>We compare internet addresses so that computers of one owner do not check each other. For this the address is held in memory only while the computer is connected.</p>
+        <p>The program looks for updates on GitHub, so GitHub sees the address of your computer too. The program does not read or send your files, messages or passwords.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Who else takes part</h2>
+        <p>Requests to the site and to the network pass through Cloudflare, which protects them from attacks. Our server is rented from a hosting company and is located in Germany. The computers that calculate can be in any country.</p>
+        <p>We do not sell data, do not show advertising and do not use your tasks to train AI models. This site sets no cookies of its own and has no visitor counters.</p>
+        <p>If you connect through ChatGPT, Claude or another assistant, its company also sees your conversation, and its own rules apply there.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How to ask a question or delete your data</h2>
+        <p>Write to <a href="mailto:info@netcalc.org">info@netcalc.org</a>. Tell us what you want to know or delete, and we will do it if we can tell which records are yours. For a task sent without a key we usually cannot, because we do not know who sent it. Please do not send your key by email.</p>
+        <p>NetCalc is run by an independent developer. The network is still being tested. We will update this page before real payments start and whenever something described here changes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-test-period>NetCalc is open for testing. The live network with real payments has not launched yet.</p>
+      <div class="footer-links">
+        <a href="/agents">Documentation</a>
+        <a href="https://github.com/stubcpp/NetCalc-Release/issues">Ask a question</a>
+        <a href="/privacy">Your data</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

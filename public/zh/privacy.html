@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>您的数据会如何处理 — NetCalc</title>
+  <meta name="description" content="AI 智能体提交计算时 NetCalc 会收到什么、保存多久、谁能看到，以及如何删除您的数据。">
+  <link rel="canonical" href="https://netcalc.org/zh/privacy">
+  <link rel="alternate" hreflang="en" href="https://netcalc.org/privacy">
+  <link rel="alternate" hreflang="uk" href="https://netcalc.org/uk/privacy">
+  <link rel="alternate" hreflang="zh-Hans" href="https://netcalc.org/zh/privacy">
+  <link rel="alternate" hreflang="x-default" href="https://netcalc.org/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NetCalc">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="您的数据会如何处理 — NetCalc">
+  <meta property="og:description" content="AI 智能体提交计算时 NetCalc 会收到什么、保存多久、谁能看到，以及如何删除您的数据。">
+  <meta property="og:url" content="https://netcalc.org/zh/privacy">
+  <meta property="og:image" content="https://netcalc.org/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="机器人使用连接到三台电脑的大型计算器">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh/">
+        <img src="../assets/logo.svg" alt="NetCalc 标志" width="32" height="32">
+        <span>NetCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/agents">AI 开发者</a>
+        <span class="lang-switch">
+          <a href="/privacy" hreflang="en" lang="en">EN</a>
+          <a href="/uk/privacy" hreflang="uk" lang="uk">УКР</a>
+          <a href="/zh/privacy" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="badge" data-test-period>devnet 公开测试</p>
+        <h1>您的数据会如何处理</h1>
+        <p class="lead">要为您完成计算，NetCalc 必须接收您的数字，并把它们交给另一台电脑。本页说明途中谁能看到这些数据、哪些内容会被保存，以及何时删除。</p>
+        <p class="small muted">更新日期：2026 年 12 月 30 日。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>最重要的一点</h2>
+        <p><strong>请不要发送机密数据。</strong>计算由不同的人所拥有的电脑完成。数据在传输途中是加密的，但负责计算的电脑必须使用未加密的数据。NetCalc 程序不会向电脑主人显示这些数据，也不会把它们存入硬盘。不过，电脑主人对自己的电脑有完全的控制权，懂技术的人有可能从内存中读取数据。</p>
+        <p>因此，请不要在任务中包含姓名、病历、密码、密钥或商业秘密。如果您只需要算数，只发送数字即可，不必说明它们的含义。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>任务数据如何处理</h2>
+        <p><strong>输入的数字和公式</strong>在任务执行期间保留在我们服务器的内存中。我们不会把它们存入数据库，也不会写入日志。</p>
+        <p><strong>计算结果</strong>保存在我们的服务器上，供您的智能体领取，任务结束一小时后删除。</p>
+        <p><strong>您单独上传的数据</strong>可用于多个任务，上传 24 小时后删除，您也可以提前删除。</p>
+        <p>如果您要求通过重复计算来验证答案，同一份数据会发送给不止一台电脑。</p>
+        <p>对于未使用密钥提交的任务，任何知道其长随机编号的人都能领取结果，因此请不要公开这个编号。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>任务结束后留下什么</h2>
+        <p>我们会保留一条记账记录：任务的随机编号、时间和算出的价格。如果请求中带有密钥或钱包地址，记录会与其关联。我们不保存密钥本身，只保存无法还原出密钥的指纹。</p>
+        <p>我们还会统计每种操作每天使用了多少次、耗时多久。这些统计不显示任务由谁提交。</p>
+        <p>如果智能体搜索我们没有的操作，或请求我们添加某个操作，我们会保存搜索或请求的文字，用来决定下一步开发什么。请不要在其中填写个人信息。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>网络地址和日志</h2>
+        <p>与互联网上的任何服务器一样，我们的服务器能看到请求来自哪个地址，并把地址、时间和所请求的页面写入日志，用于排查故障和阻止攻击。日志最多保存 35 天。网页服务器另有自己的错误日志，写满后最早的记录会被覆盖。</p>
+        <p>如果您注册获取密钥，我们会保存您注册时使用的地址和日期。网络测试期间不需要密钥。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>如果您提供自己的电脑</h2>
+        <p>网络会收到操作系统、处理器和显卡型号、内存大小、驱动版本、测得的速度和耗电量、程序版本及其公钥。如果您填写了收款钱包地址，我们也会收到。这些信息用于分配合适的任务和计算电脑的收入，目前没有固定的删除期限。</p>
+        <p>我们会比较网络地址，避免同一个人的电脑互相验证。为此，地址只在电脑连接期间保留在内存中。</p>
+        <p>程序会在 GitHub 上检查更新，因此 GitHub 也能看到您电脑的地址。程序不会读取或发送您的文件、消息或密码。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>还有谁参与其中</h2>
+        <p>发往网站和网络的请求会经过 Cloudflare，由它防御攻击。我们的服务器租自一家托管公司，位于德国。负责计算的电脑可能在任何国家。</p>
+        <p>我们不出售数据，不展示广告，也不用您的任务训练 AI 模型。本网站自身不设置 Cookie，也没有访客统计。</p>
+        <p>如果您通过 ChatGPT、Claude 或其他助手连接，其公司也能看到您的对话，并适用其自身的规则。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>如何提问或删除您的数据</h2>
+        <p>请写信至 <a href="mailto:info@netcalc.org">info@netcalc.org</a>，告诉我们您想了解或删除什么。只要能确定哪些记录属于您，我们就会处理。对于未使用密钥提交的任务，通常无法确定，因为我们不知道是谁提交的。请不要在邮件中发送您的密钥。</p>
+        <p>NetCalc 由一位独立开发者运营，网络仍在测试中。在开始真实付款之前，以及本页所述内容发生变化时，我们都会更新本页。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-test-period>NetCalc 正在公开测试，使用真实付款的正式网络尚未上线。</p>
+      <div class="footer-links">
+        <a href="https://github.com/stubcpp/NetCalc-Release/issues">提问</a>
+        <a href="/zh/privacy">您的数据</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
