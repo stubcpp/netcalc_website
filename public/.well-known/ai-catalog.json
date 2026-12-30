@@ -1,0 +1,29 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "NetCalc",
+    "identifier": "netcalc.org",
+    "documentationUrl": "https://netcalc.org/agents",
+    "logoUrl": "https://netcalc.org/favicon.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:netcalc.org:netcalc:mcp",
+      "displayName": "NetCalc",
+      "type": "application/mcp-server-card+json",
+      "url": "https://netcalc.org/mcp/server-card.json",
+      "version": "0.1.1",
+      "description": "Heavy math for AI agents on remote GPUs and CPUs: matrices up to 4096x4096, FFT, linear programming, Monte Carlo, long integers and symbolic formulas. Free test network, no key needed.",
+      "tags": [
+        "math",
+        "gpu",
+        "linear-algebra",
+        "fft",
+        "linear-programming",
+        "monte-carlo",
+        "symbolic-math",
+        "big-integers"
+      ]
+    }
+  ]
+}

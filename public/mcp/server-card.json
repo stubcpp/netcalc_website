@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "org.netcalc/netcalc",
+  "title": "NetCalc: heavy math on remote GPUs",
+  "description": "4096x4096 matrices, FFT, PDE, LP, Monte Carlo on remote GPUs and CPUs. Free test network, no key.",
+  "version": "0.1.1",
+  "websiteUrl": "https://netcalc.org/agents",
+  "icons": [
+    {
+      "src": "https://netcalc.org/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.netcalc.org/mcp"
+    }
+  ]
+}

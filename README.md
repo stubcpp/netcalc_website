@@ -38,3 +38,9 @@ The figures under "Network now" and on the pricing page come from the network an
 
 `privacy.html`, `uk/privacy.html` and `zh/privacy.html` describe what the network really stores. When the storage times,
 the logs or the hosting change, correct all three pages and their date.
+
+## Files for catalogues of AI tools
+
+- `public/.well-known/ai-catalog.json` tells catalogues such as PulseMCP which MCP servers we have. It points to `public/mcp/server-card.json`, the description of our server.
+- `public/_headers` gives both files the content types from the AI Catalog specification.
+- When the record in the MCP registry changes (`deploy/mcp-registry/server.json` in the netcalc repository), change the description and the version here too. The version must be the same in both files.
