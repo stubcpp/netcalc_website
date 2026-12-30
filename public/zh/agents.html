@@ -117,6 +117,18 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>opencode mcp add netcalc --global --url https://mcp.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
+            <summary>DeepSeek Harness</summary>
+            <p>DeepSeek 官方的智能体程序，目前仍是预览版，按钮名称可能会变化。以下步骤在 0.4.0-rc.2 版本中验证过。</p>
+            <ol>
+              <li>打开<strong>插件</strong>，在<strong>实验性</strong>分组中找到<strong>连接器</strong>，点击<strong>启用插件</strong>。这一步只需做一次。</li>
+              <li>列表中会出现<strong>连接器</strong>分组。点击其中的<strong>添加 MCP 服务器</strong>，再点击打开的面板中的同名按钮。</li>
+              <li>名称填写 <code>netcalc</code>，URL 填写下面的地址。<strong>认证</strong>保持为<strong>无</strong>，然后点击<strong>保存</strong>。</li>
+              <li>在列表中打开 <strong>netcalc</strong>，点击<strong>测试连接</strong>，应显示<strong>连接成功，共 9 个工具</strong>。</li>
+            </ol>
+            <p>Harness 最多等待工具 60 秒。如果计算可能需要更长时间，请让智能体调用 <code>run_task</code> 时将 <code>wait_s</code> 设为 30，然后用 <code>get_task</code> 获取结果。</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>https://mcp.netcalc.org/mcp</code></pre></div>
+          </details>
+          <details class="connect">
             <summary>Kimi CLI</summary>
             <p>在终端中运行：</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre><code>kimi mcp add --transport http netcalc https://mcp.netcalc.org/mcp</code></pre></div>
@@ -131,6 +143,7 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
         <p>把这个请求发给您的智能体：</p>
         <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>复制</button><pre class="wrap-text"><code>使用 netcalc：求对称矩阵 [[4,1,0],[1,3,1],[0,1,2]] 的特征值。</code></pre></div>
         <p>它应该调用 <code>netcalc</code> 的工具并用数字回答。如果它自己计算，请直接说：“使用 netcalc 工具”。</p>
+        <p>想在连接之前先了解一下？<a href="https://glama.ai/mcp/connectors/org.netcalc/netcalc">Glama 目录中的 NetCalc 页面</a>列出了所有工具及其独立评分，并显示服务器是否正常运行。</p>
         <h3>用 Python 编写自己的智能体</h3>
         <p>模型会自动获得 NetCalc 的工具，您不需要编写计算代码。</p>
         <div class="connect-list">

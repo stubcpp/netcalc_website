@@ -116,6 +116,18 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>opencode mcp add netcalc --global --url https://mcp.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
+            <summary>DeepSeek Harness</summary>
+            <p>Власна програма DeepSeek для агентів. Вона ще в попередній версії, тож назви кнопок можуть змінитися. Ці кроки перевірено у версії 0.4.0-rc.2.</p>
+            <ol>
+              <li>Відкрийте <strong>Plugins</strong>, у розділі <strong>Experimental</strong> знайдіть <strong>Connectors</strong> і натисніть <strong>Enable</strong>. Це треба зробити лише раз.</li>
+              <li>У списку з'явиться група <strong>Connectors</strong>. Натисніть у ній <strong>Add MCP server</strong>, а потім кнопку з такою самою назвою на панелі, що відкриється.</li>
+              <li>Назвіть сервер <code>netcalc</code>, а в поле <strong>URL</strong> вставте адресу, подану нижче. У полі <strong>Authentication</strong> залиште <strong>None</strong> і натисніть <strong>Save</strong>.</li>
+              <li>Відкрийте <strong>netcalc</strong> у списку й натисніть <strong>Test connection</strong>. Має з'явитися напис <strong>Connected, 9 tools</strong>.</li>
+            </ol>
+            <p>Harness чекає на інструмент не довше ніж 60 секунд. Якщо обчислення може тривати довше, попросіть агента викликати <code>run_task</code> зі значенням <code>wait_s</code> 30, а потім забрати відповідь через <code>get_task</code>.</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>https://mcp.netcalc.org/mcp</code></pre></div>
+          </details>
+          <details class="connect">
             <summary>Kimi CLI</summary>
             <p>Виконайте в терміналі:</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre><code>kimi mcp add --transport http netcalc https://mcp.netcalc.org/mcp</code></pre></div>
@@ -130,6 +142,7 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
         <p>Дайте агенту такий запит:</p>
         <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Скопіювати</button><pre class="wrap-text"><code>Use netcalc: find the eigenvalues of the symmetric matrix [[4,1,0],[1,3,1],[0,1,2]].</code></pre></div>
         <p>Він має викликати інструменти <code>netcalc</code> і відповісти числами. Якщо рахує сам, скажіть прямо: «використай інструменти netcalc».</p>
+        <p>Хочете роздивитися до підключення? <a href="https://glama.ai/mcp/connectors/org.netcalc/netcalc">Сторінка NetCalc у каталозі Glama</a> показує всі інструменти з незалежною оцінкою і те, чи працює сервер.</p>
         <h3>Власний агент на Python</h3>
         <p>Модель сама отримує інструменти NetCalc; коду для розрахунків ви не пишете.</p>
         <div class="connect-list">

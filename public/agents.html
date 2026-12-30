@@ -116,6 +116,18 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>opencode mcp add netcalc --global --url https://mcp.netcalc.org/mcp</code></pre></div>
           </details>
           <details class="connect">
+            <summary>DeepSeek Harness</summary>
+            <p>DeepSeek's own program for agents. It is still in preview, so the names of the buttons may change. These steps were checked in version 0.4.0-rc.2.</p>
+            <ol>
+              <li>Open <strong>Plugins</strong>, find <strong>Connectors</strong> under <strong>Experimental</strong> and press <strong>Enable</strong>. This step is needed only once.</li>
+              <li>A <strong>Connectors</strong> group appears in the list. Press <strong>Add MCP server</strong> there, then the button with the same name in the panel that opens.</li>
+              <li>Enter <code>netcalc</code> as the name and the address below as the URL. Leave <strong>Authentication</strong> at <strong>None</strong> and press <strong>Save</strong>.</li>
+              <li>Open <strong>netcalc</strong> in the list and press <strong>Test connection</strong>. You should see <strong>Connected, 9 tools</strong>.</li>
+            </ol>
+            <p>Harness waits for a tool for 60 seconds at most. If a calculation may take longer, ask the agent to call <code>run_task</code> with <code>wait_s</code> set to 30 and then collect the answer with <code>get_task</code>.</p>
+            <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>https://mcp.netcalc.org/mcp</code></pre></div>
+          </details>
+          <details class="connect">
             <summary>Kimi CLI</summary>
             <p>Run this in a terminal:</p>
             <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre><code>kimi mcp add --transport http netcalc https://mcp.netcalc.org/mcp</code></pre></div>
@@ -130,6 +142,7 @@ url = "https://mcp.netcalc.org/mcp"</code></pre></div>
         <p>Give your agent this request:</p>
         <div class="copy-box"><button type="button" class="btn copy-btn" data-copy-next>Copy</button><pre class="wrap-text"><code>Use netcalc: find the eigenvalues of the symmetric matrix [[4,1,0],[1,3,1],[0,1,2]].</code></pre></div>
         <p>It should call the tools of <code>netcalc</code> and answer with numbers. If it calculates on its own, say it directly: “use the netcalc tools”.</p>
+        <p>Want to look around before connecting? The <a href="https://glama.ai/mcp/connectors/org.netcalc/netcalc">NetCalc page in the Glama catalogue</a> lists every tool with an independent rating and shows whether the server is up.</p>
         <h3>Your own agent in Python</h3>
         <p>The model gets the tools of NetCalc by itself; you write no code for the calculations.</p>
         <div class="connect-list">
